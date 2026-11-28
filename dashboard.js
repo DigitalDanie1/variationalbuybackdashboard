@@ -768,6 +768,74 @@ const BIWEEKLY_HISTORY=[
   olpPnl2w:1058112,
   olpPnlLife:24483081,
   treasuryHoldings:12128702
+},
+{
+  asOf:'2026-11-13',
+  postedAt:'2026-11-13T19:02:00Z',
+  src:'https://x.com/variational_io/status/2121317860740063501',
+  sourceType:'official-post',
+  sourceMirror:'https://www.teapawt.org/variational_io/status/2121317860740063501',
+  sourceNote:'Official X post, published Nov 13, 2026 at 19:02 UTC. Retrieved through a public post mirror. Million/billion figures retain published rounding; market-making costs are derived as gross spreads minus net revenue.',
+  release:'v0.40.1',
+  product:[
+    'Scale Orders: automated limit order placement',
+    'Cancel All functionality for open orders',
+    'Continued improvements to order form spread depth display',
+    'First Public Mainnet Trading Competition'
+  ],
+  totalVolume:475.77e9,
+  oi:1.54e9,
+  tvl:269.28e6,
+  tvlScope:'Excludes OLP hedging accounts',
+  markets:589,
+  rewardsClaimed:9.31e6,
+  lossesRefunded:4.60e6,
+  referralClaimed:4.71e6,
+  dau:null,
+  wau:null,
+  spreads2w:4908930,
+  mmCosts2w:1699994, // derived: gross spreads - net revenue
+  netRevenue2w:3208936,
+  rewards2w:217813,
+  referralRewards2w:217813, // included in rewards; do not deduct twice
+  netProfit2w:2991123,
+  treasury2w:981786,
+  olpPnl2w:2009337,
+  olpPnlLife:26492418,
+  treasuryHoldings:13121923
+},
+{
+  asOf:'2026-11-27',
+  postedAt:'2026-11-27T14:53:00Z',
+  src:'https://x.com/variational_io/status/2126328551427444747',
+  sourceType:'official-post',
+  sourceMirror:'https://www.teapaw.org/variational_io/status/2126328551427444747',
+  sourceNote:'Official X post, published Nov 27, 2026 at 14:53 UTC. Retrieved through a public post mirror. Million/billion figures retain published rounding; market-making costs are derived as gross spreads minus net revenue.',
+  release:'v0.40.4',
+  product:[
+    'Omni API released to testnet in early access',
+    'Market depth display rolled out to all users'
+  ],
+  totalVolume:504.87e9,
+  oi:1.26e9,
+  tvl:270.03e6,
+  tvlScope:'Excludes OLP hedging accounts',
+  markets:595,
+  rewardsClaimed:9.55e6,
+  lossesRefunded:4.60e6,
+  referralClaimed:4.95e6,
+  dau:null,
+  wau:null,
+  spreads2w:6355130,
+  mmCosts2w:2683109, // derived: gross spreads - net revenue
+  netRevenue2w:3672021,
+  rewards2w:266145,
+  referralRewards2w:266145, // included in rewards; do not deduct twice
+  netProfit2w:3405876,
+  treasury2w:1271026,
+  olpPnl2w:2134850,
+  olpPnlLife:28627268,
+  treasuryHoldings:14377913
 }
 ];
 const BIWEEKLY=BIWEEKLY_HISTORY[BIWEEKLY_HISTORY.length-1];
@@ -2891,7 +2959,8 @@ function renderBiweekly(){
       if(r.sourceNote)notes.push(r.sourceNote);
       const alloc=['olpAllocation2w','lossRefundPool2w','referralRewardsPool2w','treasury2w'].filter(k=>Number.isFinite(r[k])).reduce((s,k)=>s+r[k],0);
       if(Number.isFinite(r.revenue2w)&&alloc)notes.push(`Allocation check: ${M(alloc)} of ${M(r.revenue2w)} (${Math.abs(alloc-r.revenue2w)<1?'reconciled':'definition differs'})`);
-      reportDetail.innerHTML=values+`<div class="bw-report-notes"><b>Read before comparing:</b> ${notes.join(' · ')}. Dashes and omitted fields mean not published, never zero.</div>`;
+      const product=Array.isArray(r.product)&&r.product.length?`<div class="bw-report-notes"><b>Product updates · ${escapeHTML(r.release||'Release not specified')}</b><ul>${r.product.map(item=>`<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`:'';
+      reportDetail.innerHTML=values+product+`<div class="bw-report-notes"><b>Read before comparing:</b> ${notes.join(' · ')}. Dashes and omitted fields mean not published, never zero.</div>`;
     };
     paintReport(reportSelect.value);
     reportSelect.onchange=()=>paintReport(reportSelect.value);
