@@ -1,10 +1,33 @@
-.reports-ledger{margin:28px 0 32px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
-.rl-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 24px 16px;flex-wrap:wrap}.rl-heading h3{font:600 24px/1.2 var(--sans);letter-spacing:-.6px;margin:0 0 7px;color:var(--ink)}.rl-heading p{margin:0;color:var(--sub);font:16px/1.5 var(--sans)}
-.rl-ranges{display:flex;gap:4px;background:var(--panel2);border-radius:8px;padding:4px}.rl-ranges button{border:0;background:transparent;padding:10px 13px;min-height:40px;color:var(--sub);font:14px var(--sans);border-radius:5px;cursor:pointer}.rl-ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.rl-ranges button:focus-visible,.rl-scroll:focus-visible{outline:2px solid var(--grn);outline-offset:-2px}
-.rl-context{padding:0 24px 18px;font:13px/1.5 var(--mono);color:var(--sub)}.rl-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:var(--sub) var(--panel);scrollbar-width:thin}.rl-table{border-collapse:separate!important;border-spacing:0;width:100%;min-width:1140px;font-variant-numeric:tabular-nums}.rl-table th,.rl-table td{padding:16px 18px;text-align:right;white-space:nowrap;border:0!important;font:500 16px/1.3 var(--mono);color:var(--ink);background:var(--bg)}
-.rl-table thead th{padding-top:18px;padding-bottom:18px;background:var(--panel2);font-family:var(--sans)}.rl-table thead th a{color:inherit;text-decoration:none}.rl-table thead th a:hover{text-decoration:underline}.rl-table thead th a span{display:block;font:12px/1.5 var(--mono);color:var(--sub);margin-bottom:4px}.rl-table .rl-label{position:sticky;left:0;z-index:2;text-align:left;min-width:240px;white-space:normal;font:500 15px/1.4 var(--sans);box-shadow:1px 0 0 var(--line)}.rl-table small{display:block;font:12px/1.5 var(--sans);color:var(--sub);font-weight:400;margin-top:4px}.rl-table .rl-current{background:color-mix(in srgb,var(--grn) 7%,var(--bg));color:var(--ink)}.rl-table thead .rl-current{box-shadow:inset 0 3px 0 var(--grn)}.rl-table thead .rl-current span{color:var(--grn)}.rl-table .rl-key td,.rl-table .rl-key .rl-label{font-weight:700}.rl-table .rl-key .rl-current{color:var(--grn)}.rl-table .rl-cost td{color:var(--sub)}.rl-table .rl-total{background:var(--panel2);border-left:1px solid var(--line)!important}.rl-table .rl-group th{padding:14px 18px 8px;background:var(--panel2);text-align:left;color:var(--sub);font:500 13px var(--sans)}.rl-table tbody tr:not(.rl-group):hover th,.rl-table tbody tr:not(.rl-group):hover td{background:var(--panel)}.rl-table tbody tr:not(.rl-group):nth-child(even) td:not(.rl-current):not(.rl-total){background:color-mix(in srgb,var(--panel) 30%,var(--bg))}
-.rl-foot{margin:0;padding:18px 24px;color:var(--sub);font:13px/1.7 var(--sans);border-top:1px solid var(--line)}.rl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:700px){.rl-heading{padding:20px 14px 12px;gap:14px}.rl-heading h3{font-size:21px}.rl-heading p{font-size:14px}.rl-context{padding:0 14px 14px}.rl-table .rl-label{min-width:168px;max-width:190px}.rl-table th,.rl-table td{padding:14px 12px;font-size:14px}.rl-table .rl-label{font-size:14px}.rl-foot{padding:14px}.reports-ledger{margin-top:20px}.rl-ranges button{padding:9px 12px}}
+/* Quiet financial table; scoped overrides keep legacy dashboard type rules out. */
+.reports-page #reports-latest>.reports-kpis,.reports-page #reports-latest>.reports-margin,.reports-page #reports-latest>.reports-scope{display:none!important}
+.reports-page .reports-ledger{margin:0 0 32px;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
+.reports-page .rl-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0;margin:0 0 8px}
+.reports-page .rl-heading h3{font:500 19px/1.4 var(--sans)!important;letter-spacing:-.25px!important;text-transform:none!important;color:var(--ink);margin:0}
+.reports-page .rl-ranges{display:flex;gap:18px;align-items:center;background:none;border:0;padding:0}
+.reports-page .rl-ranges button{font:400 14px/1.4 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;background:none!important;color:var(--sub)!important;border:0;border-bottom:1px solid transparent;border-radius:0;padding:12px 0;min-height:44px;cursor:pointer;box-shadow:none!important}
+.reports-page .rl-ranges button[aria-pressed=true]{color:var(--ink)!important;border-bottom-color:var(--ink)}
+.reports-page .rl-ranges button:focus-visible,.reports-page .rl-scroll:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.reports-page .rl-context{font:400 13px/1.5 var(--sans)!important;letter-spacing:0!important;color:var(--sub);margin:0 0 22px;padding:0;text-transform:none!important}
+.reports-page .rl-scroll{overflow:auto;max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.reports-page .rl-table{width:100%;min-width:900px;table-layout:auto;border-collapse:separate!important;border-spacing:0!important;margin:0!important;background:transparent!important;font-variant-numeric:tabular-nums lining-nums}
+.reports-page .rl-table :is(th,td){font:400 14px/1.4 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;text-align:right;padding:13px 12px!important;border:0!important;color:var(--sub);background:var(--panel)!important;box-shadow:none!important;min-width:80px}
+.reports-page .rl-table thead th{padding:15px 12px!important;color:var(--sub);border-bottom:1px solid var(--line)!important;vertical-align:top}
+.reports-page .rl-table thead a{font:500 14px/1.4 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none;color:var(--ink)}
+.reports-page .rl-table thead a:hover{text-decoration:underline;text-underline-offset:4px}
+.reports-page .rl-table small{display:block;font:400 12px/1.5 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;margin-top:3px;color:var(--sub)}
+.reports-page .rl-table .rl-label{position:sticky;left:0;z-index:2;text-align:left;min-width:200px;width:200px;color:var(--sub);box-shadow:1px 0 0 var(--line)!important;white-space:normal}
+.reports-page .rl-table thead .rl-label{color:var(--sub);font-size:13px!important}
+.reports-page .rl-table tbody .rl-label small{display:none}
+.reports-page .rl-table .rl-current{background:color-mix(in srgb,var(--ink) 3%,var(--panel))!important;color:var(--ink)}
+.reports-page .rl-table .rl-key :is(th,td){font-weight:600!important;color:var(--ink)}
+.reports-page .rl-table .rl-section:not(:first-child)>*{border-top:1px solid var(--line)!important;padding-top:20px!important}
+.reports-page .rl-table .rl-total{border-left:1px solid var(--line)!important;min-width:110px;color:var(--ink)}
+.reports-page .rl-table tbody .rl-total small{font-size:11px!important}
+.reports-page .rl-table tbody tr:hover :is(th,td){background:color-mix(in srgb,var(--ink) 4%,var(--panel))!important}
+.reports-page .rl-method{margin:16px 0 0;border:0;padding:0;color:var(--sub)}
+.reports-page .rl-method summary{cursor:pointer;font:400 13px/1.5 var(--sans);padding:8px 0;list-style:revert;width:fit-content}
+.reports-page .rl-method p{max-width:850px;font:400 14px/1.7 var(--sans);margin:8px 0 0;color:var(--sub)}
+.rl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){.reports-page .rl-heading{gap:12px;flex-wrap:wrap}.reports-page .rl-heading h3{font-size:18px!important}.reports-page .rl-ranges{gap:20px}.reports-page .rl-context{margin-bottom:16px}.reports-page .rl-table .rl-label{min-width:168px;width:168px}.reports-page .rl-table :is(th,td){padding:12px 10px!important}.reports-page .rl-table{min-width:850px}}
 
-/* Keep the ledger compact; definitions remain on each metric as a tooltip. */
-.rl-table tbody .rl-label small{display:none}.rl-table tbody th,.rl-table tbody td{padding-top:12px;padding-bottom:12px}.rl-table .rl-group th{padding-top:12px;padding-bottom:9px}.rl-table tbody .rl-total small{font-size:11px}
+.reports-page .reports-eyebrow{display:none}.reports-page .reports-heading{margin-bottom:16px}.reports-page .reports-heading h2{margin-top:0!important}.reports-page .reports-tabs{margin-bottom:24px}.reports-page .rl-table thead small{min-height:18px}
