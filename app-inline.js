@@ -232,15 +232,6 @@
       const marketFoot = document.getElementById('marketChartFoot');
       if (marketFoot) marketHost.appendChild(marketFoot);
     }
-    // Landing already owns the treasury headline and operating summary. Overview starts
-    // with the detailed ET ledger, followed by market activity.
-    const canvas = document.querySelector('.srv2-canvas');
-    const calendar = document.querySelector('.earnings-workspace');
-    if (canvas && calendar) {
-      calendar.classList.remove('tsec', 'tg-hide');
-      calendar.removeAttribute('data-tg');
-      canvas.insertBefore(calendar, canvas.firstChild);
-    }
     const landingRefresh = document.getElementById('v2LandingRefresh');
     if (landingRefresh) landingRefresh.addEventListener('click', function () { location.reload(); });
     const openDashboard = document.getElementById('v2OpenDashboard');

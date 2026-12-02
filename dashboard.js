@@ -2791,7 +2791,90 @@ function renderBiweeklyChange(){
     </div>
     <div class="bwc-foot">Every figure is the official two-week disclosure for ${B.asOf} against ${P.asOf}. Shares are computed from the same report’s own fields, so they are internally consistent. “Record” marks the best value across all ${H.length} stored reports, and is only shown for measures that have fallen at least once — a series that only ever rises would earn the badge every report and tell you nothing.</div>`;
 }
+function renderOlpReports(){
+  const history=$('#olpReportHistory');
+  if(!history||history.childElementCount)return;
+  const reports=BIWEEKLY_HISTORY.filter(row=>Number.isFinite(row.olpPnl2w)||Number.isFinite(row.olpPnlLife));
+  const latestPeriod=reports.findLast(row=>Number.isFinite(row.olpPnl2w));
+  const latestLifetime=reports.findLast(row=>Number.isFinite(row.olpPnlLife));
+  const amount=value=>Number.isFinite(value)?(value<0?'−':'')+fmtUSD(Math.abs(value)):'—';
+  $('#olpPeriodPnl').textContent=amount(latestPeriod?.olpPnl2w);
+  $('#olpLifetimePnl').textContent=amount(latestLifetime?.olpPnlLife);
+  const dates=[...new Set([latestPeriod?.asOf,latestLifetime?.asOf].filter(Boolean))];
+  $('#olpReportDate').textContent=dates.length?'Latest report dates: '+dates.join(' / '):'';
+  const controls=$('#olpRange');
+  const bars=$('#olpReportBars');
+  const chart=$('#olpLifetimeChart');
+  let days=90;
+  function selectedReports(){
+    const cutoff=days?addDays(reports.at(-1).asOf,1-days):'';
+    return reports.filter(row=>row.asOf>=cutoff);
+  }
+  function drawLifetime(){
+    const width=chart.clientWidth, height=chart.clientHeight;
+    if(!width||!height)return;
+    const rows=selectedReports().filter(row=>Number.isFinite(row.olpPnlLife));
+    if(!rows.length)return;
+    const ratio=window.devicePixelRatio||1;
+    chart.width=Math.round(width*ratio);
+    chart.height=Math.round(height*ratio);
+    const ctx=chart.getContext('2d');
+    if(!ctx)return;
+    ctx.scale(ratio,ratio);
+    const styles=getComputedStyle(chart);
+    const low=Math.min(...rows.map(row=>row.olpPnlLife));
+    const high=Math.max(...rows.map(row=>row.olpPnlLife));
+    const span=high-low||1;
+    const left=54, right=width-12, top=16, bottom=height-22;
+    ctx.font='11px system-ui';
+    ctx.fillStyle=styles.getPropertyValue('--ov-secondary');
+    ctx.strokeStyle=styles.getPropertyValue('--ov-border');
+    for(let i=0;i<=4;i++){
+      const y=bottom-(bottom-top)*i/4;
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+      ctx.fillText('$'+((low+span*i/4)/1e6).toFixed(1)+'M',0,y+4);
+    }
+    const from=Date.parse(rows[0].asOf);
+    const duration=Date.parse(rows.at(-1).asOf)-from||1;
+    const points=rows.map(row=>[
+      left+(right-left)*(Date.parse(row.asOf)-from)/duration,
+      bottom-(bottom-top)*(row.olpPnlLife-low)/span
+    ]);
+    ctx.strokeStyle=ctx.fillStyle=styles.getPropertyValue('--v2-accent');
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    points.forEach(([x,y],index)=>index?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.stroke();
+    points.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();});
+    const range=`${rows[0].asOf} → ${rows.at(-1).asOf}`;
+    $('#olpLifetimeRange').textContent=range;
+    chart.setAttribute('aria-label',`Lifetime OLP PnL, ${range}: ${amount(low)} to ${amount(high)}. Exact values are in report history.`);
+  }
+  function updateCharts(){
+    const recent=selectedReports().filter(row=>Number.isFinite(row.olpPnl2w));
+    const peak=Math.max(1,...recent.map(row=>Math.abs(row.olpPnl2w)));
+    bars.innerHTML=recent.map(row=>{
+      const direction=row.olpPnl2w<0?'loss':'gain';
+      const width=Math.abs(row.olpPnl2w)/peak*100;
+      return `<li><time datetime="${row.asOf}">${row.asOf}</time><div class="olp-pnl-track ${direction}" aria-hidden="true"><i style="--bar-width:${width}%"></i></div><b>${amount(row.olpPnl2w)}</b></li>`;
+    }).join('');
+    drawLifetime();
+  }
+  controls.addEventListener('click',event=>{
+    const button=event.target.closest('[data-days]');
+    if(!button)return;
+    days=Number(button.dataset.days);
+    controls.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    updateCharts();
+  });
+  new ResizeObserver(drawLifetime).observe(chart);
+  new MutationObserver(drawLifetime).observe(document.body,{attributes:true,attributeFilter:['class']});
+  updateCharts();
+  history.innerHTML=reports.slice().reverse().map(row=>
+    `<tr><th scope="row"><a href="${escapeHTML(row.src)}" target="_blank" rel="noopener">${row.asOf} ↗</a></th><td>${amount(row.olpPnl2w)}</td><td>${amount(row.olpPnlLife)}</td></tr>`).join('');
+}
 function renderBiweekly(){
+  renderOlpReports();
   if(!$('#bwBlock'))return;
   const B=BIWEEKLY, M=v=>Number.isFinite(v)?'$'+(v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(2)+'M':fmtK(v)):'—';
   const fmtMetric=(d,v)=>!Number.isFinite(v)?'—':d.t==='int'?Math.round(v).toLocaleString():d.t==='pct'?v.toFixed(2)+'%':M(v);
@@ -4665,7 +4748,7 @@ function paintCalendar(){
   const currentWeekEnd=addDays(resetDateKey(),6-new Date(resetDateKey()+'T00:00:00Z').getUTCDay());
   const finish=compact?(currentWeekEnd<end?currentWeekEnd:end):end;
   let cells='',d=start;
-  if(CALMODE==='day'&&!compact){
+  if(CALMODE==='day'){
     const offset=new Date(first+'T00:00:00Z').getUTCDay();
     cells='<div class="cal-empty" aria-hidden="true"></div>'.repeat(offset);
   }
@@ -5650,8 +5733,8 @@ function initTokenomics(){
 /* ---------- tabs ---------- */
 const TABS=$('#tabs');
 const TAB_ORDER_KEY='variationalTabOrderV2';
-const VALID_TABS=['overview','daily-news','meme','implied','historical','efficiency','biweekly','roadmap','points','comparison','tokenomics'];
-const DEFAULT_TAB_ORDER=['overview','daily-news','efficiency','comparison','tokenomics','historical','implied','biweekly','roadmap','points','meme'];
+const VALID_TABS=['olp','overview','daily-news','meme','implied','historical','efficiency','biweekly','roadmap','points','comparison','tokenomics'];
+const DEFAULT_TAB_ORDER=['overview','daily-news','olp','efficiency','comparison','tokenomics','historical','implied','biweekly','roadmap','points','meme'];
 const SECTION_COPY={
   overview:{
     eyebrow:'Live dashboard',
@@ -5689,6 +5772,7 @@ const SECTION_COPY={
     description:'Market activity and treasury history over time, so changes are easier to see without mixing today with past windows.',
     chip:'charts'
   },
+  olp:{eyebrow:'Liquidity provider',title:'OLP',description:'Reported performance and Core OLP Vault activity.',chip:'OLP'},
   implied:{
     eyebrow:'Flow mechanics',
     title:'Mechanic',

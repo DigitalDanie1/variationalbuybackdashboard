@@ -6168,10 +6168,7 @@ html[data-ui-state="error"]::before{content:"Unable to load VAR-METRICS. Please 
      built for, so the month grid stops enforcing a min-width and the day cell drops its
      secondary spread row. */
   body.v2-overview .srv2-canvas{grid-template-rows:auto 1fr}
-  body.v2-overview .earnings-workspace{
-    display:block!important;max-width:none;margin:0!important;padding:0!important;
-    border:0!important;background:transparent!important;
-  }
+  body.v2-overview #daily-earnings-ledger{display:none!important}
   body.v2-overview .earnings-workspace .earnings-workspace-head{padding:0 0 14px}
   body.v2-overview .earnings-workspace .earnings-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
 
@@ -8707,10 +8704,10 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 </style>
 <link rel="stylesheet" href="overview-responsive.css?v=2aab11cd5b18">
 <link rel="stylesheet" href="metric-definitions.css?v=d5b26b85c611">
-<script src="metric-definitions.js?v=20261102-content" defer></script>
+<script src="metric-definitions.js?v=mechanics-link-20261102-content" defer></script>
 <link rel="stylesheet" href="implied-clarity.css?v=a5e88b3b2331">
 <link rel="stylesheet" href="product-money-map.css?v=122f13824bf7">
-<script src="product-money-map.js?v=e24a82d0fce7" defer></script>
+<script src="product-money-map.js?v=mechanics-only" defer></script>
 <link rel="stylesheet" href="revenue-comparison.css?v=2c7ef060f41e">
 <style>.daily-cost-evidence{margin-top:8px;font:10px/1.6 var(--mono);color:var(--muted)}.daily-cost-evidence summary{cursor:pointer}.daily-cost-evidence a{color:var(--v2-accent)}.daily-cost-evidence>div{margin-top:8px}.daily-brief-metric.olp-side>small{line-height:1.6!important}</style>
 <link rel="stylesheet" href="efficiency-costs.css?v=8cadf01ae213">
@@ -8718,7 +8715,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <link rel="stylesheet" href="calendar-money-parts.css?v=5d959dc91b9e">
 <link rel="stylesheet" href="landing-e.css?v=6465d40456d6">
 <link rel="stylesheet" href="mobile-header.css?v=73b93160e476">
-<link rel="stylesheet" href="history-timeline.css?v=bed894681bd5">
+<link rel="stylesheet" href="history-timeline.css?v=responsive-1">
 <link rel="stylesheet" href="reports-clean.css?v=487ff4714084">
 <link rel="stylesheet" href="pretge-health.css?v=1fb093ccf995">
 <link rel="stylesheet" href="good-content.css?v=20261102-layout">
@@ -8727,6 +8724,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <style>.rc-table .rc-var-row{background:color-mix(in srgb,#4c9af8 12%,transparent)}.rc-table .rc-var-row .rc-rank{color:#4c9af8}</style>
 <link rel="stylesheet" href="points-sell-plan.css?v=20261128-linked">
 <link rel="stylesheet" href="reports-ledger.css?v=20261129-refined">
+<link rel="stylesheet" href="overview-refresh.css?v=overview-periods">
 </head>
 <body>
 <div class="tipbar" id="tipbar" hidden>
@@ -8812,6 +8810,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard sections">
     <button id="tab-overview" type="button" role="tab" aria-selected="true" data-tab="overview" class="on">Overview</button>
     <button id="tab-daily-news" type="button" role="tab" aria-selected="false" data-tab="daily-news">Daily VAR News</button>
+    <button id="tab-olp" type="button" role="tab" aria-selected="false" data-tab="olp">OLP</button>
     <button id="tab-implied" type="button" role="tab" aria-selected="false" data-tab="implied">Mechanic</button>
     <button id="tab-historical" type="button" role="tab" aria-selected="false" data-tab="historical">Historical Data</button>
     <button id="tab-efficiency" type="button" role="tab" aria-selected="false" data-tab="efficiency">Fundamentals</button>
@@ -8834,6 +8833,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   <button type="button" data-open-tab="tokenomics" title="Tokenomics / Fundraise history" aria-label="06 Tokenomics"><span>06</span><strong>Tokenomics</strong></button>
   <button type="button" data-open-tab="historical" aria-label="07 Historical Data"><span>07</span><strong>Historical Data</strong></button>
   <button type="button" data-open-tab="biweekly" aria-label="08 Official Reports"><span>08</span><strong>Official Reports</strong></button>
+  <button type="button" data-open-tab="olp"><span></span><strong>OLP</strong></button>
   <button type="button" data-open-tab="implied" aria-label="09 Money Mechanic"><span>09</span><strong>Money Mechanic</strong></button>
   <button type="button" data-open-tab="roadmap" aria-label="10 Roadmap"><span>10</span><strong>Roadmap</strong></button>
   <button type="button" data-open-tab="points" aria-label="11 Points Calculator"><span>11</span><strong>Points Calculator</strong></button>
@@ -8881,6 +8881,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
     <button type="button" data-open-tab="tokenomics" title="Tokenomics / Fundraise history" aria-label="06 Tokenomics"><span>06</span><strong>Tokenomics</strong></button>
     <button type="button" data-open-tab="historical" title="Historical Data" aria-label="07 Historical Data"><span>07</span><strong>Historical Data</strong></button>
     <button type="button" data-open-tab="biweekly" title="Official Reports" aria-label="08 Official Reports"><span>08</span><strong>Official Reports</strong></button>
+    <button type="button" data-open-tab="olp"><span></span><strong>OLP</strong></button>
     <button type="button" data-open-tab="implied" title="Money Mechanic" aria-label="09 Money Mechanic"><span>09</span><strong>Money Mechanic</strong></button>
     <button type="button" data-open-tab="roadmap" title="Roadmap" aria-label="10 Roadmap"><span>10</span><strong>Roadmap</strong></button>
     <button type="button" data-open-tab="points" title="Points Calculator" aria-label="11 Points Calculator"><span>11</span><strong>Points Calculator</strong></button>
@@ -8934,6 +8935,104 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
     <button class="srv2-action" type="button" data-open-tab="daily-news">OPEN DAILY LEDGER</button>
   </aside>
 </section>
+
+<div class="card cal earnings-workspace tsec tg-hide" id="daily-earnings-ledger" data-tg="daily-news">
+  <div class="earnings-workspace-head">
+    <div class="earnings-workspace-title">
+      <div class="earnings-eyebrow"><span class="live-dot"></span> ET earnings workspace · live · <span id="liveExactClock">— ET</span></div>
+      <h2>Treasury Inflow and Implied Spreads <span class="tag" id="calTag">daily totals</span></h2>
+      <details class="cap-note">
+        <summary><b>Inflow</b> is the treasury wallet change &middot; <b>Spreads</b> are estimated<span class="cap-note-hint">what these mean</span></summary>
+        <div class="cap-note-body">
+          <p><b>Data policy:</b> Treasury inflow is measured from changes in the on-chain USDC wallet balance. Implied gross spreads use allocation ratios observed in official biweekly reports. Non-revenue transfers and exact policy-change dates are not independently verified.</p>
+          <p><b>Net treasury inflow</b> is the change in USDC held by Variational's on-chain treasury wallet. It is directly measurable on Arbiscan, but non-revenue transfers could also change the balance.</p>
+          <p><b>Implied gross spreads</b> are estimated from treasury inflow using the share observed in the official report for that period. Recent reports show <b id="calSharePct">&mdash;</b>; current official Docs also state 20%, subject to change.</p>
+          <p>The non-treasury remainder covers market-making costs, rewards, and residual OLP PnL. It is not automatically OLP revenue. A day closes at 00:00 ET; today stays pending until then.</p>
+        </div>
+      </details>
+    </div>
+    <div class="earnings-controls">
+      <div class="seg" id="calSeg">
+        <button type="button" data-c="day" class="on">Daily</button>
+        <button type="button" data-c="week">Weekly</button>
+        <button type="button" data-c="month">Monthly</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="earnings-collapse-body">
+    <div class="earnings-summary" aria-label="Live treasury earning windows">
+      <div class="earnings-summary-cell current">
+        <span id="liveHourLabel">Current ET hour</span>
+        <strong class="ticker" id="ticker">$0<span class="cents">.00</span></strong>
+        <small id="tickerSub"><b>Live</b> · earned so far</small>
+      </div>
+      <div class="earnings-summary-cell"><span>Rolling 12 hours</span><strong id="ac12h">—</strong><small>Net treasury inflow</small></div>
+      <div class="earnings-summary-cell"><span>Rolling 24 hours</span><strong id="ac24h">—</strong><small>Net treasury inflow</small></div>
+      <div class="earnings-summary-cell"><span>Rolling 7 days</span><strong id="ac7d">—</strong><small>Net treasury inflow</small></div>
+    </div>
+
+    <div class="earnings-main">
+      <section class="earnings-calendar-pane">
+        <div class="cal-head">
+          <div class="cal-title" id="calTitle">—</div>
+          <div class="cal-nav">
+            <button type="button" id="calPrev">‹ Prev</button>
+            <button type="button" id="calToday">Latest</button>
+            <button type="button" id="calNext">Next ›</button>
+          </div>
+        </div>
+        <div class="hist-row" id="histMonths"></div>
+        <div class="cal-metric-key" aria-label="Calendar metric definitions">
+          <span><i class="measured"></i><b>Treasury inflow</b> measured from the on-chain wallet</span>
+          <span><i class="modeled"></i><b>Gross spreads*</b> implied from the official report share</span>
+          <span class="cal-cost-key">* Estimated: gross spreads = treasury inflow / report-observed share. Hedging/MM = gross spreads x trailing 25-week report-weighted cost rate. OLP remainder = gross spreads - treasury - hedging/MM, before rewards; not net profit.</span>
+        </div>
+        <div class="cal-scroll">
+          <div class="cal-months" id="calMonths"></div>
+          <div class="cal-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="cal-legend">
+          <span>less</span>
+          <span class="sc" style="background:#0f1826"></span>
+          <span class="sc" style="background:rgba(34,230,160,.28)"></span>
+          <span class="sc" style="background:rgba(34,230,160,.55)"></span>
+          <span class="sc" style="background:rgba(34,230,160,.8)"></span>
+          <span class="sc" style="background:linear-gradient(92deg,var(--grn),var(--cyan))"></span>
+          <span>more</span>
+        </div>
+      </section>
+
+      <aside class="earnings-inspector" aria-label="Selected date earnings total">
+        <div class="earnings-inspector-head">
+          <div class="earnings-inspector-title">
+            <div class="earnings-inspector-dateblock">
+              <span id="calInspectorDate">Select a date</span>
+              <div class="earnings-live-sync is-pending" id="calLiveSync"><i aria-hidden="true"></i><span id="calLiveSyncText">Live sync · checking ET clock</span></div>
+            </div>
+            <i class="earnings-status pending" id="calInspectorStatus">Pending</i>
+          </div>
+          <div class="cal-sel" id="calSel">
+            <div class="cal-sel-figs">
+              <div class="cal-sel-fig"><span class="cal-sel-k">Treasury inflow</span><div class="amt pos" id="calAmt">—</div></div>
+              <div class="cal-sel-fig spread"><span class="cal-sel-k">Gross spreads*</span><div class="amt" id="calSpread">—</div></div>
+              <div class="cal-sel-fig"><span class="cal-sel-k">Hedging / MM*</span><div class="amt" id="calHedging">—</div></div>
+              <div class="cal-sel-fig"><span class="cal-sel-k">OLP before rewards*</span><div class="amt" id="calOlpRemaining">—</div></div>
+            </div>
+            <div class="lab" id="calLab">Click a calendar cell to inspect it.</div>
+            <div class="earnings-inspector-actions">
+              <button class="share-btn" id="calShare" type="button">𝕏 Share</button>
+              <button class="share-btn ghost" id="calCopy" type="button">⧉ Copy</button>
+            </div>
+          </div>
+          <div class="earnings-day-progress" aria-hidden="true"><i id="calInspectorProgress"></i></div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</div>
 
 <section class="daily-brief daily-news tsec tg-hide" id="dailyBrief" data-tg="daily-news" data-status="steady" aria-labelledby="dailyBriefHeadline">
   <div class="daily-brief-head">
@@ -9136,17 +9235,33 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   </div>
 </div>
 
-<div class="protocol-map tsec tg-hide" data-tg="efficiency">
-  <div class="pm-panel">
-    <div class="pm-title">Protocol money map</div>
-    <div class="pm-money-flow" id="pmSankey" aria-label="30-day treasury, estimated cost and OLP remainder"></div>
-    <details class="pm-cap"><summary>Definitions &amp; sources</summary>
-      <span><b>Core OLP Vault</b> quotes liquidity and absorbs trading flow. The non-treasury portion funds market-making costs, rewards, and residual OLP PnL; the vault balance itself is not company revenue. <a href="https://arbiscan.io/address/0x74bbbb0e7f0bad6938509dd4b556a39a4db1f2cd" target="_blank" rel="noopener">0x74bbbb…1f2cd ↗</a></span>
-      <span><b>Implied gross spreads</b> — <b id="pmSpreadTotal">—</b>, estimated from daily treasury inflows using the latest report-observed share available on each date. Earlier periods without comparable allocation reports use a historical 10% assumption.</span>
-      <span><b>Protocol Treasury</b> — current on-chain USDC balance. Balance changes are a transparent inflow proxy, but internal transfers or withdrawals may not be operating revenue. <a href="https://arbiscan.io/address/0x5e91b40467fb8902c46a7b6cb90482363188d645" target="_blank" rel="noopener">0x5e91…d645 ↗</a></span>
-      <span><b>Settlement Pool Factory</b> creates settlement pools. It is infrastructure, not a direct revenue wallet. <a href="https://arbiscan.io/address/0x0F820B9afC270d658a9fD7D16B1Bdc45b70f074C" target="_blank" rel="noopener">0x0F820…074C ↗</a></span>
-    </details>
-    <div class="pm-metrics">
+<section class="card tsec tg-hide olp-workspace" data-tg="olp">
+  <header class="olp-header"><h2>OLP operating review</h2><p>Reported market-making results and on-chain movements in the Core OLP Vault.</p></header>
+  <div class="olp-review">
+  <section class="olp-performance" aria-labelledby="olp-performance-title">
+  <h3 id="olp-performance-title">Reported performance</h3>
+  <div class="olp-kpis">
+    <article><span>Latest reported two-week PnL</span><strong id="olpPeriodPnl">—</strong></article>
+    <article><span>Lifetime PnL as reported</span><strong id="olpLifetimePnl">—</strong></article>
+  </div>
+  <p id="olpReportDate"></p>
+  <div class="olp-chart-toolbar">
+    <fieldset id="olpRange"><legend>Report history range</legend>
+      <button type="button" data-days="90" aria-pressed="true">90D</button>
+      <button type="button" data-days="180" aria-pressed="false">180D</button>
+      <button type="button" data-days="0" aria-pressed="false">All</button>
+    </fieldset>
+  </div>
+  <div class="olp-chart-pair">
+    <section><h4>Two-week PnL</h4><ol class="olp-report-bars" id="olpReportBars"></ol></section>
+    <section><h4>Reported lifetime PnL</h4><canvas id="olpLifetimeChart" role="img" aria-label="Reported lifetime OLP PnL over time, in US dollars"></canvas><p id="olpLifetimeRange"></p></section>
+  </div>
+  <details><summary>Report history and sources</summary>
+    <div class="tbl-wrap"><table><thead><tr><th>Report date</th><th>Two-week PnL</th><th>Lifetime PnL</th></tr></thead><tbody id="olpReportHistory"></tbody></table></div>
+  </details>
+  </section>
+  <section class="olp-wallet" aria-labelledby="olp-wallet-title">
+  <h3 id="olp-wallet-title">Core OLP Vault</h3>
       <div class="pm-metric">
         <strong id="pmOlpBalance">syncing</strong><span>Core OLP Vault USDC</span>
         <div class="pm-growth" aria-label="Core OLP wallet net USDC movements">
@@ -9159,8 +9274,8 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
           <small class="pm-growth-note"><b>Negative = outflows exceeded inflows.</b> Capital can move to settlement pools or external hedge venues, so this is not OLP PnL or total TVL.</small>
         </div>
         <small class="pm-formula" id="pmOlpFormula">Formula: <b>USDC balanceOf(Core OLP Vault)</b></small>
-        <details class="pm-olp-audit" aria-label="Verified Core OLP Vault inflows and outflows">
-          <summary><b>Verified USDC flows</b><span class="pm-olp-toggle"></span></summary>
+        <details open class="pm-olp-audit" aria-label="Verified Core OLP Vault inflows and outflows">
+          <summary><b>Trace a week of USDC transfers</b><span class="pm-olp-toggle"></span></summary>
           <header><small>Oct 30 → Nov 6, 2026 · 14:13 SGT · 7 days</small></header>
           <dl class="pm-olp-flow">
             <div><dt>↓ Into vault</dt><dd class="pm-olp-in" title="262,639,302.024124 USDC">+262.64M</dd></div>
@@ -9178,6 +9293,22 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
           <small class="pm-olp-blocks">Arbitrum: <a href="https://arbiscan.io/block/519595162" target="_blank" rel="noopener">519595162 ↗</a> → <a href="https://arbiscan.io/block/521708479" target="_blank" rel="noopener">521708479 ↗</a></small>
         </details>
       </div>
+  </section>
+  </div>
+  <p><a href="#implied">How spreads and costs flow to OLP &rarr;</a></p>
+</section>
+
+<div class="protocol-map tsec tg-hide" data-tg="implied">
+  <div class="pm-panel">
+    <div class="pm-title">Protocol money map</div>
+    <div class="pm-money-flow" id="pmSankey" aria-label="30-day treasury, estimated cost and OLP remainder"></div>
+    <details class="pm-cap"><summary>Definitions &amp; sources</summary>
+      <span><b>Core OLP Vault</b> quotes liquidity and absorbs trading flow. The non-treasury portion funds market-making costs, rewards, and residual OLP PnL; the vault balance itself is not company revenue. <a href="https://arbiscan.io/address/0x74bbbb0e7f0bad6938509dd4b556a39a4db1f2cd" target="_blank" rel="noopener">0x74bbbb…1f2cd ↗</a></span>
+      <span><b>Implied gross spreads</b> — <b id="pmSpreadTotal">—</b>, estimated from daily treasury inflows using the latest report-observed share available on each date. Earlier periods without comparable allocation reports use a historical 10% assumption.</span>
+      <span><b>Protocol Treasury</b> — current on-chain USDC balance. Balance changes are a transparent inflow proxy, but internal transfers or withdrawals may not be operating revenue. <a href="https://arbiscan.io/address/0x5e91b40467fb8902c46a7b6cb90482363188d645" target="_blank" rel="noopener">0x5e91…d645 ↗</a></span>
+      <span><b>Settlement Pool Factory</b> creates settlement pools. It is infrastructure, not a direct revenue wallet. <a href="https://arbiscan.io/address/0x0F820B9afC270d658a9fD7D16B1Bdc45b70f074C" target="_blank" rel="noopener">0x0F820…074C ↗</a></span>
+    </details>
+    <div class="pm-metrics">
       <div class="pm-metric">
         <strong id="pmTreasuryTotal">—</strong><span>current treasury balance</span>
         <div class="pm-growth" aria-label="Treasury rolling balance growth">
@@ -9311,104 +9442,6 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   </div>
 </section>
 
-<div class="card cal earnings-workspace tsec" data-tg="overview">
-  <div class="earnings-workspace-head">
-    <div class="earnings-workspace-title">
-      <div class="earnings-eyebrow"><span class="live-dot"></span> ET earnings workspace · live · <span id="liveExactClock">— ET</span></div>
-      <h2>Treasury Inflow and Implied Spreads <span class="tag" id="calTag">daily totals</span></h2>
-      <details class="cap-note">
-        <summary><b>Inflow</b> is the treasury wallet change &middot; <b>Spreads</b> are estimated<span class="cap-note-hint">what these mean</span></summary>
-        <div class="cap-note-body">
-          <p><b>Data policy:</b> Treasury inflow is measured from changes in the on-chain USDC wallet balance. Implied gross spreads use allocation ratios observed in official biweekly reports. Non-revenue transfers and exact policy-change dates are not independently verified.</p>
-          <p><b>Net treasury inflow</b> is the change in USDC held by Variational's on-chain treasury wallet. It is directly measurable on Arbiscan, but non-revenue transfers could also change the balance.</p>
-          <p><b>Implied gross spreads</b> are estimated from treasury inflow using the share observed in the official report for that period. Recent reports show <b id="calSharePct">&mdash;</b>; current official Docs also state 20%, subject to change.</p>
-          <p>The non-treasury remainder covers market-making costs, rewards, and residual OLP PnL. It is not automatically OLP revenue. A day closes at 00:00 ET; today stays pending until then.</p>
-        </div>
-      </details>
-    </div>
-    <div class="earnings-controls">
-      <div class="seg" id="calSeg">
-        <button type="button" data-c="day" class="on">Daily</button>
-        <button type="button" data-c="week">Weekly</button>
-        <button type="button" data-c="month">Monthly</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="earnings-collapse-body">
-    <div class="earnings-summary" aria-label="Live treasury earning windows">
-      <div class="earnings-summary-cell current">
-        <span id="liveHourLabel">Current ET hour</span>
-        <strong class="ticker" id="ticker">$0<span class="cents">.00</span></strong>
-        <small id="tickerSub"><b>Live</b> · earned so far</small>
-      </div>
-      <div class="earnings-summary-cell"><span>Rolling 12 hours</span><strong id="ac12h">—</strong><small>Net treasury inflow</small></div>
-      <div class="earnings-summary-cell"><span>Rolling 24 hours</span><strong id="ac24h">—</strong><small>Net treasury inflow</small></div>
-      <div class="earnings-summary-cell"><span>Rolling 7 days</span><strong id="ac7d">—</strong><small>Net treasury inflow</small></div>
-    </div>
-
-    <div class="earnings-main">
-      <section class="earnings-calendar-pane">
-        <div class="cal-head">
-          <div class="cal-title" id="calTitle">—</div>
-          <div class="cal-nav">
-            <button type="button" id="calPrev">‹ Prev</button>
-            <button type="button" id="calToday">Latest</button>
-            <button type="button" id="calNext">Next ›</button>
-          </div>
-        </div>
-        <div class="hist-row" id="histMonths"></div>
-        <div class="cal-metric-key" aria-label="Calendar metric definitions">
-          <span><i class="measured"></i><b>Treasury inflow</b> measured from the on-chain wallet</span>
-          <span><i class="modeled"></i><b>Gross spreads*</b> implied from the official report share</span>
-          <span class="cal-cost-key">* Estimated: gross spreads = treasury inflow / report-observed share. Hedging/MM = gross spreads x trailing 25-week report-weighted cost rate. OLP remainder = gross spreads - treasury - hedging/MM, before rewards; not net profit.</span>
-        </div>
-        <div class="cal-scroll">
-          <div class="cal-months" id="calMonths"></div>
-          <div class="cal-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-          <div class="cal-grid" id="calGrid"></div>
-        </div>
-        <div class="cal-legend">
-          <span>less</span>
-          <span class="sc" style="background:#0f1826"></span>
-          <span class="sc" style="background:rgba(34,230,160,.28)"></span>
-          <span class="sc" style="background:rgba(34,230,160,.55)"></span>
-          <span class="sc" style="background:rgba(34,230,160,.8)"></span>
-          <span class="sc" style="background:linear-gradient(92deg,var(--grn),var(--cyan))"></span>
-          <span>more</span>
-        </div>
-      </section>
-
-      <aside class="earnings-inspector" aria-label="Selected date earnings total">
-        <div class="earnings-inspector-head">
-          <div class="earnings-inspector-title">
-            <div class="earnings-inspector-dateblock">
-              <span id="calInspectorDate">Select a date</span>
-              <div class="earnings-live-sync is-pending" id="calLiveSync"><i aria-hidden="true"></i><span id="calLiveSyncText">Live sync · checking ET clock</span></div>
-            </div>
-            <i class="earnings-status pending" id="calInspectorStatus">Pending</i>
-          </div>
-          <div class="cal-sel" id="calSel">
-            <div class="cal-sel-figs">
-              <div class="cal-sel-fig"><span class="cal-sel-k">Treasury inflow</span><div class="amt pos" id="calAmt">—</div></div>
-              <div class="cal-sel-fig spread"><span class="cal-sel-k">Gross spreads*</span><div class="amt" id="calSpread">—</div></div>
-              <div class="cal-sel-fig"><span class="cal-sel-k">Hedging / MM*</span><div class="amt" id="calHedging">—</div></div>
-              <div class="cal-sel-fig"><span class="cal-sel-k">OLP before rewards*</span><div class="amt" id="calOlpRemaining">—</div></div>
-            </div>
-            <div class="lab" id="calLab">Click a calendar cell to inspect it.</div>
-            <div class="earnings-inspector-actions">
-              <button class="share-btn" id="calShare" type="button">𝕏 Share</button>
-              <button class="share-btn ghost" id="calCopy" type="button">⧉ Copy</button>
-            </div>
-          </div>
-          <div class="earnings-day-progress" aria-hidden="true"><i id="calInspectorProgress"></i></div>
-        </div>
-
-      </aside>
-    </div>
-  </div>
-</div>
-
 <div class="note tsec" id="note" data-tg="overview"></div>
 
 <div class="card market-activity tsec" data-tg="overview">
@@ -9498,6 +9531,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
     </div>
     <div class="activity-outcome"><b id="fmDailyBurn">—</b><span id="fmBurnLabel">intended buyback allocation (not yet executed)</span><small id="fmDailyBurnFormula">inflow × 100% (intended, not yet executed burn)</small></div>
     <div class="activity-valuation" id="fmValLine"></div>
+    <p class="eff-note"><a href="#implied">How spreads, treasury and OLP are calculated &rarr;</a></p>
   </div>
   <div class="eff-ratios">
     <div class="er"><div class="er-v" id="erVolFee">—</div><div class="er-l">volume per <b>$1 implied gross spread</b></div></div>
@@ -9556,6 +9590,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 </section>
 
 <div class="card tsec tg-hide" data-tg="implied" style="margin-top:16px">
+  <p class="eff-note"><a href="#efficiency">View operating metrics and efficiency &rarr;</a></p>
   <h2>Implied Spreads <span class="tag">money circuit</span></h2>
   <div class="cap">One view for the whole engine: volume creates customer spread payments and open interest shows capacity. The latest three official reports put exactly 20% of gross spreads into treasury; current official Docs also state 20%, subject to change. Historical estimates use period-specific report shares.</div>
   <section class="cash-path" aria-label="Separate protocol and OLP money flows">
@@ -9737,7 +9772,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   </div>
 </div>
 
-<div class="card tsec tg-hide" data-tg="efficiency" style="margin-top:16px">
+<div class="card tsec tg-hide" data-tg="implied" style="margin-top:16px">
   <h2>How this is calculated <span class="tag">for the team to verify</span></h2>
   <div class="cap">Every number above is derived from two public sources — verify each step:</div>
   <div class="method">
@@ -11615,18 +11650,18 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 
 <script src="market-regime-data.js?v=0d0713472802" defer></script>
 <script src="money-flow-sankey.js?v=22c2e55ef8e5" defer></script>
-<script src="dashboard.js?v=reports-20261127" defer></script>
+<script src="dashboard.js?v=olp-report-trends" defer></script>
 <script src="points-sell-plan.js?v=20261128-linked" defer></script>
 <script src="lighter-compare.js?v=20261104d" defer></script>
 <script src="paths-panels.js?v=20261119-series-b" defer></script>
 <script src="playbook-panels.js?v=ddd6402a1805" defer></script>
 <script src="monitors-panels.js?v=12956adea963" defer></script>
 <script src="whales-panels.js?v=a9cd96dde562" defer></script>
-<script src="i18n-dict.js?v=20261125-investors" defer></script>
-<script src="i18n.js?v=20261119-series-b" defer></script>
-<script src="app-inline.js?v=overview-fundamentals-1" defer></script>
+<script src="i18n-dict.js?v=20261203-navigation" defer></script>
+<script src="i18n.js?v=20261202b-overview" defer></script>
+<script src="app-inline.js?v=daily-earnings-ledger" defer></script>
 <script src="landing-e.js?v=83845294b2c2" defer></script>
-<script src="crypto-news.js?v=20261103-geopolitics" defer></script>
+<script src="crypto-news.js?v=responsive-1" defer></script>
 <script src="comparison-lab-panels.js?v=5aeafd7204e4" defer></script>
 <script src="pretge-panels.js?v=c0d250616b73" defer></script>
 <script src="pro-derivatives-data.js?v=d02794dfe278" defer></script>
@@ -11637,11 +11672,12 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <script src="good-content-visuals.js?v=20261102" defer></script>
 <script src="good-content.js?v=20261102-layout" defer></script>
 <script src="buybacks-panels.js?v=20261104c" defer></script>
-<script src="tge-groups.js?v=20261104-buybacks" defer></script>
+<script src="tge-groups.js?v=olp-workspace" defer></script>
 <script src="reports-clean.js?v=e3086d47c64c" defer></script>
 <script src="reports-ledger.js?v=20261129-refined" defer></script>
 <script src="pretge-health.js?v=20261104-flow" defer></script>
 <script src="pretge-flow.js?v=20261104" defer></script>
+<script src="overview-refresh.js?v=overview-periods" defer></script>
 <script src="ui-ready.js?v=c53f653fe7f4" defer></script>
 </body>
 </html>

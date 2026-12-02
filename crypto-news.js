@@ -247,7 +247,7 @@
 
     function step(dir) {
       var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      track.scrollBy({ left: dir * Math.max(200, track.clientWidth * 0.9), behavior: smooth ? 'smooth' : 'auto' });
+      track.scrollBy({ left: dir * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
     }
 
     prev.addEventListener('click', function () { step(-1); });

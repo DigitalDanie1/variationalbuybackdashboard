@@ -7,3 +7,52 @@
 #v2CryptoNews .srv2-news-date{white-space:nowrap}
 @media(max-width:600px){.history-filters button{min-height:44px;padding:8px;font-size:11px}.history-selects select{min-height:40px}.history-timeline .srv2-news-title{font-size:25px!important}.history-timeline .srv2-news-item{width:min(290px,85vw)}}
 @media(max-width:600px){.history-controls{gap:12px}.history-selects{width:100%;flex-wrap:nowrap;gap:10px}.history-selects label{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:5px}.history-selects select{width:100%;min-width:0}.history-selects>span{display:none}.history-scope{margin-bottom:18px}}
+
+/* Card and chart breakpoints follow the space inside the dashboard shell. */
+body.v2-dashboard #main{container:dashboard-content / inline-size}
+#v2CryptoNews.history-timeline{--history-gap:clamp(12px,1.25cqi,20px);--history-columns:1}
+#v2CryptoNews.history-timeline .srv2-news-track{gap:var(--history-gap);padding-bottom:12px}
+#v2CryptoNews.history-timeline .srv2-news-item{
+  width:calc((100% - (var(--history-columns) - 1) * var(--history-gap)) / var(--history-columns));
+}
+#v2CryptoNews.history-timeline .srv2-news-wrap::after{display:none}
+#v2CryptoNews.history-timeline .srv2-news-card{padding:clamp(14px,1.5cqi,22px);border-radius:8px}
+#v2CryptoNews.history-timeline .srv2-news-nav{display:flex}
+#v2CryptoNews.history-timeline .srv2-news-hl{overflow-wrap:anywhere}
+#v2CryptoNews.history-timeline .history-controls{gap:8px 16px}
+#v2CryptoNews.history-timeline .history-scope{margin-bottom:clamp(12px,2cqi,24px)}
+
+@container dashboard-content (min-width:600px){#v2CryptoNews.history-timeline{--history-columns:2}}
+@container dashboard-content (min-width:900px){#v2CryptoNews.history-timeline{--history-columns:3}}
+@container dashboard-content (min-width:1200px){#v2CryptoNews.history-timeline{--history-columns:4}}
+@container dashboard-content (min-width:1560px){#v2CryptoNews.history-timeline{--history-columns:5}}
+
+body.v2-dashboard #main>.historical-combo:not(.tg-hide){
+  --history-panel-pad:clamp(14px,2cqi,26px);
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:10px clamp(16px,2.6cqi,38px)!important;
+  padding:var(--history-panel-pad)!important;
+  border:1px solid var(--ov-border,var(--line))!important;
+  border-radius:10px!important;
+  background:var(--ov-surface,var(--panel))!important;
+}
+body.v2-dashboard #main>.historical-combo>*{min-width:0}
+.historical-combo .chart-tools,
+.historical-combo .fc-target,
+.historical-combo .legend,
+.historical-combo #seg{flex-wrap:wrap;max-width:100%}
+.historical-combo .interval-block{min-width:0}
+body.v2-dashboard #main>.historical-combo>#curve{height:clamp(220px,30cqi,355px)!important}
+.historical-combo #bars{height:clamp(200px,26cqi,330px)}
+@container dashboard-content (max-width:899px){
+  body.v2-dashboard #main>.historical-combo:not(.tg-hide){
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto!important;
+  }
+  body.v2-dashboard #main>.historical-combo>.interval-block,
+  body.v2-dashboard #main>.historical-combo>.hist-inline-table{grid-column:1!important;grid-row:auto!important}
+  body.v2-dashboard #main>.historical-combo>.interval-block{
+    margin-top:12px;padding-top:18px;border-top:1px solid var(--ov-border,var(--line));
+  }
+}

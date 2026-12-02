@@ -688,6 +688,7 @@
   var applying = false;
 
   function translateNode(node) {
+    if (node.parentElement && node.parentElement.closest('[data-i18n-owned]')) return;
     var base = originals.get(node);
     if (base === undefined) {
       base = node.nodeValue;
@@ -711,6 +712,7 @@
   var attrOriginals = new WeakMap();
 
   function translateAttrs(el) {
+    if (el.closest('[data-i18n-owned]')) return;
     var store = attrOriginals.get(el);
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i];

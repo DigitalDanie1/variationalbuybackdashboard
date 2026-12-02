@@ -48,15 +48,20 @@
   /* Canonical order. Rails are reordered to match this, so it does not matter where the
      panel files happened to insert their buttons. */
   var GROUPS = [
-    { k: 'pre',  label: 'Pre-TGE',  note: 'Measuring the protocol',
-      tabs: ['overview', 'daily-news', 'efficiency', 'comparison', 'pretge', 'tokenomics',
-             'historical', 'biweekly', 'implied', 'roadmap'] },
-    /* Points sits here, not in Pre-TGE: "what my points are worth at each FDV" is a question
-       about the listing, and it makes the group read as one sequence — how much do I get,
-       what shape does it take, what do I do about it. */
-    { k: 'post', label: 'Post-TGE', note: 'After the token lists',
-      tabs: ['points', 'paths', 'plan', 'monitors', 'buybacks', 'comparing-revenue', 'good-content', 'whales', 'whales-next', 'variational-pro'] }
+    { k: 'pre', label: 'Pre-TGE', note: 'Measuring the protocol', sections: [
+      ['Protocol', ['overview', 'comparison', 'daily-news', 'olp', 'historical']],
+      ['Research', ['efficiency', 'implied', 'biweekly']],
+      ['Token', ['pretge', 'tokenomics', 'roadmap']]
+    ] },
+    { k: 'post', label: 'Post-TGE', note: 'After the token lists', sections: [
+      ['Token', ['points', 'buybacks']],
+      ['Research', ['paths', 'plan', 'comparing-revenue', 'good-content']],
+      ['Market analytics', ['monitors', 'whales', 'whales-next', 'variational-pro']]
+    ] }
   ];
+  GROUPS.forEach(function (group) {
+    group.tabs = group.sections.flatMap(function (section) { return section[1]; });
+  });
 
   /* Headings carry the same two strings as the switch and are capitalised in CSS, not in the
      DOM. One string per idea instead of two: the translation dictionary here is rebuilt by a
@@ -146,6 +151,24 @@
     /* Anything this file does not know about (a tab added later) keeps its place after the
        block rather than disappearing, and is left ungrouped so it shows in every mode. */
     if (mark.parentNode) mark.parentNode.removeChild(mark);
+  }
+
+  function sectionHeadings(rail) {
+    if (rail.matches('.srv2-workspace-list')) return;
+    rail.querySelectorAll('.tge-section').forEach(function (heading) { heading.remove(); });
+    GROUPS.forEach(function (group) {
+      group.sections.forEach(function (section) {
+        var first = section[1].map(function (tab) {
+          return rail.querySelector('[data-open-tab="' + tab + '"]');
+        }).find(Boolean);
+        if (!first) return;
+        var heading = document.createElement('div');
+        heading.className = 'tge-section';
+        heading.dataset.tgeSection = group.k;
+        heading.textContent = section[0];
+        rail.insertBefore(heading, first);
+      });
+    });
   }
 
   function headings(rail) {
@@ -238,6 +261,9 @@
       if (!firstShown && !b.hidden) firstShown = b;
     });
     if (firstShown) firstShown.classList.add('tge-first');
+    rail.querySelectorAll('.tge-section').forEach(function (heading) {
+      heading.hidden = heading.dataset.tgeSection !== mode;
+    });
     rail.dataset.tgeView = mode;
   }
 
@@ -727,7 +753,11 @@
     document.documentElement.classList.toggle('alpha-lock', locked());   /* before first paint of the rails */
     RAILS.forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (rail) {
-        arrange(rail); headings(rail); switcher(rail); renumber(rail);
+        arrange(rail);
+        headings(rail);
+        sectionHeadings(rail);
+        switcher(rail);
+        renumber(rail);
       });
     });
     arrangeTabBar();

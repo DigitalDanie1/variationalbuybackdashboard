@@ -31,7 +31,7 @@ function render(){
 function place(){
  var active=document.querySelector('#tabs button.on[data-tab]');
  var tab=active&&active.dataset.tab;
- var allowed=tab==='implied'||tab==='efficiency';
+ var allowed=tab==='implied';
  box.hidden=!allowed;
  if(!allowed)return;
  var owner=document.querySelector('.tsec[data-tg="'+tab+'"]');
