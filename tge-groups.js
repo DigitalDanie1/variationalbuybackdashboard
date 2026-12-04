@@ -237,7 +237,7 @@
        not a tab to hide. */
     rail.querySelectorAll('[data-open-tab]').forEach(function (b) {
       var g = b.dataset.tgeGroup;
-      b.hidden = !(!g || g === mode);
+      b.hidden = false;
     });
     /* Only one group is ever on screen, so only its heading is — and what that heading is
        for is the sub-line, not the name. The name is already lit in the switch directly
@@ -747,23 +747,52 @@
     document.head.appendChild(st);
   }
 
+  function unifiedRail(rail) {
+    rail.classList.add('vm-unified-nav');
+    rail.querySelectorAll('.tge-switch,.tge-ghead,.tge-section,.srv2-nav-label').forEach(function(n){n.remove();});
+    var groups=[
+      ['', ['overview']],
+      ['Protocol', ['daily-news','olp','historical','efficiency','implied','biweekly']],
+      ['Markets', ['comparison','comparing-revenue','monitors','variational-pro']],
+      ['Token', ['tokenomics','points','buybacks','whales','whales-next']],
+      ['Research', ['pretge','paths','plan','good-content','roadmap']]
+    ];
+    var first=rail.querySelector('[data-open-tab]');if(!first)return;
+    var marker=document.createComment('unified-navigation');rail.insertBefore(marker,first);
+    groups.forEach(function(group){
+      var buttons=group[1].map(function(id){return rail.querySelector('[data-open-tab="'+id+'"]');}).filter(Boolean);
+      if(!buttons.length)return;
+      if(group[0]){var heading=document.createElement('div');heading.className='vm-nav-heading';heading.textContent=group[0];rail.insertBefore(heading,marker);}
+      buttons.forEach(function(button){button.hidden=false;rail.insertBefore(button,marker);});
+    });
+    marker.remove();
+    var style=document.getElementById('vm-unified-navigation-style');
+    if(!style){style=document.createElement('style');style.id='vm-unified-navigation-style';style.textContent=`
+      .vm-unified-nav{gap:2px!important;overflow-y:auto!important}
+      .vm-unified-nav .tge-switch,.vm-unified-nav .tge-ghead,.vm-unified-nav .tge-section{display:none!important}
+      .vm-unified-nav .vm-nav-heading{margin:22px 10px 7px;color:var(--v2-dim);font:500 12px/1.5 var(--sans);letter-spacing:0}
+      .vm-unified-nav button[data-open-tab]{display:flex!important;align-items:center!important;position:relative;min-height:35px!important;height:35px!important;padding:7px 11px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--v2-dim)!important;flex-shrink:0}
+      .vm-unified-nav button[data-open-tab]>span{display:none!important}
+      .vm-unified-nav button[data-open-tab] strong{font:500 13px/1.4 var(--sans)!important;letter-spacing:0!important}
+      .vm-unified-nav button[data-open-tab]:hover{background:color-mix(in srgb,var(--v2-text) 5%,transparent)!important;color:var(--v2-text)!important}
+      .vm-unified-nav button[data-open-tab].on{background:color-mix(in srgb,var(--v2-text) 9%,transparent)!important;color:var(--v2-text)!important}
+      .vm-unified-nav button[data-open-tab].on:before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--v2-accent);border-radius:2px}
+      @media(max-width:1100px){.vm-unified-nav .vm-nav-heading{margin:0 8px;font-size:11px;white-space:nowrap;flex-shrink:0}.vm-unified-nav{overflow-x:auto!important}.vm-unified-nav button[data-open-tab]{width:auto!important}}
+    `;document.head.appendChild(style);}
+  }
+
   function boot() {
     injectCss();
     guardShowTab();
     document.documentElement.classList.toggle('alpha-lock', locked());   /* before first paint of the rails */
     RAILS.forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (rail) {
-        arrange(rail);
-        headings(rail);
-        sectionHeadings(rail);
-        switcher(rail);
-        renumber(rail);
+        unifiedRail(rail);
       });
     });
     arrangeTabBar();
     followHash();
     apply();
-    reconcileTab();
     window.addEventListener('hashchange', followHash);
     guardEvents();
     checkKey();
