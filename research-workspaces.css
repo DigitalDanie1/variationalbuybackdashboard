@@ -1,4 +1,7 @@
 .rw-page[hidden]{display:none!important}
+body.rw-mode .rw-page>.rw-block[hidden],body.rw-mode .rw-page>.rw-fold[hidden]{display:none!important}
+body.rw-mode .rw-page>.rw-fold{border:0!important;padding:0!important;margin:0!important}
+body.rw-mode .rw-page>.rw-fold>summary,body.rw-mode .rw-page>.rw-block>h2{display:none!important}
 @media(max-width:1100px){html body.rw-active.v2-dashboard #main,html body.rw-active.v2-dashboard.v2-overview #main{padding-top:calc(76px + var(--rw-nav-height,100px))!important;margin-left:0!important}}
 body.rw-active .srv2-global-nav.rw-sidebar{display:flex!important}
 body.rw-active .srv2-global-nav.rw-sidebar .rw-nav-group{display:block!important;visibility:visible!important;opacity:1!important}

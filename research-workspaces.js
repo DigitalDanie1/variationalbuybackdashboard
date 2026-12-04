@@ -10,6 +10,16 @@
    {id:'biweekly',name:'Research Library',title:'Research library',question:'Read disclosed operating reports, test valuation assumptions, and inspect launch scenarios and product milestones.',sections:[['Official operating reports','.reports-page',false],['Pre-launch valuation research','[data-tg="pretge"]',true],['HYPE & LIT listing analogues','[data-tg="paths"]',true],['Listing scenario workbook','[data-tg="plan"]',true],['Research notes','[data-tg="good-content"]',true],['Product roadmap','[data-tg="roadmap"]',true]],aliases:['biweekly','pretge','paths','plan','good-content','roadmap']}
   ];
   const roots=new Map();
+  const selected=new Map();
+  function selectTopic(def,block,save){
+   if(!block)return;
+   selected.set(def.id,block.id);
+   roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(panel){panel.hidden=panel!==block;panel.setAttribute('role','tabpanel');if(panel.tagName==='DETAILS')panel.open=panel===block;});
+   roots.get(def.id).querySelector('.rw-heading h1').textContent=def.id==='overview'?def.title:block.firstElementChild.textContent;
+   document.querySelectorAll('.rw-subtopic').forEach(function(button){const active=button.dataset.rwTarget===block.id;button.classList.toggle('on',active);button.setAttribute('aria-selected',String(active));});
+   if(save){const url=new URL(location.href);url.searchParams.set('view',block.id);history.replaceState(null,'',url);}
+   requestAnimationFrame(function(){window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new Event('resize'));});
+  }
   const cards=[['24H trading volume','marketLiveVol','Official live stats'],['Open interest','marketLiveOi','Official live stats'],['Treasury balance','pmTreasuryTotal','On-chain USDC'],['30D treasury net inflow','marketEarn30','Wallet balance change']];
   definitions.forEach(function(def){
    const page=document.createElement('section');page.className='rw-page';page.dataset.workspace=def.id;page.hidden=true;
@@ -32,7 +42,7 @@
     const block=document.createElement(entry[2]?'details':'section');block.className=entry[2]?'rw-fold':'rw-block';block.id='rw-'+def.id+'-'+index;
     const heading=document.createElement(entry[2]?'summary':'h2');heading.textContent=entry[0];block.append(heading);
     nodes.forEach(function(node){node.classList.add('rw-content');node.dataset.rwOriginal=node.dataset.tg;block.append(node);});page.append(block);
-    const jump=document.createElement('button');jump.type='button';jump.textContent=entry[0];jump.addEventListener('click',function(){if(entry[2])block.open=true;block.scrollIntoView({behavior:'smooth',block:'start'});});outline.append(jump);
+    const jump=document.createElement('button');jump.type='button';jump.textContent=entry[0];jump.addEventListener('click',function(){selectTopic(def,block,true);});outline.append(jump);
     if(entry[2])block.addEventListener('toggle',function(){if(block.open)window.dispatchEvent(new Event('resize'));});
    });
    roots.set(def.id,page);main.prepend(page);
@@ -53,7 +63,8 @@
     const sub=document.createElement('div');sub.className='rw-subnav';sub.dataset.rwParent=def.id;sub.id='rw-subnav-'+railIndex+'-'+def.id;sub.hidden=true;button.setAttribute('aria-controls',sub.id);
     roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(block){
      const topic=document.createElement('button');topic.type='button';topic.className='rw-subtopic';topic.textContent=block.firstElementChild.textContent;topic.dataset.rwTarget=block.id;
-     topic.addEventListener('click',function(){window.showTab(def.id,{scroll:false});if(block.tagName==='DETAILS')block.open=true;expand(def.id);document.querySelectorAll('.rw-subtopic').forEach(b=>{const active=b.dataset.rwTarget===block.id;b.classList.toggle('on',active);if(active)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});requestAnimationFrame(()=>{block.scrollIntoView({behavior:'smooth',block:'start'});window.dispatchEvent(new Event('resize'));});});sub.append(topic);
+     topic.setAttribute('role','tab');topic.setAttribute('aria-controls',block.id);
+     topic.addEventListener('click',function(){window.showTab(def.id,{scroll:false});expand(def.id);selectTopic(def,block,true);});sub.append(topic);
     });
     button.addEventListener('click',function(){const collapse=expanded===def.id;window.showTab(def.id);expand(collapse?null:def.id);});group.append(button,sub);rail.insertBefore(group,anchor);
    });
@@ -73,7 +84,12 @@
    // Preserve the original data attributes and IDs used by renderers and source links.
    // Workspace visibility is owned here; child sections no longer act as independent pages.
    roots.get(def.id).querySelectorAll('.rw-content').forEach(n=>n.classList.remove('tg-hide'));
-   if(name!==def.id){const target=roots.get(def.id).querySelector('[data-rw-original="'+name+'"]');if(target){const fold=target.closest('details.rw-fold');if(fold)fold.open=true;}}
+   const page=roots.get(def.id);
+   const requested=new URL(location.href).searchParams.get('view');
+   const blocks=Array.from(page.querySelectorAll(':scope>.rw-block,:scope>.rw-fold'));
+   const alias=name!==def.id?page.querySelector('[data-rw-original="'+name+'"]'):null;
+   const target=alias?alias.closest('.rw-block,.rw-fold'):blocks.find(b=>b.id===(requested||selected.get(def.id)))||blocks[0];
+   selectTopic(def,target,false);
    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
   }
   window.showTab=function(name,options){const result=prior.call(this,name,options);display(name);return result;};
