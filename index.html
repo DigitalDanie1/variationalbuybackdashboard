@@ -9594,7 +9594,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   <h2>Implied Spreads <span class="tag">money circuit</span></h2>
   <div class="cap">One view for the whole engine: volume creates customer spread payments and open interest shows capacity. The latest three official reports put exactly 20% of gross spreads into treasury; current official Docs also state 20%, subject to change. Historical estimates use period-specific report shares.</div>
   <section class="cash-path" aria-label="Separate protocol and OLP money flows">
-    <header><span>ONE DOLLAR · TWO DIFFERENT DESTINATIONS</span><h3>Gross spreads split. Only the treasury branch funds the VAR buyback plan.</h3></header>
+    <header><span>01 · FROM TRADING ACTIVITY TO TREASURY</span><h3>Follow one customer dollar. Only <em>20¢</em> reaches the protocol treasury.</h3><p class="cash-lede">This is the cleanest way to read the model: volume creates gross spreads, the spread is split, and the treasury leg is the only leg used for the intended VAR buyback.</p></header>
     <div class="cash-origin"><b>$1.00</b><strong>Customer gross spread</strong><span>Before hedging costs and rewards · current 20% / 80% allocation</span></div>
     <div class="cash-fork" aria-hidden="true"><span>↙ 20%</span><span>80% ↘</span></div>
     <div class="cash-branches">
@@ -9603,7 +9603,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
       </article>
       <article class="cash-olp"><div class="cash-role">B · OLP SIDE</div><h3>OLP pool before costs</h3><div class="cash-value">$0.80</div><div class="cash-equation">$1.00 − $0.20 = $0.80</div><b class="cash-badge">BEFORE COSTS · NOT OLP PROFIT</b><div class="cash-cost"><span>− Hedging / market-making costs</span><span>− Rewards and other reported deductions</span><strong>= OLP net PnL</strong></div><div class="cash-execution">DAILY OLP NET PnL <b>Not measured here</b></div><p>Use dated official reports for actual OLP results. A historical margin applied to today is an estimate.</p></article>
     </div>
-    <div class="cash-rule">Protocol revenue ≠ gross spreads ≠ OLP profit ≠ executed buybacks</div>
+    <div class="cash-rule"><b>Bottom line:</b> protocol revenue ≠ gross spreads ≠ OLP profit ≠ executed buybacks</div>
   </section>
   <div class="cash-totals"><h3>Cumulative estimates and current balances · different measurement bases</h3><div class="cash-total-grid">
     <article><span>Gross spreads · cumulative estimate</span><b id="impliedSpreadTotal">—</b><small>Σ (period treasury inflow ÷ period share)</small></article>

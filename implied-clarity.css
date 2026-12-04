@@ -8,6 +8,7 @@
 [data-tg="implied"] .flow-node{min-height:0;width:100%;box-sizing:border-box}
 }
 .cash-path{margin:22px 0;border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--panel)}
+.cash-path .cash-lede{max-width:760px;margin:0;color:var(--muted);font:14px/1.65 var(--sans)}.cash-path header h3 em{font-style:normal;color:var(--v2-accent)}.cash-rule b{color:var(--text,var(--ink))}
 .cash-path header>span{font:800 10px var(--mono);color:var(--muted);letter-spacing:1px}.cash-path header h3{font:750 22px/1.3 var(--sans);margin:8px 0 22px}
 .cash-origin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px;border:2px solid var(--text,var(--ink));border-radius:8px}.cash-origin>b{font:800 44px var(--mono)}.cash-origin>strong{font-size:18px}.cash-origin>span{font-size:12px;color:var(--muted)}
 .cash-fork,.cash-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.cash-fork{text-align:center;padding:12px;font:800 24px var(--mono)}
