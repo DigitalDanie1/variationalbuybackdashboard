@@ -843,7 +843,7 @@
     window.addEventListener('hashchange', followHash);
     guardEvents();
     checkKey();
-    compactNavigation();
+    // Research workspaces own the visible navigation.
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
