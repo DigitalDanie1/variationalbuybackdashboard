@@ -9,6 +9,9 @@
    {id:'tokenomics',name:'Token',title:'Token supply & value accrual',question:'Follow ownership, unlocks, treasury buybacks, and the connection between protocol performance and VAR.',sections:[['Supply, ownership & unlocks','.tokenomics-report',false],['Buybacks & burn activity','[data-tg="buybacks"]',true],['Points & allocation scenarios','[data-tg="points"]',true],['Wallet distribution','[data-tg="whales"]',true]],aliases:['tokenomics','points','buybacks','whales']},
    {id:'biweekly',name:'Research Library',title:'Research library',question:'Read disclosed operating reports, test valuation assumptions, and inspect launch scenarios and product milestones.',sections:[['Official operating reports','.reports-page',false],['Pre-launch valuation research','[data-tg="pretge"]',true],['HYPE & LIT listing analogues','[data-tg="paths"]',true],['Listing scenario workbook','[data-tg="plan"]',true],['Research notes','[data-tg="good-content"]',true],['Product roadmap','[data-tg="roadmap"]',true]],aliases:['biweekly','pretge','paths','plan','good-content','roadmap']}
   ];
+  const omni=definitions.find(d=>d.id==='efficiency');omni.name='Omni';omni.title='Omni analytics';
+  definitions.find(d=>d.id==='comparison').aliases=['comparison','comparing-revenue','monitors'];
+  definitions.splice(2,0,{id:'variational-pro',name:'Pro',title:'Pro analytics',question:'Explore Variational Pro product coverage and derivatives market benchmarks.',sections:[['Pro overview','[data-tg="variational-pro"]',false],['Derivatives benchmarks','[data-tg="derivatives"]',true]],aliases:['variational-pro','derivatives']});
   const roots=new Map();
   const selected=new Map();
   function selectTopic(def,block,save){
@@ -32,10 +35,10 @@
     cards.forEach(function(card){const box=document.createElement('article');box.innerHTML='<span>'+card[0]+'</span><strong data-rw-source="'+card[1]+'">—</strong><small>'+card[2]+'</small>';grid.append(box);});page.append(grid);
     const note=document.createElement('p');note.className='rw-basis';note.textContent='Volume is rolling 24H; OI is a current snapshot. Treasury net inflow is a wallet balance change and may include transfers. Source timestamps are shown with the underlying charts.';page.append(note);
     const actions=document.createElement('div');actions.className='rw-entry-links';
-    definitions.slice(1).forEach(function(target){const button=document.createElement('button');button.type='button';button.innerHTML='<strong>'+target.name+'</strong><span>'+({efficiency:'Earnings, cash flow & OLP',comparison:'Market share, fees & valuation',tokenomics:'Supply, unlocks & buybacks',biweekly:'Reports, assumptions & sources'}[target.id])+'</span>';button.addEventListener('click',()=>window.showTab(target.id));actions.append(button);});page.append(actions);
+    definitions.slice(1).forEach(function(target){const button=document.createElement('button');button.type='button';button.innerHTML='<strong>'+target.name+'</strong><span>'+({efficiency:'Earnings, cash flow & OLP','variational-pro':'Pro coverage & derivatives benchmarks',comparison:'Market share, fees & valuation',tokenomics:'Supply, unlocks & buybacks',biweekly:'Reports, assumptions & sources'}[target.id])+'</span>';button.addEventListener('click',()=>window.showTab(target.id));actions.append(button);});page.append(actions);
    }
    const outline=document.createElement('nav');outline.className='rw-outline';outline.setAttribute('aria-label',def.name+' sections');page.append(outline);
-   if(def.id==='comparison')def.sections.push(['Market monitoring','[data-tg="monitors"]',true],['Pro & derivatives coverage','[data-tg="variational-pro"],[data-tg="derivatives"]',true]);
+   if(def.id==='comparison')def.sections.push(['Market monitoring','[data-tg="monitors"]',true]);
    def.sections.forEach(function(entry,index){
     const nodes=Array.from(main.querySelectorAll(entry[1])).filter(n=>!n.closest('.rw-page'));
     if(!nodes.length)return;
@@ -58,7 +61,9 @@
    rail.querySelectorAll('.vm-category,.vm-nav-heading,.tge-switch,.tge-section,.tge-ghead,.srv2-nav-label').forEach(n=>n.remove());
    const anchor=rail.querySelector('[data-open-tab]');
    definitions.forEach(function(def){
+    if(def.id==='efficiency'){const label=document.createElement('div');label.className='rw-products-label';label.textContent='Products';rail.insertBefore(label,anchor);}
     const group=document.createElement('div');group.className='rw-nav-group';
+    if(def.id==='efficiency'||def.id==='variational-pro')group.classList.add('rw-product-group');
     const button=document.createElement('button');button.type='button';button.className='rw-nav-item';button.dataset.rwPage=def.id;button.textContent=def.name;button.setAttribute('aria-expanded','false');
     const sub=document.createElement('div');sub.className='rw-subnav';sub.dataset.rwParent=def.id;sub.id='rw-subnav-'+railIndex+'-'+def.id;sub.hidden=true;button.setAttribute('aria-controls',sub.id);
     roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(block){
