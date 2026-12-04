@@ -6406,7 +6406,7 @@ html[data-ui-state="error"]::before{content:"Unable to load VAR-METRICS. Please 
   .srv2-rail button span{color:var(--v2-faint);font-size:9px}.srv2-rail button strong{font-size:10px;color:inherit}
   .srv2-rail button:hover,.srv2-rail button:focus-visible{border-color:var(--v2-accent-deep);color:var(--v2-text);outline:0}
   .srv2-rail button.on{color:var(--v2-bg);background:var(--v2-accent);border-color:var(--v2-accent)}
-  .srv2-home{margin-top:auto!important;border-color:var(--v2-line)!important;color:var(--v2-text)!important}.srv2-home span{font-size:14px!important;color:var(--v2-accent)!important}.srv2-rail small{font:700 8px var(--mono);letter-spacing:1.2px;color:var(--v2-faint);padding:9px 10px 0}
+  .srv2-home{margin-top:auto!important;border-color:var(--v2-line)!important;color:var(--v2-text)!important}.srv2-home span{font-size:14px!important;color:var(--v2-accent)!important}.srv2-rail small{font:700 8px var(--mono);letter-spacing:1.2px;color:var(--v2-faint);padding:9px 10px 0}.srv2-nav-label{display:block!important;flex:0 0 auto;font:800 8px var(--mono)!important;letter-spacing:1.2px;color:var(--v2-faint)!important;padding:10px 10px 2px!important}
   .srv2-top{grid-column:2/-1;border-bottom:1px solid var(--v2-line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;min-width:0}
   .srv2-top h1{font-size:16px;margin:0;letter-spacing:0}.srv2-ticker{display:flex;gap:28px}.srv2-ticker span{font:700 9px var(--mono);letter-spacing:1.2px;color:var(--v2-dim);text-transform:uppercase}.srv2-ticker b{color:var(--v2-text);font-size:13px;margin-left:7px}.srv2-sync{color:var(--v2-accent);font:700 10px var(--mono);letter-spacing:1px}
   .srv2-canvas{padding:26px;display:grid;grid-template-rows:auto minmax(350px,1fr) auto;gap:22px;border-right:1px solid var(--v2-line);min-width:0}
@@ -8726,6 +8726,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <link rel="stylesheet" href="reports-ledger.css?v=20261129-refined">
 <link rel="stylesheet" href="overview-refresh.css?v=overview-periods">
 <link rel="stylesheet" href="watermark.css?v=20261204">
+<link rel="stylesheet" href="post-tge.css?v=20261204">
 </head>
 <body>
 <div class="tipbar" id="tipbar" hidden>
@@ -8826,6 +8827,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 
 <aside class="srv2-global-nav" aria-label="Dashboard 2.0 navigation">
   <a class="srv2-logo srv2-logo-home" href="#landing" data-back-home aria-label="Return to landing page"><img src="variational-symbol-transparent.png?v=4" alt="Variational home"></a>
+  <small class="srv2-nav-label">PROTOCOL</small>
   <button type="button" data-open-tab="overview" aria-label="01 Overview"><span>01</span><strong>Overview</strong></button>
   <button type="button" data-open-tab="daily-news" aria-label="02 Daily Earnings"><span>02</span><strong>Daily Earnings</strong></button>
   <button type="button" data-open-tab="efficiency" aria-label="03 Fundamentals"><span>03</span><strong>Fundamentals</strong></button>
@@ -8833,9 +8835,11 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   <button type="button" data-open-tab="pretge" aria-label="05 Pre-TGE Comparison"><span>05</span><strong>Pre-TGE</strong></button>
   <button type="button" data-open-tab="tokenomics" title="Tokenomics / Fundraise history" aria-label="06 Tokenomics"><span>06</span><strong>Tokenomics</strong></button>
   <button type="button" data-open-tab="historical" aria-label="07 Historical Data"><span>07</span><strong>Historical Data</strong></button>
+  <small class="srv2-nav-label">RESEARCH</small>
   <button type="button" data-open-tab="biweekly" aria-label="08 Official Reports"><span>08</span><strong>Official Reports</strong></button>
   <button type="button" data-open-tab="olp"><span></span><strong>OLP</strong></button>
   <button type="button" data-open-tab="implied" aria-label="09 Money Mechanic"><span>09</span><strong>Money Mechanic</strong></button>
+  <small class="srv2-nav-label">TOKEN</small>
   <button type="button" data-open-tab="roadmap" aria-label="10 Roadmap"><span>10</span><strong>Roadmap</strong></button>
   <button type="button" data-open-tab="points" aria-label="11 Points Calculator"><span>11</span><strong>Points Calculator</strong></button>
   <button type="button" class="srv2-home" data-back-home aria-label="Back to home"><span>‹</span><strong>Back to Home</strong></button>
@@ -8874,17 +8878,17 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <section class="signal-room-v2 tsec" data-tg="overview" aria-label="Variational Signal Room overview">
   <nav class="srv2-rail" aria-label="Signal Room navigation">
     <a class="srv2-logo srv2-logo-home" href="#landing" data-back-home aria-label="Return to landing page"><img src="variational-symbol-transparent.png?v=4" alt="Variational home"></a>
-    <button type="button" class="on" data-open-tab="overview" title="Overview" aria-label="01 Overview"><span>01</span><strong>Overview</strong></button>
+    <small class="srv2-nav-label">PROTOCOL</small><button type="button" class="on" data-open-tab="overview" title="Overview" aria-label="01 Overview"><span>01</span><strong>Overview</strong></button>
     <button type="button" data-open-tab="daily-news" title="Daily Earnings" aria-label="02 Daily Earnings"><span>02</span><strong>Daily Earnings</strong></button>
     <button type="button" data-open-tab="efficiency" title="Fundamentals" aria-label="03 Fundamentals"><span>03</span><strong>Fundamentals</strong></button>
     <button type="button" data-open-tab="comparison" title="Peer Comparison" aria-label="04 Peer Comparison"><span>04</span><strong>Comparison</strong></button>
     <button type="button" data-open-tab="pretge" title="Pre-TGE Comparison" aria-label="05 Pre-TGE Comparison"><span>05</span><strong>Pre-TGE</strong></button>
     <button type="button" data-open-tab="tokenomics" title="Tokenomics / Fundraise history" aria-label="06 Tokenomics"><span>06</span><strong>Tokenomics</strong></button>
     <button type="button" data-open-tab="historical" title="Historical Data" aria-label="07 Historical Data"><span>07</span><strong>Historical Data</strong></button>
-    <button type="button" data-open-tab="biweekly" title="Official Reports" aria-label="08 Official Reports"><span>08</span><strong>Official Reports</strong></button>
+    <small class="srv2-nav-label">RESEARCH</small><button type="button" data-open-tab="biweekly" title="Official Reports" aria-label="08 Official Reports"><span>08</span><strong>Official Reports</strong></button>
     <button type="button" data-open-tab="olp"><span></span><strong>OLP</strong></button>
     <button type="button" data-open-tab="implied" title="Money Mechanic" aria-label="09 Money Mechanic"><span>09</span><strong>Money Mechanic</strong></button>
-    <button type="button" data-open-tab="roadmap" title="Roadmap" aria-label="10 Roadmap"><span>10</span><strong>Roadmap</strong></button>
+    <small class="srv2-nav-label">TOKEN</small><button type="button" data-open-tab="roadmap" title="Roadmap" aria-label="10 Roadmap"><span>10</span><strong>Roadmap</strong></button>
     <button type="button" data-open-tab="points" title="Points Calculator" aria-label="11 Points Calculator"><span>11</span><strong>Points Calculator</strong></button>
     <button type="button" class="srv2-home" id="v2BackHome" title="Back to landing page" aria-label="Back to home"><span>‹</span><strong>Back to Home</strong></button>
     <small>SIGNAL ROOM 2.0</small>
@@ -10064,6 +10068,23 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
       <p>Latest round: $110M Series B at a $1.5B company valuation.</p>
     </article>
   </div>
+
+  <section class="post-tge-monitor" id="tkLive" aria-labelledby="tkLiveTitle">
+    <div class="cmp-section-head split">
+      <div><span class="cmp-eyebrow">POST-TGE MONITOR</span><h3 id="tkLiveTitle">What will be tracked after launch</h3></div>
+      <p>One place for the live token state: market activity, claims, treasury actions, and holder concentration. Until the contracts and token market are live, the cards stay explicitly marked as pending.</p>
+    </div>
+    <div class="post-tge-grid">
+      <article class="post-tge-card"><span>MARKET</span><strong>VAR price</strong><b>Not live yet</b><small>Live price, 24H volume, liquidity, and venue coverage after TGE.</small></article>
+      <article class="post-tge-card"><span>AIRDROP</span><strong>Claims &amp; destinations</strong><b>Awaiting claim contract</b><small>Claims tracked by wallet, with tokens grouped as held, sent to CEXs, or moved to DEXs.</small></article>
+      <article class="post-tge-card"><span>TREASURY</span><strong>Buybacks &amp; burns</strong><b>Policy live · execution not established</b><small>Separate treasury allocations from actual $VAR purchases and burn transactions.</small></article>
+      <article class="post-tge-card"><span>HOLDERS</span><strong>Distribution</strong><b>Awaiting token balances</b><small>Holder count, concentration, largest wallets, and exchange-held supply.</small></article>
+    </div>
+    <div class="wallet-lookup">
+      <div><span class="cmp-eyebrow">WALLET LOOKUP</span><h4>Check an airdrop allocation and current holdings</h4><p>Paste a wallet address to open its future VAR allocation and balance record once the claim and token contracts are indexed.</p></div>
+      <form id="varWalletLookup" novalidate><label for="varWalletInput">Wallet address</label><div><input id="varWalletInput" inputmode="text" autocomplete="off" placeholder="0x…"><button type="submit">Check wallet</button></div><small id="varWalletHint" role="status">Wallet lookup will activate when the claim contract is published.</small></form>
+    </div>
+  </section>
 
   <section class="pt-block" id="tkAlloc">
     <div class="cmp-section-head split">
@@ -11679,6 +11700,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <script src="pretge-health.js?v=20261104-flow" defer></script>
 <script src="pretge-flow.js?v=20261104" defer></script>
 <script src="overview-refresh.js?v=overview-periods" defer></script>
+<script src="post-tge.js?v=20261204" defer></script>
 <script src="ui-ready.js?v=c53f653fe7f4" defer></script>
 </body>
 </html>

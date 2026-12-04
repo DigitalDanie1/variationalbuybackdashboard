@@ -16,10 +16,10 @@
 (function () {
   'use strict';
 
-  var ASOF = '2026-09-05'; // Frozen playbook score, separate from the chart.
-  var BTC_ASOF = '2026-11-05';
-  var DOM_ASOF = '2026-11-06';
-  var LIT_TGE = '2025-12-30';
+  var ASOF = '2026-12-04'; // Current market snapshot used by the comparison table.
+  var BTC_ASOF = '2026-12-04';
+  var DOM_ASOF = '2026-12-04';
+  var LIT_TGE = '2025-12-22';
 
   var LISTINGS = {
     hype: { label: 'HYPE', who: 'Hyperliquid', tge: '2024-11-29', open: 3.20, supply: 952.31e6,
@@ -42,13 +42,13 @@
   var usdB = function (v) { return '$' + Math.round(v) + 'B'; };
 
   var METRICS = [
-    { k: 'Bitcoin, last two months', why: 'up or down', h: 53.9, l: -19.5, n: 26.1, w: 1, f: pct },
-    { k: 'Bitcoin vs its highest price', why: 'how far below the peak', h: -1.4, l: -28.9, n: -36.0, w: 1, f: pct },
-    { k: 'Bitcoin vs its recent average', why: 'above or below the 200-day average', h: 46.1, l: -17.8, n: 14.4, w: 1, f: pct },
+    { k: 'Bitcoin, last two months', why: 'up or down', h: 53.9, l: -19.5, n: -39.0, w: 1, f: pct },
+    { k: 'Bitcoin vs its highest price', why: 'how far below the peak', h: -1.4, l: -28.9, n: -46.6, w: 1, f: pct },
+    { k: 'Bitcoin vs its recent average', why: 'above or below the 200-day average', h: 46.1, l: -17.8, n: -26.5, w: 1, f: pct },
     { k: 'Bitcoin weekly MACD', why: 'whether medium-term momentum is building or fading', h: 3.8, l: -4.2, n: 3.2, w: 2, f: pct },
-    { k: 'Share of the market sitting in cash', why: 'what % of crypto money is parked in stablecoins', h: 5.20, l: 8.89, n: 9.65, w: 1, f: raw },
-    { k: 'That cash, change over 3 months', why: 'falling means people are buying coins with it', h: -2.34, l: 2.43, n: -2.76, w: 2, f: pp },
-    { k: "Bitcoin's share of the market", why: 'high means money is crowding into BTC alone — a hard place for alts', h: 58.0, l: 59.6, n: 59.7, w: 1, f: raw1 },
+    { k: 'Share of the market sitting in cash', why: 'what % of crypto money is parked in stablecoins', h: 5.20, l: 8.89, n: 14.7, w: 1, f: raw },
+    { k: 'That cash, change over 3 months', why: 'falling means people are buying coins with it', h: -2.34, l: 2.43, n: -7.8, w: 2, f: pp },
+    { k: "Bitcoin's share of the market", why: 'high means money is crowding into BTC alone — a hard place for alts', h: 58.0, l: 59.6, n: 55.2, w: 1, f: raw1 },
     { k: 'That share, change over 3 months', why: 'falling means money is rotating into alts', h: 0.57, l: 1.11, n: 1.09, w: 1, f: pp },
     { k: 'Total altcoin market size', why: 'every coin except BTC and ETH, added up', h: 966, l: 835, n: 779, w: 1, f: usdB },
     { k: 'Alt market, change over 3 months', why: 'growing makes it easier for a new coin to rise', h: 71.9, l: -22.8, n: 15.2, w: 1, f: pct },
@@ -985,11 +985,6 @@
       '<span class="band up"><i></i><em>above listing price</em></span>' +
       '<span class="band dn"><i></i><em>below listing price</em></span></div>' +
       tgeChart() + milestones() +
-      '<div class="bw-head"><b>Each One Against Bitcoin</b><span><i>both indexed to 1.00 on the listing day \u00b7 same 258-day window</i></span></div>' +
-      '<div class="tge-legend"><span class="btcref"><i></i>Bitcoin</span>' +
-      '<span class="hype"><i></i>HYPE</span><span class="lit"><i></i>LIT</span></div>' +
-      overlayChart() +
-      '<div class="tp-note"><b>Beta</b> is how much the token moved per 1% Bitcoin move, <b>correlation</b> how tightly the two moved together, both from daily log returns over the window. This is what separates the two listings: one rose while Bitcoin fell, the other did not.</div>' +
       '<div class="tp-note"><b>Arrows mark the swing turns</b> — down above a high, up below a low — and each carries the run of the previous 30 days, so every figure on the plot is the same kind of number and none of them can be mistaken for the axis, which reads change since listing. Inside the first 30 days the label measures from the listing price and says the span it covers. A turn is only recorded once the price reversed more than 28% from its running extreme, so noise never becomes a signal. Hover any arrow for its exact day and level. Both curves are cut to 258 days — Lighter\'s full life so far — so the two are read over the same window. Over its own longer run HYPE went on to ×27.5. Day 0 is each listing day, not a shared calendar date: the macro table above is what puts them on the same clock.</div>' +
 
       '<div class="bw-head"><b>The Three Listings On One Bitcoin Chart</b><span><i>where each listing sits in Bitcoin\'s own history</i></span></div>' +
@@ -1013,26 +1008,14 @@
       '<div class="cy-cards">' + cycleCards() + '</div>' +
       '<div class="tp-note"><b>How to read it.</b> All three completed Year 4s were negative — \u221257.7%, \u221274.7%, \u221263.9%. But 2025 was a Year 3 and closed at \u22126.3%, which breaks the "years one to three always rise" half of the pattern, so this is a tendency and not a rule. Bars use one signed log scale in both directions, because a linear axis would leave +5,537% as the only bar you could see; every bar carries its own figure. VAR\'s listing date is an assumption, not an announcement — the countdown moves with it. The claim that VAR lists closer to a recovery than LIT did is defensible on this evidence. It is not a guarantee, and four observations is not a sample. <i>Annual returns: K33 Research · BitQuant.</i></div>' +
 
-      '<div class="bw-head"><b>Bitcoin At Each Listing</b><span><i>Daily UTC close · D−90 to D+120</i></span></div>' +
-      '<div class="tp-chips" aria-label="Bitcoin chart units"><span>BTC price</span>' +
-      [['usd','USDT price'],['index','Indexed ×']].map(function (v) {
-        return '<button type="button" data-btc-unit="' + v[0] + '" aria-pressed="' + (state.btcUnit === v[0]) +
-          '" class="' + (state.btcUnit === v[0] ? 'on' : '') + '">' + v[1] + '</button>';
-      }).join('') + '</div>' +
-      '<div class="tge-legend"><span class="hype"><i></i>BTC around HYPE listing</span>' +
-      '<span class="lit"><i></i>BTC around LIT listing</span>' +
-      '<span class="now"><i></i>BTC into latest close · ' + BTC_ASOF + '</span></div>' +
-      btcChart() + btcRunup() +
-      '<div class="tp-note">Hover any day for each series’ actual <a href="https://www.binance.com/en/trade/BTC_USDT" target="_blank" rel="noopener noreferrer">Binance BTCUSDT</a> close. The blue series ends at the latest observed close; VAR’s assumed TGE price is not available.</div>' +
-
-      '<div class="bw-head"><b>Macro Conditions: Historical Snapshot</b><span><i>each row goes to the listing the September snapshot sat closer to</i> · ' + ASOF + '</span></div>' +
+      '<div class="bw-head"><b>Macro Conditions: Current Snapshot</b><span><i>each row goes to the listing this snapshot sits closer to</i> · ' + ASOF + '</span></div>' +
       '<div class="tp-tablewrap"><table class="tp-table hl-cols"><thead><tr>' +
       '<th>Condition</th><th>HYPE listing day</th><th>LIT listing day</th><th>Snapshot</th><th>Closer to</th>' +
       '</tr></thead><tbody>' + rows + '</tbody>' +
       '<tfoot><tr><td>Weighted tally</td><td class="tp-v' + (t.hype > t.lit ? ' win' : '') + '">' + t.hype + '</td>' +
       '<td class="tp-v' + (t.lit > t.hype ? ' win' : '') + '">' + t.lit + '</td><td colspan="2">' +
       esc(lean) + ' by ' + Math.abs(t.hype - t.lit) + '</td></tr></tfoot></table></div>' +
-      '<div class="tp-note">Momentum and the stablecoin trend carry double weight because they moved the most between the two listings. The September snapshot did not closely match either environment.</div>' +
+      '<div class="tp-note">Momentum and the stablecoin trend carry double weight because they moved the most between the two listings. This snapshot is a live-date refresh, not a forecast or a price target.</div>' +
 
       '<div class="bw-head"><b>Where The Listing Price Lands</b><span>the higher it opens, the less room is left above it</span></div>' +
       '<div class="tp-chips"><span>Listing FDV</span>' + chips + '</div>' +
