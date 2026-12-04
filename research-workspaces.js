@@ -12,13 +12,27 @@
   const omni=definitions.find(d=>d.id==='efficiency');omni.name='Omni';omni.title='Omni analytics';
   definitions.find(d=>d.id==='comparison').aliases=['comparison','comparing-revenue','monitors'];
   definitions.splice(2,0,{id:'variational-pro',name:'Pro',title:'Pro analytics',question:'Explore Variational Pro product coverage and derivatives market benchmarks.',sections:[['Pro overview','[data-tg="variational-pro"]',false],['Derivatives benchmarks','[data-tg="derivatives"]',true]],aliases:['variational-pro','derivatives']});
+  // Organize around products, financial performance, and token ownership.
+  const overview=definitions.find(d=>d.id==='overview');
+  overview.sections.push(['Daily Earnings','#daily-earnings-ledger',false]);overview.aliases.push('daily-news');
+  omni.name='Operating Results';omni.title='Operating results';omni.aliases=['efficiency','implied'];
+  omni.sections=[['Revenue & conversion','.eff[data-tg="efficiency"]',false],['Accounting definitions & formulas','[data-tg="implied"]:not(.protocol-map)',false]];
+  const product=definitions.find(d=>d.id==='comparison');product.name='Omni';product.title='Omni analytics';product.question='Trading activity, market share, liquidity, and competitive positioning for Omni.';
+  product.sections.unshift(['Omni markets','#rw-omni-markets',false]);product.sections.push(['OLP','.olp-workspace',false]);product.aliases.push('olp');
+  const marketSummary=document.createElement('section');marketSummary.id='rw-omni-markets';marketSummary.innerHTML='<div class="rw-kpis">'+[['Rolling 24H volume','marketLiveVol'],['Open interest','marketLiveOi'],['7D trading volume','marketVol7d'],['30D trading volume','marketVol30d']].map(c=>'<article><span>'+c[0]+'</span><strong data-rw-source="'+c[1]+'">—</strong><small>Official live stats / DeFiLlama daily history</small></article>').join('')+'</div><p class="rw-basis">Rolling 24-hour activity and live OI use the official API. 7D and 30D volume use daily UTC observations. Open interest is capital in positions, not deposited assets.</p>';main.append(marketSummary);
+  const token=definitions.find(d=>d.id==='tokenomics');token.name='$VAR';token.sections=token.sections.filter(s=>!s[1].includes('points'));token.aliases=token.aliases.filter(a=>a!=='points');
+  token.sections=[['Allocation','#tkAlloc',false],['Unlock timeline','#tkUnlock',false],['Buybacks & burns','#tkSinks,[data-tg="buybacks"]',false],['Funding history','#tkRaise,#tkWhy',false],['Price, claims & wallet lookup','#tkLive',false],['Holder distribution','[data-tg="whales"]',false],['Token sources','#tkSources',false]];
+  const treasury={id:'historical',name:'Protocol Treasury',title:'Protocol treasury',question:'On-chain treasury balances, net inflows, and accumulation over time. These wallet observations are not a company balance sheet.',sections:[['Treasury balance & flows','.protocol-map',false],['Treasury accumulation','.historical-combo',false],['Historical earning trends','.hist-health',false]],aliases:['historical']};
+  const rewards={id:'points',name:'Rewards and Points',title:'Rewards and points',question:'Explore points, allocation assumptions, and reward scenarios.',sections:[['Points & allocation scenarios','[data-tg="points"]',false]],aliases:['points']};
+  const pro=definitions.find(d=>d.id==='variational-pro'),library=definitions.find(d=>d.id==='biweekly');
+  definitions.splice(0,definitions.length,overview,product,pro,omni,treasury,token,rewards,library);
   const roots=new Map();
   const selected=new Map();
   function selectTopic(def,block,save){
    if(!block)return;
    selected.set(def.id,block.id);
    roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(panel){panel.hidden=panel!==block;panel.setAttribute('role','tabpanel');if(panel.tagName==='DETAILS')panel.open=panel===block;});
-   roots.get(def.id).querySelector('.rw-heading h1').textContent=def.id==='overview'?def.title:block.firstElementChild.textContent;
+   roots.get(def.id).querySelector('.rw-heading h1').textContent=def.id==='overview'&&block.id==='rw-overview-0'?def.title:block.firstElementChild.textContent;
    document.querySelectorAll('.rw-subtopic').forEach(function(button){const active=button.dataset.rwTarget===block.id;button.classList.toggle('on',active);button.setAttribute('aria-selected',String(active));});
    if(save){const url=new URL(location.href);url.searchParams.set('view',block.id);history.replaceState(null,'',url);}
    requestAnimationFrame(function(){window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new Event('resize'));});
@@ -35,7 +49,7 @@
     cards.forEach(function(card){const box=document.createElement('article');box.innerHTML='<span>'+card[0]+'</span><strong data-rw-source="'+card[1]+'">—</strong><small>'+card[2]+'</small>';grid.append(box);});page.append(grid);
     const note=document.createElement('p');note.className='rw-basis';note.textContent='Volume is rolling 24H; OI is a current snapshot. Treasury net inflow is a wallet balance change and may include transfers. Source timestamps are shown with the underlying charts.';page.append(note);
     const actions=document.createElement('div');actions.className='rw-entry-links';
-    definitions.slice(1).forEach(function(target){const button=document.createElement('button');button.type='button';button.innerHTML='<strong>'+target.name+'</strong><span>'+({efficiency:'Earnings, cash flow & OLP','variational-pro':'Pro coverage & derivatives benchmarks',comparison:'Market share, fees & valuation',tokenomics:'Supply, unlocks & buybacks',biweekly:'Reports, assumptions & sources'}[target.id])+'</span>';button.addEventListener('click',()=>window.showTab(target.id));actions.append(button);});page.append(actions);
+    definitions.filter(target=>['comparison','efficiency','tokenomics','biweekly'].includes(target.id)).forEach(function(target){const button=document.createElement('button');button.type='button';button.innerHTML='<strong>'+target.name+'</strong><span>'+({efficiency:'Earnings & conversion',comparison:'Omni activity & market share',tokenomics:'Supply, unlocks & buybacks',biweekly:'Reports, assumptions & sources'}[target.id])+'</span>';button.addEventListener('click',()=>window.showTab(target.id));actions.append(button);});page.append(actions);
    }
    const outline=document.createElement('nav');outline.className='rw-outline';outline.setAttribute('aria-label',def.name+' sections');page.append(outline);
    if(def.id==='comparison')def.sections.push(['Market monitoring','[data-tg="monitors"]',true]);
@@ -61,9 +75,10 @@
    rail.querySelectorAll('.vm-category,.vm-nav-heading,.tge-switch,.tge-section,.tge-ghead,.srv2-nav-label').forEach(n=>n.remove());
    const anchor=rail.querySelector('[data-open-tab]');
    definitions.forEach(function(def){
-    if(def.id==='efficiency'){const label=document.createElement('div');label.className='rw-products-label';label.textContent='Products';rail.insertBefore(label,anchor);}
+    const category={comparison:'Products',efficiency:'Financials',tokenomics:'Token',biweekly:'Research'}[def.id];
+    if(category){const label=document.createElement('div');label.className='rw-products-label';label.textContent=category;rail.insertBefore(label,anchor);}
     const group=document.createElement('div');group.className='rw-nav-group';
-    if(def.id==='efficiency'||def.id==='variational-pro')group.classList.add('rw-product-group');
+    if(def.id==='comparison'||def.id==='variational-pro')group.classList.add('rw-product-group');
     const button=document.createElement('button');button.type='button';button.className='rw-nav-item';button.dataset.rwPage=def.id;button.textContent=def.name;button.setAttribute('aria-expanded','false');
     const sub=document.createElement('div');sub.className='rw-subnav';sub.dataset.rwParent=def.id;sub.id='rw-subnav-'+railIndex+'-'+def.id;sub.hidden=true;button.setAttribute('aria-controls',sub.id);
     roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(block){
@@ -99,7 +114,7 @@
   }
   window.showTab=function(name,options){const result=prior.call(this,name,options);display(name);return result;};
   function update(){document.querySelectorAll('[data-rw-source]').forEach(function(node){const source=document.getElementById(node.dataset.rwSource);const value=source?source.textContent.trim():'—';if(node.textContent!==value)node.textContent=value;});}
-  const observer=new MutationObserver(update);cards.forEach(function(card){const node=document.getElementById(card[1]);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});});
+  const observer=new MutationObserver(update);new Set(Array.from(document.querySelectorAll('[data-rw-source]')).map(n=>n.dataset.rwSource)).forEach(function(id){const node=document.getElementById(id);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});});
   update();display(location.hash.slice(1)||'overview');
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
