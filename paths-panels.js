@@ -985,6 +985,7 @@
       '<span class="band up"><i></i><em>above listing price</em></span>' +
       '<span class="band dn"><i></i><em>below listing price</em></span></div>' +
       tgeChart() + milestones() +
+      '<details class="tp-evidence"><summary>Each listing against Bitcoin · beta and correlation</summary>' + overlayChart() + '<p class="tp-note">Both token and Bitcoin series are indexed to their listing day. Beta and correlation use daily log returns over the same observation window.</p></details>' +
       '<div class="tp-note"><b>Arrows mark the swing turns</b> — down above a high, up below a low — and each carries the run of the previous 30 days, so every figure on the plot is the same kind of number and none of them can be mistaken for the axis, which reads change since listing. Inside the first 30 days the label measures from the listing price and says the span it covers. A turn is only recorded once the price reversed more than 28% from its running extreme, so noise never becomes a signal. Hover any arrow for its exact day and level. Both curves are cut to 258 days — Lighter\'s full life so far — so the two are read over the same window. Over its own longer run HYPE went on to ×27.5. Day 0 is each listing day, not a shared calendar date: the macro table above is what puts them on the same clock.</div>' +
 
       '<div class="bw-head"><b>The Three Listings On One Bitcoin Chart</b><span><i>where each listing sits in Bitcoin\'s own history</i></span></div>' +
@@ -1008,6 +1009,7 @@
       '<div class="cy-cards">' + cycleCards() + '</div>' +
       '<div class="tp-note"><b>How to read it.</b> All three completed Year 4s were negative — \u221257.7%, \u221274.7%, \u221263.9%. But 2025 was a Year 3 and closed at \u22126.3%, which breaks the "years one to three always rise" half of the pattern, so this is a tendency and not a rule. Bars use one signed log scale in both directions, because a linear axis would leave +5,537% as the only bar you could see; every bar carries its own figure. VAR\'s listing date is an assumption, not an announcement — the countdown moves with it. The claim that VAR lists closer to a recovery than LIT did is defensible on this evidence. It is not a guarantee, and four observations is not a sample. <i>Annual returns: K33 Research · BitQuant.</i></div>' +
 
+      '<details class="tp-evidence"><summary>Bitcoin around each listing · daily closes and run-up</summary>' + btcChart() + btcRunup() + '</details>' +
       '<div class="bw-head"><b>Macro Conditions: Current Snapshot</b><span><i>each row goes to the listing this snapshot sits closer to</i> · ' + ASOF + '</span></div>' +
       '<div class="tp-tablewrap"><table class="tp-table hl-cols"><thead><tr>' +
       '<th>Condition</th><th>HYPE listing day</th><th>LIT listing day</th><th>Snapshot</th><th>Closer to</th>' +
