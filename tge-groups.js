@@ -781,6 +781,53 @@
     `;document.head.appendChild(style);}
   }
 
+  function compactNavigation() {
+    var categories=[
+      {name:'Overview',tabs:['overview']},
+      {name:'Protocol',tabs:['daily-news','efficiency','olp','historical','implied']},
+      {name:'Markets',tabs:['comparison','comparing-revenue','monitors','variational-pro','derivatives']},
+      {name:'Token',tabs:['tokenomics','points','buybacks','whales','whales-next']},
+      {name:'Research',tabs:['biweekly','pretge','paths','plan','good-content','roadmap']}
+    ];
+    var detail=document.createElement('nav');detail.className='vm-detail-nav';detail.setAttribute('aria-label','Sections in current category');
+    document.getElementById('main').prepend(detail);
+    var rails=document.querySelectorAll('.srv2-global-nav,.srv2-rail,.srv2-workspace-list');
+    function open(id){var button=document.getElementById('tab-'+id);if(button)button.click();sync();}
+    rails.forEach(function(rail){
+      rail.classList.add('vm-compact-nav');
+      var anchor=rail.querySelector('[data-open-tab]');
+      categories.forEach(function(category){
+        var button=document.createElement('button');button.type='button';button.className='vm-category';button.dataset.vmCategory=category.name;button.textContent=category.name;
+        button.addEventListener('click',function(){open(category.tabs[0]);});rail.insertBefore(button,anchor);
+      });
+    });
+    function sync(){
+      var active=document.querySelector('#tabs [data-tab].on');
+      var id=active?active.dataset.tab:location.hash.slice(1);
+      var category=categories.find(function(c){return c.tabs.indexOf(id)>=0;})||categories[0];
+      document.querySelectorAll('.vm-category').forEach(function(b){var on=b.dataset.vmCategory===category.name;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
+      detail.replaceChildren();detail.hidden=category===categories[0]||id==='landing';
+      category.tabs.forEach(function(tab){
+        var source=document.getElementById('tab-'+tab);if(!source)return;
+        var b=document.createElement('button');b.type='button';b.textContent=source.textContent.trim();b.classList.toggle('on',tab===id);b.setAttribute('aria-current',tab===id?'page':'false');b.addEventListener('click',function(){open(tab);});detail.appendChild(b);
+      });
+    }
+    var style=document.createElement('style');style.textContent=`
+      .vm-compact-nav [data-open-tab],.vm-compact-nav .vm-nav-heading{display:none!important}
+      .vm-compact-nav .vm-category{display:flex!important;align-items:center!important;min-height:40px!important;height:40px!important;padding:0 12px!important;grid-template-columns:none!important;font:500 14px var(--sans)!important;letter-spacing:0!important;border:0!important;border-radius:6px!important;color:var(--v2-dim)!important;background:transparent!important;cursor:pointer}
+      .vm-compact-nav .vm-category.on{color:var(--v2-text)!important;background:color-mix(in srgb,var(--v2-text) 9%,transparent)!important;box-shadow:inset 2px 0 var(--v2-accent)}
+      .vm-compact-nav .vm-category:hover{color:var(--v2-text)!important}
+      .vm-detail-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+      .vm-detail-nav[hidden],body.v2-landing .vm-detail-nav{display:none!important}
+      .vm-detail-nav button{font:500 13px var(--sans);padding:8px 12px;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+      .vm-detail-nav button.on{background:var(--panel2);color:var(--ink,var(--text));box-shadow:inset 0 -2px var(--v2-accent)}
+      @media(max-width:1100px){.vm-compact-nav .vm-category{width:auto!important;white-space:nowrap}.vm-detail-nav{flex-wrap:nowrap;overflow-x:auto}.vm-detail-nav button{white-space:nowrap;flex-shrink:0}}
+    `;document.head.appendChild(style);
+    window.addEventListener('hashchange',sync);
+    new MutationObserver(sync).observe(document.getElementById('tabs'),{subtree:true,attributes:true,attributeFilter:['class']});
+    sync();
+  }
+
   function boot() {
     injectCss();
     guardShowTab();
@@ -796,6 +843,7 @@
     window.addEventListener('hashchange', followHash);
     guardEvents();
     checkKey();
+    compactNavigation();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
