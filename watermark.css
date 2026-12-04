@@ -1,0 +1,41 @@
+/* Brand mark for screenshots of charts, diagrams, and comparison tables. */
+.bb-chart,.ml-chart,.field-wrap,.flow-card,.gc-visual,.cash-path,.cash-total-grid,
+.rc-table-wrap,.rc-proxy,.vps-benchmark-scroll,.vd-page:has(table),
+.cmp-lab:has(svg),.cmp-lab:has(table),
+.card:has(> svg),.card:has(> canvas){position:relative}
+
+.bb-chart::after,.ml-chart::after,.field-wrap::after,.flow-card::after,.gc-visual::after,
+.cash-path::after,.cash-total-grid::after,.rc-table-wrap::after,.rc-proxy::after,
+.vps-benchmark-scroll::after,.vd-page:has(table)::after,.cmp-lab:has(svg)::after,
+.cmp-lab:has(table)::after,.card:has(> svg)::after,.card:has(> canvas)::after{
+  content:'var-metrics.com';
+  position:absolute;
+  right:12px;
+  bottom:9px;
+  z-index:5;
+  pointer-events:none;
+  color:var(--muted,#8da4bf);
+  font:700 10px/1 var(--mono,ui-monospace,monospace);
+  letter-spacing:.55px;
+  opacity:.52;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+  white-space:nowrap;
+}
+
+/* Keep the mark readable on light-mode cards and in narrow screenshots. */
+body.theme-light .bb-chart::after,body.theme-light .ml-chart::after,
+body.theme-light .field-wrap::after,body.theme-light .flow-card::after,
+body.theme-light .gc-visual::after,body.theme-light .cash-path::after,
+body.theme-light .cash-total-grid::after,body.theme-light .rc-table-wrap::after,
+body.theme-light .rc-proxy::after,body.theme-light .vps-benchmark-scroll::after,
+body.theme-light .vd-page:has(table)::after,body.theme-light .cmp-lab:has(svg)::after,
+body.theme-light .cmp-lab:has(table)::after,body.theme-light .card:has(> svg)::after,
+body.theme-light .card:has(> canvas)::after{color:#60758e;text-shadow:0 1px 2px rgba(255,255,255,.7)}
+
+@media(max-width:560px){
+  .bb-chart::after,.ml-chart::after,.field-wrap::after,.flow-card::after,
+  .gc-visual::after,.cash-path::after,.cash-total-grid::after,.rc-table-wrap::after,
+  .rc-proxy::after,.vps-benchmark-scroll::after,.vd-page:has(table)::after,
+  .cmp-lab:has(svg)::after,.cmp-lab:has(table)::after,.card:has(> svg)::after,
+  .card:has(> canvas)::after{right:8px;bottom:7px;font-size:9px}
+}
