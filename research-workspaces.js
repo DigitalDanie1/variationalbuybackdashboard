@@ -59,6 +59,8 @@
    });
   });
   document.body.classList.add('rw-mode');
+  const primaryNav=document.querySelector('.srv2-global-nav');
+  if(primaryNav&&typeof ResizeObserver!=='undefined')new ResizeObserver(function(){document.documentElement.style.setProperty('--rw-nav-height',primaryNav.getBoundingClientRect().height+'px');}).observe(primaryNav);
   const prior=window.showTab;
   function display(name){
    const def=definitions.find(d=>d.aliases.includes(name));
