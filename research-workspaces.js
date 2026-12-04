@@ -14,7 +14,7 @@
   definitions.splice(2,0,{id:'variational-pro',name:'Pro',title:'Pro analytics',question:'Explore Variational Pro product coverage and derivatives market benchmarks.',sections:[['Pro overview','[data-tg="variational-pro"]',false],['Derivatives benchmarks','[data-tg="derivatives"]',true]],aliases:['variational-pro','derivatives']});
   // Organize around products, financial performance, and token ownership.
   const overview=definitions.find(d=>d.id==='overview');
-  overview.sections.push(['Daily Earnings','#daily-earnings-ledger',false]);overview.aliases.push('daily-news');
+  overview.sections.push(['Daily Earnings','#daily-earnings-ledger,#dailyBrief',false]);overview.aliases.push('daily-news');
   omni.name='Operating Results';omni.title='Operating results';omni.aliases=['efficiency','implied'];
   omni.sections=[['Revenue & conversion','.eff[data-tg="efficiency"]',false],['Accounting definitions & formulas','[data-tg="implied"]:not(.protocol-map)',false]];
   const product=definitions.find(d=>d.id==='comparison');product.name='Omni';product.title='Omni analytics';product.question='Trading activity, market share, liquidity, and competitive positioning for Omni.';
@@ -25,6 +25,9 @@
   const treasury={id:'historical',name:'Protocol Treasury',title:'Protocol treasury',question:'On-chain treasury balances, net inflows, and accumulation over time. These wallet observations are not a company balance sheet.',sections:[['Treasury balance & flows','.protocol-map',false],['Treasury accumulation','.historical-combo',false],['Historical earning trends','.hist-health',false]],aliases:['historical']};
   const rewards={id:'points',name:'Rewards and Points',title:'Rewards and points',question:'Explore points, allocation assumptions, and reward scenarios.',sections:[['Points & allocation scenarios','[data-tg="points"]',false]],aliases:['points']};
   const pro=definitions.find(d=>d.id==='variational-pro'),library=definitions.find(d=>d.id==='biweekly');
+  token.sections.splice(token.sections.length-1,0,['Valuation context','#tkContext',false]);
+  omni.sections.push(['Per-trader metrics','.card[data-tg="efficiency"]:not(.eff)',false]);
+  treasury.sections.push(['News & event history','#v2CryptoNews',false]);
   definitions.splice(0,definitions.length,overview,product,pro,omni,treasury,token,rewards,library);
   const roots=new Map();
   const selected=new Map();
@@ -59,7 +62,12 @@
     if(!nodes.length)return;
     const block=document.createElement(entry[2]?'details':'section');block.className=entry[2]?'rw-fold':'rw-block';block.id='rw-'+def.id+'-'+index;
     const heading=document.createElement(entry[2]?'summary':'h2');heading.textContent=entry[0];block.append(heading);
-    nodes.forEach(function(node){node.classList.add('rw-content');node.dataset.rwOriginal=node.dataset.tg;block.append(node);});page.append(block);
+    nodes.forEach(function(node){
+     // Retain the CSS ancestry expected by the original token charts and cards.
+     const tokenHost=node.closest('.tokenomics-report');
+     node.classList.add('rw-content');node.dataset.rwOriginal=node.dataset.tg;
+     if(tokenHost&&tokenHost!==node){const context=document.createElement('div');context.className='tokenomics-report rw-original-context';context.dataset.tg='tokenomics';context.append(node);block.append(context);}else block.append(node);
+    });page.append(block);
     const jump=document.createElement('button');jump.type='button';jump.textContent=entry[0];jump.addEventListener('click',function(){selectTopic(def,block,true);});outline.append(jump);
     if(entry[2])block.addEventListener('toggle',function(){if(block.open)window.dispatchEvent(new Event('resize'));});
    });
@@ -85,7 +93,7 @@
     roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(block){
      const topic=document.createElement('button');topic.type='button';topic.className='rw-subtopic';topic.textContent=block.firstElementChild.textContent;topic.dataset.rwTarget=block.id;
      topic.setAttribute('role','tab');topic.setAttribute('aria-controls',block.id);
-     topic.addEventListener('click',function(){window.showTab(def.id,{scroll:false});expand(def.id);selectTopic(def,block,true);});
+     topic.addEventListener('click',function(){window.showTab(block.id==='rw-overview-1'?'daily-news':def.id,{scroll:false});expand(def.id);selectTopic(def,block,true);});
      if(block.id==='rw-overview-1'){topic.classList.add('rw-daily-link');group.append(topic);}else sub.append(topic);
     });
     button.addEventListener('click',function(){const collapse=expanded===def.id;window.showTab(def.id);expand(collapse?null:def.id);});group.prepend(button);group.append(sub);rail.insertBefore(group,anchor);
