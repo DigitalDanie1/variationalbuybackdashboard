@@ -31,6 +31,7 @@
   function selectTopic(def,block,save){
    if(!block)return;
    selected.set(def.id,block.id);
+   if(def.id==='overview')roots.get(def.id).querySelectorAll(':scope>.rw-kpis,:scope>.rw-basis,:scope>.rw-entry-links').forEach(n=>n.hidden=block.id!=='rw-overview-0');
    roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(panel){panel.hidden=panel!==block;panel.setAttribute('role','tabpanel');if(panel.tagName==='DETAILS')panel.open=panel===block;});
    roots.get(def.id).querySelector('.rw-heading h1').textContent=def.id==='overview'&&block.id==='rw-overview-0'?def.title:block.firstElementChild.textContent;
    document.querySelectorAll('.rw-subtopic').forEach(function(button){const active=button.dataset.rwTarget===block.id;button.classList.toggle('on',active);button.setAttribute('aria-selected',String(active));});
@@ -84,9 +85,10 @@
     roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(block){
      const topic=document.createElement('button');topic.type='button';topic.className='rw-subtopic';topic.textContent=block.firstElementChild.textContent;topic.dataset.rwTarget=block.id;
      topic.setAttribute('role','tab');topic.setAttribute('aria-controls',block.id);
-     topic.addEventListener('click',function(){window.showTab(def.id,{scroll:false});expand(def.id);selectTopic(def,block,true);});sub.append(topic);
+     topic.addEventListener('click',function(){window.showTab(def.id,{scroll:false});expand(def.id);selectTopic(def,block,true);});
+     if(block.id==='rw-overview-1'){topic.classList.add('rw-daily-link');group.append(topic);}else sub.append(topic);
     });
-    button.addEventListener('click',function(){const collapse=expanded===def.id;window.showTab(def.id);expand(collapse?null:def.id);});group.append(button,sub);rail.insertBefore(group,anchor);
+    button.addEventListener('click',function(){const collapse=expanded===def.id;window.showTab(def.id);expand(collapse?null:def.id);});group.prepend(button);group.append(sub);rail.insertBefore(group,anchor);
    });
   });
   document.body.classList.add('rw-mode');
