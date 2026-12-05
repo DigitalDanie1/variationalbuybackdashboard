@@ -3820,7 +3820,7 @@ function renderDailyTrend(earnings){
       return `<button type="button" data-date="${row.date}" aria-label="${title}, ${row.date} ET: ${label(value)}" title="${row.date} ET: ${label(value)}" class="${hasValue?(value<0?'negative':''):'missing'}"><i style="top:${top}%;height:${size}%"></i></button>`;
     }).join('');
     return `<article class="daily-trend-panel trend-${key}">
-      <div class="daily-trend-panel-head"><h4>${title}</h4><button type="button" data-trend-export="${key}" aria-label="Save ${title} chart as PNG" ${values.length?'':'disabled'}>Save PNG</button></div><strong data-trend-value="${key}">—</strong><p>${note}</p>
+      <div class="daily-trend-panel-head"><h4>${title}</h4><button type="button" data-trend-export="${key}" aria-label="Save ${title} chart as PNG" ${values.length?'':'disabled'} title="Save chart as PNG"><span class="chart-png-icon" aria-hidden="true"></span></button></div><strong data-trend-value="${key}">—</strong><p>${note}</p>
       <div class="daily-trend-plot"><div class="daily-trend-axis" aria-hidden="true">${axis}</div>
       <div class="daily-trend-bars" style="--trend-zero:${zero}%">${bars}</div></div>
       <div class="daily-trend-dates"><span>${shortDate(rows[0].date)}</span><span>${shortDate(last)}</span></div>

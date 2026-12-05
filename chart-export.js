@@ -1,0 +1,127 @@
+/* Export rendered analytics plots without capturing navigation or controls. */
+(function(){
+  'use strict';
+  const plots='svg.chart, svg[id][viewBox], canvas[id], .rw-operating-bars, .olp-report-bars';
+  const styles=['fill','fill-opacity','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','stroke-opacity','opacity','font-family','font-size','font-weight','text-anchor','dominant-baseline','visibility','display','color'];
+  const mounted=new WeakSet();
+
+  function nameOf(plot){
+    const panel=plot.closest('article, .interval-block, .card, .rw-block, section');
+    return panel?.querySelector('h2,h3,h4')?.textContent.trim()||plot.getAttribute('aria-label')||'Variational chart';
+  }
+
+  async function drawSvg(ctx,plot,width,height){
+    const clone=plot.cloneNode(true);
+    clone.querySelectorAll('script,foreignObject').forEach(node=>node.remove());
+    const sourceNodes=[plot,...plot.querySelectorAll('*')].filter(node=>!node.closest('script,foreignObject'));
+    [clone,...clone.querySelectorAll('*')].forEach((node,index)=>{
+      const original=sourceNodes[index];
+      if(!original)return;
+      const style=getComputedStyle(original);
+      styles.forEach(property=>{
+        const value=style.getPropertyValue(property);
+        if(value)node.style.setProperty(property,value.replace(/url\("[^"]*#/g,'url("#'));
+      });
+    });
+    clone.setAttribute('width',width);
+    clone.setAttribute('height',height);
+    const svg=new XMLSerializer().serializeToString(clone);
+    const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+    try{
+      const image=new Image();
+      image.src=url;
+      await image.decode();
+      ctx.drawImage(image,0,0,width,height);
+    }finally{URL.revokeObjectURL(url);}
+  }
+
+  function drawBars(ctx,plot){
+    const bounds=plot.getBoundingClientRect();
+    const theme=getComputedStyle(document.body);
+    ctx.fillStyle=theme.getPropertyValue('--v2-line').trim();
+    ctx.fillRect(0,bounds.height/2,bounds.width,1);
+    plot.querySelectorAll('i').forEach(bar=>{
+      const rect=bar.getBoundingClientRect();
+      ctx.fillStyle=getComputedStyle(bar).backgroundColor;
+      ctx.fillRect(rect.left-bounds.left,rect.top-bounds.top,rect.width,rect.height);
+    });
+    if(plot.classList.contains('olp-report-bars')){
+      ctx.font='11px system-ui';
+      ctx.fillStyle=theme.getPropertyValue('--v2-text').trim();
+      for(const label of plot.querySelectorAll('time, li>b')){
+        const rect=label.getBoundingClientRect();
+        ctx.fillText(label.textContent,rect.left-bounds.left,rect.bottom-bounds.top);
+      }
+    }
+  }
+
+  async function save(plot){
+    const rect=plot.getBoundingClientRect();
+    if(!rect.width||!rect.height)throw new Error('Chart is not visible');
+    const width=Math.round(rect.width),height=Math.round(rect.height);
+    const canvas=document.createElement('canvas');
+    const scale=Math.min(2,4096/Math.max(width+48,height+96));
+    canvas.width=Math.round((width+48)*scale);
+    canvas.height=Math.round((height+96)*scale);
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw new Error('Canvas unavailable');
+    ctx.scale(scale,scale);
+    const theme=getComputedStyle(document.body);
+    ctx.fillStyle=theme.getPropertyValue('--v2-panel').trim()||'#101722';
+    ctx.fillRect(0,0,width+48,height+96);
+    const title=nameOf(plot);
+    ctx.fillStyle=theme.getPropertyValue('--v2-text').trim()||'#fff';
+    ctx.font='600 17px system-ui';
+    ctx.fillText(title,24,31,width);
+    ctx.font='12px system-ui';
+    ctx.fillText('Var Metrics · variational.money',24,height+76);
+    ctx.translate(24,50);
+    ctx.beginPath();ctx.rect(0,0,width,height);ctx.clip();
+    if(plot instanceof SVGElement)await drawSvg(ctx,plot,width,height);
+    else if(plot instanceof HTMLCanvasElement)ctx.drawImage(plot,0,0,width,height);
+    else drawBars(ctx,plot);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob)throw new Error('PNG unavailable');
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;link.download='var-metrics-'+(plot.id||title).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }
+
+  function mount(plot){
+    if(mounted.has(plot)||plot.closest('.le-landing, .srv2-landing, .daily-trend')||!plot.parentElement)return;
+    if(!plot.classList.contains('chart')&&!plot.matches('.rw-operating-bars,.olp-report-bars')&&plot.getBoundingClientRect().width<160)return;
+    mounted.add(plot);
+    const button=document.createElement('button');
+    button.type='button';button.className='chart-png-button';
+    button.setAttribute('aria-label','Save chart as PNG');button.title='Save chart as PNG';
+    button.innerHTML='<span class="chart-png-icon" aria-hidden="true"></span>';
+    button.addEventListener('click',async()=>{
+      button.disabled=true;
+      try{await save(plot);}
+      catch(error){
+        button.title='Could not save chart. Try again.';
+        button.setAttribute('aria-label',button.title);
+        console.warn('Chart PNG export failed',error);
+      }finally{button.disabled=false;}
+    });
+    const row=document.createElement('div');row.className='chart-png-tools';row.append(button);
+    plot.before(row);
+  }
+
+  function boot(){
+    const main=document.querySelector('#main');
+    if(!main)return;
+    let pending=false;
+    const scan=()=>{pending=false;main.querySelectorAll(plots).forEach(mount);};
+    const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(scan);}};
+    new MutationObserver(records=>{
+      if(records.some(record=>record.type==='attributes'||[...record.addedNodes].some(node=>node.nodeType===1&&(node.matches(plots)||node.querySelector(plots)))))schedule();
+    }).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+    window.addEventListener('hashchange',schedule);
+    scan();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
+  else boot();
+})();

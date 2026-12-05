@@ -27,7 +27,7 @@
   const pro=definitions.find(d=>d.id==='variational-pro'),library=definitions.find(d=>d.id==='biweekly');
   omni.sections.push(['Per-trader metrics','.card[data-tg="efficiency"]:not(.eff)',false]);
   treasury.sections.push(['News & event history','#v2CryptoNews',false]);
-  definitions.splice(0,definitions.length,overview,product,pro,omni,treasury,daily,token,rewards,library);
+  definitions.splice(0,definitions.length,overview,daily,product,pro,omni,treasury,token,rewards,library);
   const roots=new Map();
   const selected=new Map();
   function selectTopic(def,block,save){
@@ -72,7 +72,8 @@
     const actions=document.createElement('div');actions.className='rw-entry-links';
     definitions.filter(target=>['comparison','efficiency','tokenomics','biweekly'].includes(target.id)).forEach(function(target){const button=document.createElement('button');button.type='button';button.innerHTML='<strong>'+target.name+'</strong><span>'+({efficiency:'Earnings & conversion',comparison:'Omni activity & market share',tokenomics:'Supply, unlocks & buybacks',biweekly:'Reports, assumptions & sources'}[target.id])+'</span>';button.addEventListener('click',()=>window.showTab(target.id));actions.append(button);});page.append(actions);
    }
-   const outline=document.createElement('nav');outline.className='rw-outline';outline.setAttribute('aria-label',def.name+' sections');page.append(outline);
+   const outline=document.createElement('nav');outline.className='rw-outline';outline.setAttribute('aria-label',def.name+' sections');
+   if(def.id!=='overview')page.append(outline);
    if(def.id==='comparison')def.sections.push(['Market monitoring','[data-tg="monitors"]',true]);
    def.sections.forEach(function(entry,index){
     const nodes=Array.from(main.querySelectorAll(entry[1])).filter(n=>!n.closest('.rw-page'));
@@ -88,12 +89,20 @@
     const jump=document.createElement('button');jump.type='button';jump.textContent=entry[0];jump.addEventListener('click',function(){selectTopic(def,block,true);});outline.append(jump);
     if(entry[2])block.addEventListener('toggle',function(){if(block.open)window.dispatchEvent(new Event('resize'));});
    });
+   if(def.id==='overview'){
+    const future=document.createElement('section');
+    future.className='rw-overview-token-trends';
+    future.setAttribute('aria-labelledby','rwTokenTrendsTitle');
+    future.innerHTML='<h2 id="rwTokenTrendsTitle">Token activity</h2><div class="rw-operating-grid">'+
+     ['Buyback trend','Token burn trend','Token price & buyback correlation'].map(title=>'<article><h3>'+title+'</h3><div class="rw-token-trend-slot"></div></article>').join('')+'</div>';
+    page.append(future);
+   }
    roots.set(def.id,page);main.prepend(page);
   });
   let expanded=null;
   function expand(id){
    expanded=id;
-   document.querySelectorAll('.rw-nav-item').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.rwPage===id)));
+   document.querySelectorAll('.rw-nav-item[aria-controls]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.rwPage===id)));
    document.querySelectorAll('.rw-subnav').forEach(n=>n.hidden=n.dataset.rwParent!==id);
   }
   document.querySelectorAll('.srv2-global-nav,.srv2-rail,.srv2-workspace-list').forEach(function(rail,railIndex){
@@ -107,6 +116,13 @@
     if(def.id==='comparison'||def.id==='variational-pro')group.classList.add('rw-product-group');
     const button=document.createElement('button');button.type='button';button.className='rw-nav-item';button.dataset.rwPage=def.id;button.textContent=def.name;button.setAttribute('aria-expanded','false');
     const sub=document.createElement('div');sub.className='rw-subnav';sub.dataset.rwParent=def.id;sub.id='rw-subnav-'+railIndex+'-'+def.id;sub.hidden=true;button.setAttribute('aria-controls',sub.id);
+    if(def.id==='overview'){
+     button.removeAttribute('aria-expanded');
+     button.removeAttribute('aria-controls');
+     button.addEventListener('click',()=>window.showTab(def.id));
+     group.append(button);rail.insertBefore(group,anchor);
+     return;
+    }
     roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(block){
      const topic=document.createElement('button');topic.type='button';topic.className='rw-subtopic';topic.textContent=block.firstElementChild.textContent;topic.dataset.rwTarget=block.id;
      topic.setAttribute('role','tab');topic.setAttribute('aria-controls',block.id);
