@@ -489,3 +489,37 @@ body.v2-overview .ov-intro{flex-wrap:wrap}
 .ov-windows>div[hidden]{display:none!important}
 .ov-windows dd{margin:0;text-align:end}
 @media(max-width:500px){.ov-periods{width:max-content;margin-top:12px}}
+
+/* Ledger widths follow the panel, including at browser zoom. */
+body.v2-dashboard #daily-earnings-ledger{container:earnings-ledger / inline-size;min-width:0;max-width:100%}
+body.v2-dashboard #daily-earnings-ledger .earnings-inspector-head{
+  grid-template-columns:minmax(0,1fr)!important;gap:14px!important;
+}
+body.v2-dashboard #daily-earnings-ledger .earnings-inspector-title{min-width:0;flex-wrap:wrap}
+body.v2-dashboard #daily-earnings-ledger .earnings-inspector .cal-sel-figs{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+body.v2-dashboard #daily-earnings-ledger .earnings-inspector .cal-sel .amt{
+  font-size:clamp(16px,2.65cqi,28px)!important;
+  white-space:nowrap!important;overflow-wrap:normal;
+}
+body.v2-dashboard #daily-earnings-ledger .earnings-calendar-pane{min-width:0;max-width:100%;overflow:visible}
+body.v2-dashboard #daily-earnings-ledger .cal-head{min-width:0;flex-wrap:wrap;gap:8px}
+body.v2-dashboard #daily-earnings-ledger .cal-scroll{
+  width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+}
+body.v2-dashboard #daily-earnings-ledger .cal-scroll:has(>.cal-grid:not(.period-summary)) :is(.cal-weekdays,.cal-grid){
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  min-width:980px!important;gap:6px;
+}
+body.v2-dashboard #daily-earnings-ledger .cal-grid.period-summary{
+  min-width:0!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;
+}
+@container earnings-ledger (max-width:750px){
+  body.v2-dashboard #daily-earnings-ledger .earnings-inspector .cal-sel-figs{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@container earnings-ledger (max-width:300px){
+  body.v2-dashboard #daily-earnings-ledger .earnings-inspector .cal-sel-figs{grid-template-columns:minmax(0,1fr)!important}
+}
