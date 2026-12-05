@@ -523,3 +523,59 @@ body.v2-dashboard #daily-earnings-ledger .cal-grid.period-summary{
 @container earnings-ledger (max-width:300px){
   body.v2-dashboard #daily-earnings-ledger .earnings-inspector .cal-sel-figs{grid-template-columns:minmax(0,1fr)!important}
 }
+
+body.v2-dashboard #dailyBrief .daily-brief-grid{gap:12px!important;background:none!important}
+body.v2-dashboard #dailyBrief .daily-brief-metric{
+  border:1px solid var(--ov-border)!important;border-radius:9px!important;
+  min-width:0;
+}
+body.v2-dashboard #dailyBrief .daily-brief-metric>strong{
+  font-size:clamp(18px,10cqi,34px)!important;white-space:nowrap;
+}
+.daily-trend{
+  order:3;margin:18px 0 0;padding:clamp(14px,2.3vw,24px);
+  border:1px solid var(--ov-border);border-radius:10px;background:var(--ov-surface);min-width:0;
+}
+.daily-trend header{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.daily-trend h3,.daily-trend p{margin:0}
+.daily-trend-controls{display:flex;flex-wrap:wrap;gap:8px}
+.daily-trend-controls label{display:grid;gap:4px;color:var(--ov-secondary);font:11px var(--sans)}
+.daily-trend-controls select{padding:6px;border:1px solid var(--ov-border);background:var(--ov-soft);color:var(--v2-text);max-width:100%}
+.daily-trend-readout{display:flex;align-items:baseline;gap:10px;margin:12px 0;color:var(--ov-secondary);font:11px var(--mono)}
+.daily-trend-readout strong{color:var(--v2-text);font:650 25px var(--sans)}
+.daily-trend-plot{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px}
+.daily-trend-axis{display:flex;flex-direction:column;justify-content:space-between;font:10px var(--mono);color:var(--ov-secondary)}
+.daily-trend-bars{
+  display:flex;height:clamp(112px,16vw,190px);position:relative;isolation:isolate;
+  background:linear-gradient(var(--ov-border),var(--ov-border)) 0 var(--trend-zero,100%)/100% 1px no-repeat;
+}
+.daily-trend-bars button{position:relative;flex:1;min-width:0;padding:0;border:0;background:transparent;cursor:pointer}
+.daily-trend-bars i{position:absolute;inset-inline:12%;background:var(--v2-accent);border-radius:2px;opacity:.65;pointer-events:none}
+.daily-trend-bars .negative i{background:var(--v2-neg)}
+.daily-trend-bars button:is(:hover,:focus-visible,[aria-pressed="true"]){background:var(--ov-soft)}
+.daily-trend-bars button:is(:hover,:focus-visible,[aria-pressed="true"]) i{opacity:1}
+.daily-trend-bars .missing::after{content:'';position:absolute;bottom:0;left:45%;width:2px;height:3px;background:var(--ov-secondary)}
+#dailyTrendCoverage{margin-top:10px;font-size:11px!important}
+
+.daily-trend{container:daily-trends / inline-size;background:var(--ov-background)}
+.daily-trend-date{margin:14px 0 10px;color:var(--ov-secondary);font:11px var(--mono)}
+.daily-trend-date strong{margin-inline-start:6px;color:var(--v2-text)}
+.daily-trend-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.daily-trend-panel{
+  min-width:0;padding:14px;border:1px solid var(--ov-border);border-radius:8px;
+  background:var(--ov-surface);--trend-color:var(--v2-accent);
+}
+.daily-trend-panel h4{margin:0 0 6px;font:600 13px var(--sans)}
+.daily-trend-panel>strong{font:650 clamp(20px,3cqi,31px) var(--sans);font-variant-numeric:tabular-nums}
+body.v2-dashboard .daily-trend-panel>p{min-height:2.8em;margin:4px 0 12px;font-size:11px!important}
+.daily-trend-panel.trend-spread{--trend-color:#8672d6}
+.daily-trend-panel.trend-olp{--trend-color:#167f74}
+.daily-trend-panel .daily-trend-bars i{background:var(--trend-color)}
+.daily-trend-panel .daily-trend-bars .negative i{background:var(--v2-neg)}
+.daily-trend-dates{display:flex;justify-content:space-between;margin:6px 0 0 44px;color:var(--ov-secondary);font:10px var(--mono)}
+@container daily-trends (max-width:760px){.daily-trend-panels{grid-template-columns:minmax(0,1fr)}}
+
+.daily-trend-panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.daily-trend-panel-head h4{margin:0}
+.daily-trend-panel-head button{padding:5px 8px;border:1px solid var(--ov-border);background:var(--ov-soft);color:var(--v2-text);font:500 10px var(--sans);cursor:pointer}
+.daily-trend-panel-head button:disabled{opacity:.45;cursor:default}

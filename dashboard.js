@@ -1904,6 +1904,29 @@ function renderMarketFundamentals(svg, vols, ois) {
   const start = Math.max(0,count-(MARKET_ACTIVITY.days || count));
   const [from,to] = view.window && view.window[1] <= count ? view.window : [start,count];
   const visible = rows.slice(from,to);
+  const overview=$('#rwOverviewRange');
+  if(overview){
+    overview.querySelectorAll('[data-rw-days]').forEach(button=>{
+      button.setAttribute('aria-pressed',String(Number(button.dataset.rwDays)===MARKET_ACTIVITY.days));
+    });
+    const completed=visible.filter(row=>row.date<new Date().toISOString().slice(0,10));
+    $('#rwRangeDates').textContent=completed.length?`${completed[0].date} – ${completed.at(-1).date} · completed dates`:'Waiting for observations';
+    function observations(index){
+      return completed.filter(row=>Number.isFinite(row.values[index]));
+    }
+    function total(id,index,basis){
+      const data=observations(index);
+      $(id).textContent=data.length?marketSigned(data.reduce((sum,row)=>sum+row.values[index],0)):'—';
+      $(id+'Basis').textContent=`${data.length}/${completed.length} observed days · ${basis}`;
+    }
+    total('#rwRangeVolume',0,'daily volume · UTC');
+    total('#rwRangeInflow',2,'net wallet change · ET');
+    const oi=observations(1);
+    const delta=oi.length>1?oi.at(-1).values[1]-oi[0].values[1]:null;
+    $('#rwRangeOi').textContent=(delta>0?'+':'')+marketSigned(delta);
+    $('#rwRangeOiBasis').textContent=oi.length>1?`${oi[0].date} → ${oi.at(-1).date} · gross OI`:'Needs two daily observations';
+  }
+
   const width = Math.max(300,Math.round(svg.getBoundingClientRect().width || 960));
   const panes = view.overlay ? [series] : series.map(item => [item]);
   const compact = width < 600;
@@ -3669,9 +3692,140 @@ function dailyHedgingEstimate(asOf,grossSpreads,olpBeforeCosts){
   const rate=totalGross>0?totalCost/totalGross:null,cost=rate==null?null:grossSpreads*rate;
   return {from,reports,totalGross,totalCost,rate,cost,remaining:cost==null?null:olpBeforeCosts-cost};
 }
+function saveDailyTrendPng(rows,key,title,note,selected){
+  const observed=rows.filter(row=>Number.isFinite(row[key]));
+  if(!observed.length)return;
+  const canvas=document.createElement('canvas');
+  canvas.width=1200;canvas.height=675;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const accent={inflow:'#66dfbf',spread:'#b5a6ff',olp:'#70bbff'}[key];
+  const money=value=>(value<0?'−':'')+fmtUSD(Math.abs(value));
+  const write=(value,x,y,font,color)=>{ctx.font=font;ctx.fillStyle=color;ctx.fillText(value,x,y);};
+  const first=rows[0].date,last=rows.at(-1).date;
+  const latest=observed.at(-1);
+  const chosen=observed.find(row=>row.date===selected)||latest;
+  ctx.fillStyle='#0c1421';ctx.fillRect(0,0,1200,675);
+  ctx.fillStyle=accent;ctx.fillRect(48,50,6,72);
+  write('VAR METRICS  /  DAILY EARNINGS',72,65,'600 17px monospace',accent);
+  write(title,72,115,'650 39px system-ui','#f2f6fc');
+  write(note,72,149,'18px system-ui','#acbbcf');
+  write(money(chosen[key]),72,231,'700 58px system-ui','#f2f6fc');
+  write(chosen.date+' ET',72,261,'18px monospace','#acbbcf');
+  ctx.textAlign='right';
+  write(first+' – '+last,1150,223,'20px monospace','#e0e9f4');
+  write(observed.length+'/'+rows.length+' completed days with data',1150,254,'17px system-ui','#acbbcf');
+  ctx.textAlign='left';
+  const values=observed.map(row=>row[key]);
+  const lo=Math.min(0,...values),hi=Math.max(0,...values),span=hi-lo||1;
+  const left=148,right=1150,top=308,bottom=548;
+  const y=value=>bottom-(value-lo)/span*(bottom-top);
+  const ticks=lo===hi?[0]:[hi,(hi+lo)/2,lo];
+  ticks.forEach(value=>{
+    const position=y(value);
+    ctx.fillStyle='#29374a';ctx.fillRect(left,position,right-left,1);
+    write(marketSigned(value),72,position+5,'15px monospace','#a9bad0');
+  });
+  ctx.fillStyle='#536279';ctx.fillRect(left,y(0),right-left,1);
+  const step=(right-left)/rows.length;
+  rows.forEach((row,index)=>{
+    const value=row[key];
+    if(!Number.isFinite(value))return;
+    const x=left+index*step+step*.16;
+    ctx.fillStyle=row.date===chosen.date?'#f2f6fc':value<0?'#f4889a':accent;
+    ctx.globalAlpha=row.date===chosen.date?1:.72;
+    ctx.fillRect(x,Math.min(y(0),y(value)),step*.68,Math.max(1,Math.abs(y(value)-y(0))));
+  });
+  ctx.globalAlpha=1;
+  write(first,left,579,'14px monospace','#a9bad0');
+  ctx.textAlign='right';write(last,right,579,'14px monospace','#a9bad0');
+  ctx.textAlign='left';
+  ctx.fillStyle='#29374a';ctx.fillRect(72,607,1078,1);
+  write(key==='inflow'?'On-chain USDC wallet change · USD · ET closes':'Estimated from wallet changes and official reports · USD · ET closes',72,638,'16px system-ui','#acbbcf');
+  ctx.textAlign='right';write('variational.money',1150,638,'600 17px system-ui',accent);
+  canvas.toBlob(blob=>{
+    if(!blob)return;
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;link.download=`var-metrics-${key}-${first}-${last}.png`;
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  },'image/png');
+}
+let dailyTrendSignature='';
+let dailyTrendSelected=null;
+function renderDailyTrend(earnings){
+  const panels=$('#dailyTrendPanels'), range=$('#dailyTrendRange');
+  if(!panels||!range)return;
+  const valid=earnings.slice(1).filter((row,i)=>row.d<resetDateKey()&&addDays(earnings[i].d,1)===row.d);
+  const observed=new Map(valid.map(row=>[row.d,row.e]));
+  const last=valid.at(-1)?.d;
+  if(!last)return;
+  const days=Number(range.value);
+  const rows=Array.from({length:days},(_,i)=>{
+    const date=addDays(last,i-days+1);
+    const inflow=observed.get(date);
+    if(!Number.isFinite(inflow))return {date};
+    const rate=spreadShareAt(date).rate;
+    const spread=rate>0?inflow/rate:null;
+    const olp=spread!=null&&spread>=0?dailyHedgingEstimate(date,spread,spread-inflow).remaining:null;
+    return {date,inflow,spread,olp};
+  });
+  const signature=JSON.stringify(rows);
+  if(signature===dailyTrendSignature)return;
+  dailyTrendSignature=signature;
+  const metrics=[
+    ['inflow','Treasury net inflow','On-chain wallet balance change'],
+    ['spread','Gross spreads','Estimate from the reported treasury share'],
+    ['olp','OLP before rewards','Estimate after hedging and market-making costs']
+  ];
+  const label=value=>Number.isFinite(value)?(value<0?'−':'')+fmtUSD(Math.abs(value)):'—';
+  const shortDate=date=>date.slice(5).replace('-','/');
+  panels.innerHTML=metrics.map(([key,title,note])=>{
+    const values=rows.map(row=>row[key]).filter(Number.isFinite);
+    const low=Math.min(0,...values), high=Math.max(0,...values);
+    const scale=high-low||1, zero=high/scale*100;
+    const axis=[high,(high+low)/2,low].map(value=>`<span>${marketBig(value)}</span>`).join('');
+    const bars=rows.map(row=>{
+      const value=row[key], hasValue=Number.isFinite(value);
+      const size=hasValue?Math.abs(value)/scale*100:0;
+      const top=hasValue&&value>=0?zero-size:zero;
+      return `<button type="button" data-date="${row.date}" aria-label="${title}, ${row.date} ET: ${label(value)}" title="${row.date} ET: ${label(value)}" class="${hasValue?(value<0?'negative':''):'missing'}"><i style="top:${top}%;height:${size}%"></i></button>`;
+    }).join('');
+    return `<article class="daily-trend-panel trend-${key}">
+      <div class="daily-trend-panel-head"><h4>${title}</h4><button type="button" data-trend-export="${key}" aria-label="Save ${title} chart as PNG" ${values.length?'':'disabled'}>Save PNG</button></div><strong data-trend-value="${key}">—</strong><p>${note}</p>
+      <div class="daily-trend-plot"><div class="daily-trend-axis" aria-hidden="true">${axis}</div>
+      <div class="daily-trend-bars" style="--trend-zero:${zero}%">${bars}</div></div>
+      <div class="daily-trend-dates"><span>${shortDate(rows[0].date)}</span><span>${shortDate(last)}</span></div>
+    </article>`;
+  }).join('');
+  function select(date){
+    const row=rows.find(point=>point.date===date);
+    if(!row)return;
+    dailyTrendSelected=date;
+    $('#dailyTrendDate').textContent=date+' ET';
+    metrics.forEach(([key])=>{panels.querySelector(`[data-trend-value="${key}"]`).textContent=label(row[key]);});
+    panels.querySelectorAll('button[data-date]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.date===date)));
+  }
+  panels.onclick=event=>{
+    const exportButton=event.target.closest('[data-trend-export]');
+    if(exportButton){
+      const metric=metrics.find(([key])=>key===exportButton.dataset.trendExport);
+      if(metric)saveDailyTrendPng(rows,...metric,dailyTrendSelected);
+      return;
+    }
+    const button=event.target.closest('button[data-date]');
+    if(button)select(button.dataset.date);
+  };
+  select(rows.some(row=>row.date===dailyTrendSelected)?dailyTrendSelected:last);
+  const coverage=rows.filter(row=>Number.isFinite(row.inflow)).length;
+  $('#dailyTrendCoverage').textContent=`${rows[0].date} – ${last} ET · ${coverage}/${days} days with wallet data · each chart has its own USD scale`;
+}
+$('#dailyTrendRange')?.addEventListener('change',()=>renderDailyTrend(dailyEarn()));
 function renderDailyBrief(){
   const root=$('#dailyBrief');if(!root||SERIES.length<3)return;
   const earnings=dailyEarn();
+  renderDailyTrend(earnings);
   const latest=earnings[earnings.length-1],previous=earnings[earnings.length-2];
   const baselineRows=earnings.slice(Math.max(0,earnings.length-8),-1);
   const baseline=baselineRows.reduce((sum,row)=>sum+row.e,0)/Math.max(1,baselineRows.length);

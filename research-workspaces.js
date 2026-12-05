@@ -21,11 +21,10 @@
   product.sections.unshift(['Omni markets','#rw-omni-markets',false]);product.sections.push(['OLP','.olp-workspace',false]);product.aliases.push('olp');
   const marketSummary=document.createElement('section');marketSummary.id='rw-omni-markets';marketSummary.innerHTML='<div class="rw-kpis">'+[['Rolling 24H volume','marketLiveVol'],['Open interest','marketLiveOi'],['7D trading volume','marketVol7d'],['30D trading volume','marketVol30d']].map(c=>'<article><span>'+c[0]+'</span><strong data-rw-source="'+c[1]+'">—</strong><small>Official live stats / DeFiLlama daily history</small></article>').join('')+'</div><p class="rw-basis">Rolling 24-hour activity and live OI use the official API. 7D and 30D volume use daily UTC observations. Open interest is capital in positions, not deposited assets.</p>';main.append(marketSummary);
   const token=definitions.find(d=>d.id==='tokenomics');token.name='$VAR';token.sections=token.sections.filter(s=>!s[1].includes('points'));token.aliases=token.aliases.filter(a=>a!=='points');
-  token.sections=[['Allocation','#tkAlloc',false],['Unlock timeline','#tkUnlock',false],['Buybacks & burns','#tkSinks,[data-tg="buybacks"]',false],['Funding history','#tkRaise,#tkWhy',false],['Price, claims & wallet lookup','#tkLive',false],['Holder distribution','[data-tg="whales"]',false],['Token sources','#tkSources',false]];
+  token.sections=[['Allocation','#tkAlloc',false],['Unlock timeline','#tkUnlock',false],['Buybacks & burns','#tkSinks,[data-tg="buybacks"]',false],['Fundraising History','#tkRaise,#tkWhy,#tkContext,#tkSources',false],['Price, claims & wallet lookup','#tkLive',false],['Holder distribution','[data-tg="whales"]',false]];
   const treasury={id:'historical',name:'Protocol Treasury',title:'Protocol treasury',question:'On-chain treasury balances, net inflows, and accumulation over time. These wallet observations are not a company balance sheet.',sections:[['Treasury balance & flows','.protocol-map',false],['Treasury accumulation','.historical-combo',false],['Historical earning trends','.hist-health',false]],aliases:['historical']};
   const rewards={id:'points',name:'Rewards and Points',title:'Rewards and points',question:'Explore points, allocation assumptions, and reward scenarios.',sections:[['Points & allocation scenarios','[data-tg="points"]',false]],aliases:['points']};
   const pro=definitions.find(d=>d.id==='variational-pro'),library=definitions.find(d=>d.id==='biweekly');
-  token.sections.splice(token.sections.length-1,0,['Valuation context','#tkContext',false]);
   omni.sections.push(['Per-trader metrics','.card[data-tg="efficiency"]:not(.eff)',false]);
   treasury.sections.push(['News & event history','#v2CryptoNews',false]);
   definitions.splice(0,definitions.length,overview,product,pro,omni,treasury,token,rewards,library);
@@ -34,7 +33,7 @@
   function selectTopic(def,block,save){
    if(!block)return;
    selected.set(def.id,block.id);
-   if(def.id==='overview')roots.get(def.id).querySelectorAll(':scope>.rw-kpis,:scope>.rw-basis,:scope>.rw-entry-links').forEach(n=>n.hidden=block.id!=='rw-overview-0');
+   if(def.id==='overview')roots.get(def.id).querySelectorAll(':scope>.rw-kpis,:scope>.rw-basis,:scope>.rw-entry-links,:scope>.rw-overview-range').forEach(n=>n.hidden=block.id!=='rw-overview-0');
    roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(panel){panel.hidden=panel!==block;panel.setAttribute('role','tabpanel');if(panel.tagName==='DETAILS')panel.open=panel===block;});
    roots.get(def.id).querySelector('.rw-heading h1').textContent=def.id==='overview'&&block.id==='rw-overview-0'?def.title:block.firstElementChild.textContent;
    document.querySelectorAll('.rw-subtopic').forEach(function(button){const active=button.dataset.rwTarget===block.id;button.classList.toggle('on',active);button.setAttribute('aria-selected',String(active));});
@@ -49,9 +48,24 @@
    const title=document.createElement('h1');title.textContent=def.title;header.append(title);
    const question=document.createElement('p');question.textContent=def.question;header.append(question);page.append(header);
    if(def.id==='overview'){
+    const rangeBar=document.createElement('section');
+    rangeBar.className='rw-overview-range';
+    rangeBar.id='rwOverviewRange';
+    rangeBar.innerHTML='<div class="rw-range-head"><div><h2>Performance over time</h2><p id="rwRangeDates">Daily observations</p></div><div role="group" aria-label="Overview time range">'+
+     [[7,'7D'],[30,'30D'],[90,'90D'],[180,'180D'],[365,'1Y'],[0,'All time']].map(([days,label])=>'<button type="button" data-rw-days="'+days+'" aria-pressed="false">'+label+'</button>').join('')+
+     '</div></div><div class="rw-range-metrics">'+[['Trading volume','rwRangeVolume'],['Net treasury inflow','rwRangeInflow'],['Open interest change','rwRangeOi']].map(([label,id])=>'<article><span>'+label+'</span><strong id="'+id+'">—</strong><small id="'+id+'Basis"></small></article>').join('')+'</div>';
+    rangeBar.addEventListener('click',event=>{
+     const button=event.target.closest('[data-rw-days]');
+     if(!button)return;
+     const days=Number(button.dataset.rwDays);
+     document.querySelector('#marketControls [data-market-days="'+days+'"]')?.click();
+     const url=new URL(location.href);
+     url.searchParams.set('range',days?String(days):'all');
+     history.replaceState(null,'',url);
+    });
     const grid=document.createElement('div');grid.className='rw-kpis';
     cards.forEach(function(card){const box=document.createElement('article');box.innerHTML='<span>'+card[0]+'</span><strong data-rw-source="'+card[1]+'">—</strong><small>'+card[2]+'</small>';grid.append(box);});page.append(grid);
-    const note=document.createElement('p');note.className='rw-basis';note.textContent='Volume is rolling 24H; OI is a current snapshot. Treasury net inflow is a wallet balance change and may include transfers. Source timestamps are shown with the underlying charts.';page.append(note);
+    const note=document.createElement('p');note.className='rw-basis';note.textContent='Volume is rolling 24H; OI is a current snapshot. Treasury net inflow is a wallet balance change and may include transfers. Source timestamps are shown with the underlying charts.';page.append(note);page.append(rangeBar);
     const actions=document.createElement('div');actions.className='rw-entry-links';
     definitions.filter(target=>['comparison','efficiency','tokenomics','biweekly'].includes(target.id)).forEach(function(target){const button=document.createElement('button');button.type='button';button.innerHTML='<strong>'+target.name+'</strong><span>'+({efficiency:'Earnings & conversion',comparison:'Omni activity & market share',tokenomics:'Supply, unlocks & buybacks',biweekly:'Reports, assumptions & sources'}[target.id])+'</span>';button.addEventListener('click',()=>window.showTab(target.id));actions.append(button);});page.append(actions);
    }
@@ -115,7 +129,8 @@
    // Workspace visibility is owned here; child sections no longer act as independent pages.
    roots.get(def.id).querySelectorAll('.rw-content').forEach(n=>n.classList.remove('tg-hide'));
    const page=roots.get(def.id);
-   const requested=new URL(location.href).searchParams.get('view');
+   let requested=new URL(location.href).searchParams.get('view');
+   if(def.id==='tokenomics'&&['rw-tokenomics-6','rw-tokenomics-7'].includes(requested))requested='rw-tokenomics-3';
    const blocks=Array.from(page.querySelectorAll(':scope>.rw-block,:scope>.rw-fold'));
    const alias=name!==def.id?page.querySelector('[data-rw-original="'+name+'"]'):null;
    const target=alias?alias.closest('.rw-block,.rw-fold'):blocks.find(b=>b.id===(requested||selected.get(def.id)))||blocks[0];
@@ -126,6 +141,10 @@
   function update(){document.querySelectorAll('[data-rw-source]').forEach(function(node){const source=document.getElementById(node.dataset.rwSource);const value=source?source.textContent.trim():'—';if(node.textContent!==value)node.textContent=value;});}
   const observer=new MutationObserver(update);new Set(Array.from(document.querySelectorAll('[data-rw-source]')).map(n=>n.dataset.rwSource)).forEach(function(id){const node=document.getElementById(id);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});});
   update();display(location.hash.slice(1)||'overview');
+  const requestedRange=new URL(location.href).searchParams.get('range');
+  const initialDays=requestedRange==='all'?0:[7,30,90,180,365].includes(Number(requestedRange))?Number(requestedRange):90;
+  document.querySelector('#marketControls [data-market-days="'+initialDays+'"]')?.click();
+
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

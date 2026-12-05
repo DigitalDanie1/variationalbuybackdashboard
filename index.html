@@ -8724,7 +8724,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <style>.rc-table .rc-var-row{background:color-mix(in srgb,#4c9af8 12%,transparent)}.rc-table .rc-var-row .rc-rank{color:#4c9af8}</style>
 <link rel="stylesheet" href="points-sell-plan.css?v=20261128-linked">
 <link rel="stylesheet" href="reports-ledger.css?v=20261129-refined">
-<link rel="stylesheet" href="overview-refresh.css?v=ledger-responsive-20261205">
+<link rel="stylesheet" href="overview-refresh.css?v=shareable-trends">
 <link rel="stylesheet" href="watermark.css?v=20261204">
 <link rel="stylesheet" href="post-tge.css?v=20261204">
 </head>
@@ -9052,6 +9052,17 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
     </div>
   </div>
   <div class="daily-brief-evidence-head"><b>Numbers behind the post</b><span>Every figure quoted above, with its source and comparison window.</span></div>
+  <section class="daily-trend" aria-labelledby="dailyTrendTitle">
+    <header>
+      <div><h3 id="dailyTrendTitle">Daily operating trends</h3><p>Completed ET days · USD · select a date to compare all three metrics</p></div>
+      <label class="daily-trend-controls"><span>Range</span><select id="dailyTrendRange">
+        <option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option>
+      </select></label>
+    </header>
+    <div class="daily-trend-date">Selected close <strong id="dailyTrendDate"></strong></div>
+    <div class="daily-trend-panels" id="dailyTrendPanels"></div>
+    <p id="dailyTrendCoverage"></p>
+  </section>
   <div class="daily-brief-grid" aria-label="Variational daily status metrics">
 <div class="daily-brief-metric spread-fee"><span>Gross spreads · estimated</span><strong id="dailyBriefSpreadFees">—</strong><em class="daily-brief-delta" id="dailyBriefSpreadShare">—</em><small>Before costs · not protocol revenue</small></div>
 <div class="daily-brief-metric revenue"><span>Treasury net inflow</span><strong id="dailyBriefRevenue">—</strong><em class="daily-brief-delta" id="dailyBriefRevenueDelta">—</em><small id="dailyBriefBurn">—</small></div>
@@ -9480,7 +9491,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
     </div>
     <div class="mf-controls mf-settings">
       <div class="mf-group" role="group" aria-label="Date range">
-        <span>Range</span><button type="button" data-market-days="30" aria-pressed="false">30D</button><button type="button" data-market-days="90" aria-pressed="false">90D</button><button type="button" data-market-days="180" aria-pressed="false">180D</button><button type="button" data-market-days="0" aria-pressed="true">All</button>
+        <span>Range</span><button type="button" data-market-days="7" aria-pressed="false">7D</button><button type="button" data-market-days="365" aria-pressed="false">1Y</button><button type="button" data-market-days="30" aria-pressed="false">30D</button><button type="button" data-market-days="90" aria-pressed="false">90D</button><button type="button" data-market-days="180" aria-pressed="false">180D</button><button type="button" data-market-days="0" aria-pressed="true">All</button>
       </div>
       <div class="mf-group" role="group" aria-label="Rolling averages">
         <span>Avg</span><button type="button" data-market-average="3" aria-pressed="false" title="3-day rolling average">3D</button><button type="button" data-market-average="7" aria-pressed="false" title="7-day rolling average">7D</button><button type="button" data-market-average="30" aria-pressed="true" title="30-day rolling average">30D</button>
@@ -11672,7 +11683,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 
 <script src="market-regime-data.js?v=0d0713472802" defer></script>
 <script src="money-flow-sankey.js?v=22c2e55ef8e5" defer></script>
-<script src="dashboard.js?v=olp-report-trends" defer></script>
+<script src="dashboard.js?v=shareable-trends" defer></script>
 <script src="points-sell-plan.js?v=20261128-linked" defer></script>
 <script src="lighter-compare.js?v=20261104d" defer></script>
 <script src="paths-panels.js?v=20261204-evidence-restored" defer></script>
@@ -11702,7 +11713,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <script src="overview-refresh.js?v=overview-periods" defer></script>
 <script src="post-tge.js?v=20261204" defer></script>
 <script src="ui-ready.js?v=c53f653fe7f4" defer></script>
-<link rel="stylesheet" href="research-workspaces.css?v=20261204-preserve-format">
-<script src="research-workspaces.js?v=20261204-preserve-format" defer></script>
+<link rel="stylesheet" href="research-workspaces.css?v=overview-range">
+<script src="research-workspaces.js?v=overview-range" defer></script>
 </body>
 </html>
