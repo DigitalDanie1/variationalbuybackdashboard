@@ -83,3 +83,14 @@ body.rw-mode .srv2-global-nav.rw-sidebar button[data-open-tab],body.rw-mode .srv
 .rw-page[data-workspace=overview]>.rw-entry-links{order:2}
 .rw-page[data-workspace=overview]>.rw-outline{order:1}
 .rw-page[data-workspace=overview]:has(>.rw-overview-range:not([hidden])) #marketControls .mf-group:has([data-market-days]){display:none}
+
+.rw-overview-operating{margin:8px 0 20px}
+.rw-operating-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rw-operating-grid article{min-width:0;padding:16px;border:1px solid var(--v2-line);border-radius:9px;background:var(--v2-panel)}
+.rw-operating-grid h3,.rw-operating-grid p{margin:0}
+.rw-operating-grid strong{display:block;margin:8px 0;font:650 clamp(22px,3vw,34px) var(--sans)}
+.rw-operating-bars{display:flex;align-items:center;gap:2px;height:116px;background:linear-gradient(var(--v2-line),var(--v2-line)) center/100% 1px no-repeat}
+.rw-operating-bars i{flex:1;height:var(--rw-bar);transform:translateY(-50%);background:var(--v2-accent);border-radius:2px;opacity:.75}
+.rw-operating-bars i.is-negative{transform:translateY(50%);background:var(--v2-neg)}
+.rw-page[data-workspace=overview]>.rw-overview-operating{order:1}
+@media(max-width:620px){.rw-operating-grid{grid-template-columns:minmax(0,1fr)}}

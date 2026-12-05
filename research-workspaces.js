@@ -14,7 +14,7 @@
   definitions.splice(2,0,{id:'variational-pro',name:'Pro',title:'Pro analytics',question:'Explore Variational Pro product coverage and derivatives market benchmarks.',sections:[['Pro overview','[data-tg="variational-pro"]',false],['Derivatives benchmarks','[data-tg="derivatives"]',true]],aliases:['variational-pro','derivatives']});
   // Organize around products, financial performance, and token ownership.
   const overview=definitions.find(d=>d.id==='overview');
-  overview.sections.push(['Daily Earnings','#daily-earnings-ledger,#dailyBrief',false]);overview.aliases.push('daily-news');
+  const daily={id:'daily-news',name:'Daily Earnings',title:'Daily earnings',question:'Inspect an ET close, its earnings breakdown, and the daily update.',sections:[['Daily Earnings','#daily-earnings-ledger,#dailyBrief',false]],aliases:['daily-news']};
   omni.name='Operating Results';omni.title='Operating results';omni.aliases=['efficiency','implied'];
   omni.sections=[['Revenue & conversion','.eff[data-tg="efficiency"]',false],['Accounting definitions & formulas','[data-tg="implied"]:not(.protocol-map)',false]];
   const product=definitions.find(d=>d.id==='comparison');product.name='Omni';product.title='Omni analytics';product.question='Trading activity, market share, liquidity, and competitive positioning for Omni.';
@@ -27,7 +27,7 @@
   const pro=definitions.find(d=>d.id==='variational-pro'),library=definitions.find(d=>d.id==='biweekly');
   omni.sections.push(['Per-trader metrics','.card[data-tg="efficiency"]:not(.eff)',false]);
   treasury.sections.push(['News & event history','#v2CryptoNews',false]);
-  definitions.splice(0,definitions.length,overview,product,pro,omni,treasury,token,rewards,library);
+  definitions.splice(0,definitions.length,overview,product,pro,omni,treasury,daily,token,rewards,library);
   const roots=new Map();
   const selected=new Map();
   function selectTopic(def,block,save){
@@ -66,6 +66,9 @@
     const grid=document.createElement('div');grid.className='rw-kpis';
     cards.forEach(function(card){const box=document.createElement('article');box.innerHTML='<span>'+card[0]+'</span><strong data-rw-source="'+card[1]+'">—</strong><small>'+card[2]+'</small>';grid.append(box);});page.append(grid);
     const note=document.createElement('p');note.className='rw-basis';note.textContent='Volume is rolling 24H; OI is a current snapshot. Treasury net inflow is a wallet balance change and may include transfers. Source timestamps are shown with the underlying charts.';page.append(note);page.append(rangeBar);
+    const operating=document.createElement('section');operating.className='rw-overview-operating';
+    operating.innerHTML='<h2>Treasury &amp; operating results</h2><div id="rwOverviewOperating" class="rw-operating-grid"></div>';
+    page.append(operating);
     const actions=document.createElement('div');actions.className='rw-entry-links';
     definitions.filter(target=>['comparison','efficiency','tokenomics','biweekly'].includes(target.id)).forEach(function(target){const button=document.createElement('button');button.type='button';button.innerHTML='<strong>'+target.name+'</strong><span>'+({efficiency:'Earnings & conversion',comparison:'Omni activity & market share',tokenomics:'Supply, unlocks & buybacks',biweekly:'Reports, assumptions & sources'}[target.id])+'</span>';button.addEventListener('click',()=>window.showTab(target.id));actions.append(button);});page.append(actions);
    }
@@ -107,8 +110,8 @@
     roots.get(def.id).querySelectorAll(':scope>.rw-block,:scope>.rw-fold').forEach(function(block){
      const topic=document.createElement('button');topic.type='button';topic.className='rw-subtopic';topic.textContent=block.firstElementChild.textContent;topic.dataset.rwTarget=block.id;
      topic.setAttribute('role','tab');topic.setAttribute('aria-controls',block.id);
-     topic.addEventListener('click',function(){window.showTab(block.id==='rw-overview-1'?'daily-news':def.id,{scroll:false});expand(def.id);selectTopic(def,block,true);});
-     if(block.id==='rw-overview-1'){topic.classList.add('rw-daily-link');group.append(topic);}else sub.append(topic);
+     topic.addEventListener('click',function(){window.showTab(def.id,{scroll:false});expand(def.id);selectTopic(def,block,true);});
+     sub.append(topic);
     });
     button.addEventListener('click',function(){const collapse=expanded===def.id;window.showTab(def.id);expand(collapse?null:def.id);});group.prepend(button);group.append(sub);rail.insertBefore(group,anchor);
    });

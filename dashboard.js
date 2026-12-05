@@ -1925,6 +1925,33 @@ function renderMarketFundamentals(svg, vols, ois) {
     const delta=oi.length>1?oi.at(-1).values[1]-oi[0].values[1]:null;
     $('#rwRangeOi').textContent=(delta>0?'+':'')+marketSigned(delta);
     $('#rwRangeOiBasis').textContent=oi.length>1?`${oi[0].date} → ${oi.at(-1).date} · gross OI`:'Needs two daily observations';
+    const operating=$('#rwOverviewOperating');
+    const rangeStart=MARKET_ACTIVITY.days&&completed.length?completed[0].date:'';
+    const rangeEnd=completed.at(-1)?.date||'';
+    const reports=BIWEEKLY_HISTORY.filter(row=>row.asOf>=rangeStart&&row.asOf<=rangeEnd);
+    const treasuryCloses=SERIES.filter(row=>row.d>=rangeStart&&row.d<=rangeEnd&&row.d<resetDateKey());
+    const stride=Math.max(1,Math.ceil(treasuryCloses.length/36));
+    const sampledCloses=treasuryCloses.filter((row,i)=>i%stride===0||i===treasuryCloses.length-1);
+    const cards=[
+      ['Treasury balance','ET closes · sampled for display',sampledCloses.map(row=>[row.d,row.v])],
+      ['Reported gross spreads','Official two-week reports',reports.map(row=>[row.asOf,row.spreads2w])],
+      ['Reported net profit','Official two-week reports',reports.map(row=>[row.asOf,row.netProfit2w])],
+      ['Reported OLP PnL','Official two-week reports',reports.map(row=>[row.asOf,row.olpPnl2w])]
+    ];
+    if(operating){
+      const signature=JSON.stringify(cards);
+      if(operating.dataset.signature!==signature){
+        operating.dataset.signature=signature;
+        operating.innerHTML=cards.map(([title,basis,points])=>{
+          const rows=points.filter(([,value])=>Number.isFinite(value));
+          const latest=rows.at(-1);
+          const peak=Math.max(1,...rows.map(([,value])=>Math.abs(value)));
+          const columns=rows.map(([date,value])=>`<i class="${value<0?'is-negative':''}" style="--rw-bar:${Math.abs(value)/peak*50}%" title="${date}: ${marketSigned(value)}"></i>`).join('');
+          return `<article><h3>${title}</h3><strong>${marketSigned(latest?.[1])}</strong><p>${latest?latest[0]+' · '+basis:'No observations in this range'}</p><div class="rw-operating-bars" role="img" aria-label="${title}: ${rows.length} observations${latest?', latest '+marketSigned(latest[1]):''}">${columns}</div></article>`;
+        }).join('');
+      }
+    }
+
   }
 
   const width = Math.max(300,Math.round(svg.getBoundingClientRect().width || 960));
