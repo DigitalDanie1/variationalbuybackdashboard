@@ -191,7 +191,10 @@
     const setView = function () {
       const overview = document.getElementById('tab-overview');
       const isOverview = Boolean(overview && overview.classList.contains('on'));
-      const isLanding = isOverview && (location.hash === '' || location.hash === '#landing');
+      // With research workspaces on the page the old landing is retired: the empty hash and
+      // #landing (the logo link) both open the Overview workspace with the normal sidebar.
+      const workspaceHome = Boolean(document.querySelector('script[src*="research-workspaces"]'));
+      const isLanding = !workspaceHome && isOverview && (location.hash === '' || location.hash === '#landing');
       document.body.classList.toggle('v2-landing', isLanding);
       document.body.classList.toggle('v2-dashboard', !isLanding);
       document.body.classList.toggle('v2-overview', isOverview && !isLanding);
@@ -241,9 +244,11 @@
       window.scrollTo(0, 0);
     });
     const goHome = function () {
+      const workspaceHome = Boolean(document.querySelector('script[src*="research-workspaces"]'));
+      if (workspaceHome && typeof window.showTab === 'function') window.showTab('overview');
       const overviewTab = document.getElementById('tab-overview');
       if (overviewTab && !overviewTab.classList.contains('on')) overviewTab.click();
-      history.replaceState(null, '', location.pathname + location.search + '#landing');
+      history.replaceState(null, '', location.pathname + location.search + (workspaceHome ? '#overview' : '#landing'));
       setView();
       window.scrollTo(0, 0);
     };
