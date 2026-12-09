@@ -38,8 +38,24 @@
   function drawBars(ctx,plot){
     const bounds=plot.getBoundingClientRect();
     const theme=getComputedStyle(document.body);
-    ctx.fillStyle=theme.getPropertyValue('--v2-line').trim();
-    ctx.fillRect(0,bounds.height/2,bounds.width,1);
+    const isOp=plot.classList.contains('rw-operating-bars');
+    const dim=theme.getPropertyValue('--v2-dim').trim()||'#8d9ab3';
+    if(!isOp){
+      ctx.fillStyle=theme.getPropertyValue('--v2-line').trim();
+      ctx.fillRect(0,bounds.height/2,bounds.width,1);
+    }else{
+      ctx.font='11px system-ui';ctx.fillStyle=dim;ctx.strokeStyle=dim;ctx.lineWidth=1;
+      plot.querySelectorAll('.rw-op-ticks u').forEach(line=>{
+        const r=line.getBoundingClientRect(),label=line.querySelector('s').getBoundingClientRect();
+        ctx.globalAlpha=line.classList.contains('zero')?0.6:0.35;ctx.setLineDash(line.classList.contains('zero')?[]:[1,3]);
+        ctx.beginPath();ctx.moveTo(r.left-bounds.left,r.top-bounds.top+0.5);ctx.lineTo(r.right-bounds.left,r.top-bounds.top+0.5);ctx.stroke();
+        ctx.globalAlpha=1;ctx.setLineDash([]);ctx.textAlign='right';ctx.textBaseline='middle';
+        ctx.fillText(line.querySelector('s').textContent,label.right-bounds.left,label.top-bounds.top+label.height/2);
+      });
+      ctx.textAlign='center';ctx.textBaseline='alphabetic';
+      plot.querySelectorAll('.rw-op-x em').forEach(label=>{const r=label.getBoundingClientRect();ctx.fillText(label.textContent,r.left-bounds.left+r.width/2,r.bottom-bounds.top-2);});
+      ctx.textAlign='left';
+    }
     plot.querySelectorAll('i').forEach(bar=>{
       const rect=bar.getBoundingClientRect();
       ctx.fillStyle=getComputedStyle(bar).backgroundColor;

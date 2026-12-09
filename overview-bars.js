@@ -292,4 +292,30 @@
     if (!build()) return;
     drawAll();
   });
+
+  // Hover card for the Overview mini bar charts (.rw-operating-bars), drawn from data-* on each column.
+  (function () {
+    var tip = null, hot = null;
+    function show(col, x, y) {
+      if (!tip) { tip = el('div', 'rw-tip'); tip.hidden = true; document.body.appendChild(tip); }
+      var title = (col.closest('article') || document).querySelector('h3');
+      tip.innerHTML = '<small></small><b class="' + (col.dataset.neg === '1' ? 'neg' : '') + '"></b><strong></strong><span></span>';
+      tip.querySelector('small').textContent = col.dataset.date;
+      tip.querySelector('strong').textContent = col.dataset.val;
+      tip.querySelector('span').textContent = title ? title.textContent.replace(/^Reported /, '') : '';
+      tip.hidden = false;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = x + 14 + w > innerWidth - 8 ? x - w - 14 : x + 14;
+      tip.style.left = Math.max(8, left) + 'px';
+      tip.style.top = Math.max(8, y - h - 10) + 'px';
+    }
+    function hide() { if (tip) tip.hidden = true; if (hot) { hot.classList.remove('is-hot'); hot = null; } }
+    document.addEventListener('pointermove', function (e) {
+      var col = e.target.closest && e.target.closest('.rw-op-cols span');
+      if (!col) { hide(); return; }
+      if (hot !== col) { if (hot) hot.classList.remove('is-hot'); hot = col; col.classList.add('is-hot'); }
+      show(col, e.clientX, e.clientY);
+    });
+    document.addEventListener('scroll', hide, true);
+  })();
 })();

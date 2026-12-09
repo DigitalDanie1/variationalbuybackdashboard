@@ -1880,6 +1880,33 @@ const MARKET_SERIES = [
 const MARKET_VIEW = { hidden:new Set(), averages:new Set([30]), overlay:false, baseline:true, window:null };
 const marketSigned = v => v == null ? '—' : (v < 0 ? '−' : '') + marketBig(Math.abs(v));
 
+/* Overview mini bar charts: gradient columns on a dotted grid with $ axis, dates and a hover card
+   (the card is drawn by overview-bars.js from the data-* attributes below). */
+function rwBarChart(title, rows) {
+  const vals = rows.map(r => r[1]);
+  const max = Math.max(0, ...vals), min = Math.min(0, ...vals);
+  const rough = (max - min || 1) / 3;
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= rough) || rough;
+  const hi = Math.ceil(max / step - 1e-9) * step, lo = Math.floor(min / step + 1e-9) * step;
+  const span = (hi - lo) || step;
+  const axis = v => { const a = Math.abs(v); const s = v < 0 ? '−' : '';
+    return v === 0 ? '$0' : a >= 1e9 ? s + '$' + +(a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? s + '$' + +(a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? s + '$' + +(a / 1e3).toFixed(0) + 'K' : s + '$' + Math.round(a); };
+  const pct = v => ((v - lo) / span * 100);
+  const ticks = [];
+  for (let t = lo; t <= hi + step / 1000; t += step) ticks.push(t);
+  const grid = ticks.map(t => `<u class="${t === 0 ? 'zero' : ''}" style="--y:${(100 - pct(t)).toFixed(2)}%"><s>${axis(t)}</s></u>`).join('');
+  const cols = rows.map(([date, v]) => {
+    const bottom = v >= 0 ? pct(0) : pct(v), h = Math.abs(v) / span * 100;
+    return `<span data-date="${date}" data-val="${marketSigned(v)}" data-neg="${v < 0 ? 1 : 0}"><i class="${v < 0 ? 'is-negative' : ''}" style="--b:${bottom.toFixed(2)}%;--h:${h.toFixed(2)}%"></i></span>`;
+  }).join('');
+  const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const n = rows.length, want = Math.min(n, 4), seen = new Set();
+  const xs = Array.from({ length: want }, (_, k) => want === 1 ? 0 : Math.round(k * (n - 1) / (want - 1))).filter(i => !seen.has(i) && seen.add(i))
+    .map(i => `<em style="--x:${((i + 0.5) / n * 100).toFixed(2)}%" class="${i === n - 1 && n > 1 ? 'last' : ''}">${fmt(rows[i][0])}</em>`).join('');
+  return `<div class="rw-operating-bars" role="img" aria-label="${title}: ${n} observations, latest ${marketSigned(rows[n - 1][1])}"><div class="rw-op-plot"><div class="rw-op-ticks">${grid}</div><div class="rw-op-cols">${cols}</div></div><div class="rw-op-x">${xs}</div></div>`;
+}
+
 function renderMarketFundamentals(svg, vols, ois) {
   const treasury = dailyEarn().slice(1).filter((row, i) =>
     row.d < resetDateKey() && addDays(SERIES[i].d, 1) === row.d);
@@ -1946,9 +1973,8 @@ function renderMarketFundamentals(svg, vols, ois) {
         operating.innerHTML=cards.map(([title,basis,points])=>{
           const rows=points.filter(([,value])=>Number.isFinite(value));
           const latest=rows.at(-1);
-          const peak=Math.max(1,...rows.map(([,value])=>Math.abs(value)));
-          const columns=rows.map(([date,value])=>`<i class="${value<0?'is-negative':''}" style="--rw-bar:${Math.abs(value)/peak*50}%" title="${date}: ${marketSigned(value)}"></i>`).join('');
-          return `<article><h3>${title}</h3><strong>${marketSigned(latest?.[1])}</strong><p>${latest?latest[0]+' · '+basis:'No observations in this range'}</p><div class="rw-operating-bars" role="img" aria-label="${title}: ${rows.length} observations${latest?', latest '+marketSigned(latest[1]):''}">${columns}</div></article>`;
+          const chart=rows.length?rwBarChart(title,rows):'<div class="rw-operating-bars rw-op-empty" role="img" aria-label="'+title+': no observations"></div>';
+          return `<article><h3>${title}</h3><strong>${marketSigned(latest?.[1])}</strong><p>${latest?latest[0]+' · '+basis:'No observations in this range'}</p>${chart}</article>`;
         }).join('');
       }
     }
