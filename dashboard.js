@@ -1233,7 +1233,7 @@ const fmtPct=p=>(p>=0?'+':'')+p.toFixed(1)+'%';
 const mdShort=d=>{const[y,m,da]=d.split('-');return m+'/'+da;};
 const valAt=d=>{const hit=SERIES.find(x=>x.d===d);return hit?hit.v:null;};
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const shareUrl=()=>location.href.startsWith('http')?location.href:'https://variationalbuybackdashboard.vercel.app/';
+const shareUrl=()=>location.href.startsWith('http')?location.href:'https://var-metrics.com/';
 const RESET_TZ={tz:'America/New_York',label:'ET'};
 const ASIA_TZ={tz:'Asia/Singapore',label:'SGT'};
 const SESSION_TZS=[
@@ -3640,8 +3640,8 @@ function ptsCardDraw(d,img){
   });
   // footer
   hair(rx,582,re,582,.28);
-  x.fillStyle=BLUE;x.font='600 16px '+MONO;tracked('var-metrics.com',rx,611,0.4,'left');
-  x.fillStyle='#8fa8cf';x.font='500 15px '+MONO;tracked('Built by @0xdefidaniel',re,611,0.2,'right');
+  x.fillStyle=BLUE;x.font='600 16px '+MONO;tracked('https://var-metrics.com/',rx,611,0.4,'left');
+  x.fillStyle='#8fa8cf';x.font='500 15px '+MONO;tracked('MADE BY DEFIDANIEL',re,611,0.2,'right');
   x.fillStyle='#4f6a93';x.font='500 12px '+MONO;
   const ds=new Date().toISOString().slice(0,10)+' UTC';
   x.textAlign='center';x.fillText(ds,rx+rw*0.5,611);
@@ -3796,7 +3796,7 @@ function saveDailyTrendPng(rows,key,title,note,selected){
   ctx.textAlign='left';
   ctx.fillStyle='#29374a';ctx.fillRect(72,607,1078,1);
   write(key==='inflow'?'On-chain USDC wallet change · USD · ET closes':'Estimated from wallet changes and official reports · USD · ET closes',72,638,'16px system-ui','#acbbcf');
-  ctx.textAlign='right';write('variational.money',1150,638,'600 17px system-ui',accent);
+  ctx.textAlign='right';write('https://var-metrics.com/  ·  MADE BY DEFIDANIEL',1150,638,'600 17px system-ui',accent);
   canvas.toBlob(blob=>{
     if(!blob)return;
     const url=URL.createObjectURL(blob);
@@ -4048,7 +4048,7 @@ function renderDailyBrief(){
    byte-identical every day (X deprioritises templated duplicates). These angles
    lead with one number at human scale, hold something back, and rotate daily. */
 let NEWS_CTX=null, NEWS_ANGLE=null;
-const NEWS_URL='https://www.variational.money/#daily-news';
+const NEWS_URL='https://var-metrics.com/#daily-news';
 /* The treasury has no outflows, so "days of growth" is trivially every day.
    Rank the latest day against every other day instead — that one can fail. */
 function dayRank(earnings){
@@ -4183,9 +4183,9 @@ async function drawNewsCard(){
     x.letterSpacing='0px';x.fillStyle='#f4f6f2';x.font='760 '+sans(46);x.fillText(s[1],cx,492);
   });
   x.strokeStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(72,556);x.lineTo(W-72,556);x.stroke();
-  x.fillStyle='#c7f284';x.font='800 '+mono(20);x.fillText('@0xdefidaniel',72,606);
+  x.fillStyle='#c7f284';x.font='800 '+mono(20);x.fillText('MADE BY DEFIDANIEL',72,606);
   x.fillStyle='#687069';x.font='600 '+mono(18);
-  const foot='Revenue Radar · on-chain, verifiable · '+c.dateLabel;
+  const foot='https://var-metrics.com/ · '+c.dateLabel;
   x.fillText(foot,W-72-x.measureText(foot).width,606);
 }
 function newsCardBlob(){
@@ -5391,9 +5391,12 @@ function renderMemeLab(){
     shown.forEach((value,i)=>{ctx.strokeStyle='#111329';ctx.lineWidth=18;ctx.strokeText(value,540,start+i*80);ctx.fillStyle='#fff';ctx.fillText(value,540,start+i*80);});
   };
   caption(headline,52);caption(footer,1030,true);
+  ctx.save();ctx.font='700 20px Arial, sans-serif';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle='#111329';ctx.fillStyle='#fff';
+  ctx.textAlign='left';ctx.strokeText('https://var-metrics.com/',28,1062);ctx.fillText('https://var-metrics.com/',28,1062);
+  ctx.textAlign='right';ctx.strokeText('MADE BY DEFIDANIEL',1052,1062);ctx.fillText('MADE BY DEFIDANIEL',1052,1062);ctx.restore();
   if($('#memeTopCount'))$('#memeTopCount').textContent=headline.length+'/80';
   if($('#memeBottomCount'))$('#memeBottomCount').textContent=footer.length+'/80';
-  const tweet=`${headline}\n${footer}\n\nhttps://variationalbuybackdashboard.vercel.app/`;
+  const tweet=`${headline}\n${footer}\n\nhttps://var-metrics.com/`;
   const copy=$('#memeTweetCopy');
   if(copy)copy.innerHTML='<b>Tweet copy</b><br>'+tweet.replaceAll('\n','<br>');
   if($('#memeAutoState'))$('#memeAutoState').textContent=MEME_READY?`VAR Pepe ${MEME_INDEX+1} / ${MEME_LIBRARY.length}`:'';

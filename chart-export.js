@@ -89,8 +89,13 @@
     ctx.fillStyle=theme.getPropertyValue('--v2-text').trim()||'#fff';
     ctx.font='600 17px system-ui';
     ctx.fillText(title,24,31,width);
-    ctx.font='12px system-ui';
-    ctx.fillText('Var Metrics · variational.money',24,height+76);
+    ctx.font='600 12px system-ui';
+    ctx.fillStyle=theme.getPropertyValue('--v2-accent').trim()||'#4c9af8';
+    ctx.fillText('https://var-metrics.com/',24,height+76);
+    ctx.textAlign='right';
+    ctx.fillStyle=theme.getPropertyValue('--v2-dim').trim()||'#8a97ab';
+    ctx.fillText('MADE BY DEFIDANIEL',width+24,height+76);
+    ctx.textAlign='left';
     ctx.translate(24,50);
     ctx.beginPath();ctx.rect(0,0,width,height);ctx.clip();
     if(plot instanceof SVGElement)await drawSvg(ctx,plot,width,height);

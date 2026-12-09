@@ -1,4 +1,5 @@
 (function(){
+const GROUP_ICONS={Products:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>',Financials:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 13.5V9M8 13.5V3M13 13.5V6.5"/></svg>',Token:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M5.6 6 8 11l2.4-5" stroke-linecap="round" stroke-linejoin="round"/></svg>',Research:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 4.2C6.6 3 4.6 2.6 2.5 2.8v9.6c2.1-.2 4.1.2 5.5 1.4 1.4-1.2 3.4-1.6 5.5-1.4V2.8C11.4 2.6 9.4 3 8 4.2Zm0 0v9.6"/></svg>'};
  'use strict';
  function boot(){
   const main=document.getElementById('main');
@@ -21,7 +22,7 @@
   product.sections.unshift(['Omni markets','#rw-omni-markets',false]);product.sections.push(['OLP','.olp-workspace',false]);product.aliases.push('olp');
   const marketSummary=document.createElement('section');marketSummary.id='rw-omni-markets';marketSummary.innerHTML='<div class="rw-kpis">'+[['Rolling 24H volume','marketLiveVol'],['Open interest','marketLiveOi'],['7D trading volume','marketVol7d'],['30D trading volume','marketVol30d']].map(c=>'<article><span>'+c[0]+'</span><strong data-rw-source="'+c[1]+'">—</strong><small>Official live stats / DeFiLlama daily history</small></article>').join('')+'</div><p class="rw-basis">Rolling 24-hour activity and live OI use the official API. 7D and 30D volume use daily UTC observations. Open interest is capital in positions, not deposited assets.</p>';main.append(marketSummary);
   const token=definitions.find(d=>d.id==='tokenomics');token.name='$VAR';token.sections=token.sections.filter(s=>!s[1].includes('points'));token.aliases=token.aliases.filter(a=>a!=='points');
-  token.sections=[['Allocation','#tkAlloc',false],['Unlock timeline','#tkUnlock',false],['Buybacks & burns','#tkSinks,[data-tg="buybacks"]',false],['Fundraising History','#tkRaise,#tkWhy,#tkContext,#tkSources',false],['Price, claims & wallet lookup','#tkLive',false],['Holder distribution','[data-tg="whales"]',false]];
+  token.sections=[['Allocation & unlocks','#tkAlloc,#tkUnlock',false],['Buybacks & burns','#tkSinks,[data-tg="buybacks"]',false],['Fundraising History','#tkRaise,#tkWhy,#tkContext,#tkSources',false],['Price, claims & wallet lookup','#tkLive',false],['Holder distribution','[data-tg="whales"]',false]];
   const treasury={id:'historical',name:'Protocol Treasury',title:'Protocol treasury',question:'On-chain treasury balances, net inflows, and accumulation over time. These wallet observations are not a company balance sheet.',sections:[['Treasury balance & flows','.protocol-map',false],['Treasury accumulation','.historical-combo',false],['Historical earning trends','.hist-health',false]],aliases:['historical']};
   const rewards={id:'points',name:'Rewards and Points',title:'Rewards and points',question:'Explore points, allocation assumptions, and reward scenarios.',sections:[['Points & allocation scenarios','[data-tg="points"]',false]],aliases:['points']};
   const pro=definitions.find(d=>d.id==='variational-pro'),library=definitions.find(d=>d.id==='biweekly');
@@ -111,7 +112,7 @@
    const anchor=rail.querySelector('[data-open-tab]');
    definitions.forEach(function(def){
     const category={comparison:'Products',efficiency:'Financials',tokenomics:'Token',biweekly:'Research'}[def.id];
-    if(category){const label=document.createElement('div');label.className='rw-products-label';label.textContent=category;rail.insertBefore(label,anchor);}
+    if(category){const label=document.createElement('div');label.className='rw-products-label';label.dataset.group=category.toLowerCase();const icon=document.createElement('span');icon.className='rw-group-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=GROUP_ICONS[category]||'';const text=document.createElement('span');text.textContent=category;label.append(icon,text);rail.insertBefore(label,anchor);}
     const group=document.createElement('div');group.className='rw-nav-group';
     if(def.id==='comparison'||def.id==='variational-pro')group.classList.add('rw-product-group');
     const button=document.createElement('button');button.type='button';button.className='rw-nav-item';button.dataset.rwPage=def.id;button.textContent=def.name;button.setAttribute('aria-expanded','false');
@@ -149,7 +150,7 @@
    roots.get(def.id).querySelectorAll('.rw-content').forEach(n=>n.classList.remove('tg-hide'));
    const page=roots.get(def.id);
    let requested=new URL(location.href).searchParams.get('view');
-   if(def.id==='tokenomics'&&['rw-tokenomics-6','rw-tokenomics-7'].includes(requested))requested='rw-tokenomics-3';
+   if(def.id==='tokenomics'&&['rw-tokenomics-6','rw-tokenomics-7'].includes(requested))requested='rw-tokenomics-2';
    const blocks=Array.from(page.querySelectorAll(':scope>.rw-block,:scope>.rw-fold'));
    const alias=name!==def.id?page.querySelector('[data-rw-original="'+name+'"]'):null;
    const target=alias?alias.closest('.rw-block,.rw-fold'):blocks.find(b=>b.id===(requested||selected.get(def.id)))||blocks[0];
