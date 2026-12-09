@@ -196,7 +196,7 @@
     document.querySelectorAll('.srv2-rail .srv2-logo, .srv2-global-nav .srv2-logo').forEach(logo => {
       const wordmark = document.createElement('span');
       wordmark.className = 'ov-wordmark';
-      wordmark.innerHTML = '<b>var<span>metrics</span></b><small>VARIATIONAL ANALYTICS</small>';
+      wordmark.innerHTML = '<b><i>var</i> metrics<em>{ }</em></b><small>VARIATIONAL ANALYTICS</small>';
       logo.append(wordmark);
     });
     hero.querySelector('[data-open-tab]').addEventListener('click', () => {
