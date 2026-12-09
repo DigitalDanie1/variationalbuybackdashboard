@@ -41,3 +41,24 @@
   html body.rw-active.rs-menu-open .srv2-global-nav.rw-sidebar{grid-template-columns:minmax(0,1fr)}
   .srv2-global-top .rs-menu-btn{margin-right:10px}
 }
+
+/* Header shortcut to the landing page */
+.srv2-landing-link{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid rgba(110,170,255,.38);border-radius:8px;color:inherit;text-decoration:none;font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(180deg,rgba(80,140,255,.16),rgba(80,140,255,.05));white-space:nowrap;transition:border-color .15s,background .15s}
+.srv2-landing-link svg{color:#5b9dff;flex:none}
+.srv2-landing-link:hover,.srv2-landing-link:focus-visible{border-color:rgba(130,185,255,.75);background:linear-gradient(180deg,rgba(80,140,255,.28),rgba(80,140,255,.1));outline:none}
+@media(max-width:560px){.srv2-landing-link{padding:0 9px}.srv2-landing-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+/* Landing opened from the header button: research workspaces keep rw-active on, so undo their hiding rules */
+html body.v2-landing.rw-active #main>.srv2-landing.le-landing{display:grid!important}
+html body.v2-landing.rw-active #main>:not(.srv2-landing){display:none!important}
+html body.v2-landing.rw-active .srv2-global-nav,
+html body.v2-landing.rw-active .srv2-global-top,
+html body.v2-landing.rw-active .srv2-rail,
+html body.v2-landing .rs-backdrop{display:none!important}
+html body.v2-landing.rw-active #main{padding:0!important;margin:0!important;max-width:none!important}
+
+/* Tablet widths: keep the header's right group (Landing + theme toggle) visible next to the Menu button */
+@media(max-width:1100px){
+  html body.rw-active .srv2-global-top .srv2-head-right{display:flex!important;margin-left:auto;gap:10px;flex:0 0 auto}
+  html body.rw-active .srv2-global-top .srv2-head-right>em{display:none}
+}

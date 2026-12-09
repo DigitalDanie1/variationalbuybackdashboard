@@ -191,10 +191,10 @@
     const setView = function () {
       const overview = document.getElementById('tab-overview');
       const isOverview = Boolean(overview && overview.classList.contains('on'));
-      // With research workspaces on the page the old landing is retired: the empty hash and
+      // With research workspaces on the page the empty hash opens Overview; the landing is only opened by an explicit #landing (header button). Previously the empty hash and
       // #landing (the logo link) both open the Overview workspace with the normal sidebar.
       const workspaceHome = Boolean(document.querySelector('script[src*="research-workspaces"]'));
-      const isLanding = !workspaceHome && isOverview && (location.hash === '' || location.hash === '#landing');
+      const isLanding = isOverview && (location.hash === '#landing' || (!workspaceHome && location.hash === ''));
       document.body.classList.toggle('v2-landing', isLanding);
       document.body.classList.toggle('v2-dashboard', !isLanding);
       document.body.classList.toggle('v2-overview', isOverview && !isLanding);
