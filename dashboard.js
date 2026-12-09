@@ -1910,6 +1910,7 @@ function renderMarketFundamentals(svg, vols, ois) {
       button.setAttribute('aria-pressed',String(Number(button.dataset.rwDays)===MARKET_ACTIVITY.days));
     });
     const completed=visible.filter(row=>row.date<new Date().toISOString().slice(0,10));
+    document.dispatchEvent(new CustomEvent('vm:overview-range',{detail:{rows,from,to,days:MARKET_ACTIVITY.days}}));
     $('#rwRangeDates').textContent=completed.length?`${completed[0].date} – ${completed.at(-1).date} · completed dates`:'Waiting for observations';
     function observations(index){
       return completed.filter(row=>Number.isFinite(row.values[index]));
