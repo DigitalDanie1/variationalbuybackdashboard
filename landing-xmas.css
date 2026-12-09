@@ -1,0 +1,11 @@
+/* Landing Christmas touch (see landing-xmas.js) */
+.le-landing .xmas-snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.le-landing.xmas .le-brand{position:relative;display:inline-flex;align-items:center}
+.le-landing .xmas-hat{position:absolute;left:-3px;top:-11px;width:22px;height:15px;pointer-events:none;
+  background:linear-gradient(#d83b3b,#b02525);clip-path:polygon(8% 100%,62% 0,100% 100%)}
+.le-landing .xmas-hat::before{content:"";position:absolute;left:-1px;right:-1px;bottom:0;height:4px;background:#f4f8ff;clip-path:none}
+.le-landing .xmas-hat::after{content:"";position:absolute;left:55%;top:-3px;width:6px;height:6px;border-radius:50%;background:#f4f8ff}
+.le-landing .xmas-greet{margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,255,255,.18);
+  font:600 11px/1 var(--le-mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:#ffd98a;white-space:nowrap}
+.le-landing .xmas-greet::before{content:"\2726";margin-right:8px;color:#ff6a6a}
+@media(max-width:480px){.le-landing .xmas-greet{display:none}}
