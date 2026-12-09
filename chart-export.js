@@ -60,6 +60,12 @@
       const rect=bar.getBoundingClientRect();
       ctx.fillStyle=getComputedStyle(bar).backgroundColor;
       ctx.fillRect(rect.left-bounds.left,rect.top-bounds.top,rect.width,rect.height);
+      if(isOp){
+        const neg=bar.classList.contains('is-negative'),y0=rect.top-bounds.top;
+        const shade=ctx.createLinearGradient(0,neg?y0+rect.height:y0,0,neg?y0:y0+rect.height);
+        shade.addColorStop(0,'rgba(207,224,255,0.55)');shade.addColorStop(1,'rgba(207,224,255,0)');
+        ctx.fillStyle=shade;ctx.fillRect(rect.left-bounds.left,y0,rect.width,rect.height);
+      }
     });
     if(plot.classList.contains('olp-report-bars')){
       ctx.font='11px system-ui';
