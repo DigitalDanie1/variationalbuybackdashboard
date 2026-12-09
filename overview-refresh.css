@@ -580,3 +580,7 @@ body.v2-dashboard .daily-trend-panel>p{min-height:2.8em;margin:4px 0 12px;font-s
 .daily-trend-panel-head h4{margin:0}
 .daily-trend-panel-head button{padding:5px 8px;border:1px solid var(--ov-border);background:var(--ov-soft);color:var(--v2-text);font:500 10px var(--sans);cursor:pointer}
 .daily-trend-panel-head button:disabled{opacity:.45;cursor:default}
+/* Sidebar: never show scrollbars (still scrolls with wheel/touch) */
+html body .srv2-rail,html body .srv2-global-nav,html body .rw-sidebar{scrollbar-width:none!important;-ms-overflow-style:none}
+html body .srv2-rail::-webkit-scrollbar,html body .srv2-global-nav::-webkit-scrollbar,html body .rw-sidebar::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+@media(min-width:1101px){html body .srv2-rail,html body .srv2-global-nav,html body .rw-sidebar{overflow-x:hidden!important}}
