@@ -8726,6 +8726,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <style>.rc-table .rc-var-row{background:color-mix(in srgb,#4c9af8 12%,transparent)}.rc-table .rc-var-row .rc-rank{color:#4c9af8}</style>
 <link rel="stylesheet" href="points-sell-plan.css?v=20261128-linked">
 <link rel="stylesheet" href="reports-ledger.css?v=20261129-refined">
+<link rel="stylesheet" href="reports-delta.css?v=20261212">
 <link rel="stylesheet" href="overview-refresh.css?v=delta-var-2">
 <link rel="stylesheet" href="watermark.css?v=20261204">
 <link rel="stylesheet" href="post-tge.css?v=20261204">
@@ -9585,6 +9586,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
       <p class="reports-margin" id="reportsMargin"></p>
       <p class="reports-scope">Reported two-week figures. Net profit includes the treasury and OLP allocations; these four numbers are not additive.</p>
       <section class="reports-ledger" id="reportsLedger" aria-label="Key operating metrics by report period"></section>
+      <section class="reports-delta" id="reportsDelta" aria-label="Change versus the previous official report" hidden></section>
       <details class="reports-fold"><summary>Where the money went <span>Spreads → costs → rewards → net profit</span></summary><div class="bw-pnl" id="bwPnl"></div><div class="bw-note" id="bwNote"></div></details>
       <details class="reports-fold"><summary>Operating scale & users <span>Volume, OI, TVL and the full snapshot</span></summary><div class="bw-grid" id="bwGrid"></div></details>
       <details class="reports-fold"><summary>What changed <span>Compared with the previous official report</span></summary><span id="bwChangeWindow" class="reports-subtitle"></span><section class="bw-change" id="bwChange" aria-label="Report-over-report change summary"></section><div class="bw-verdict" id="bwVerdict"></div></details>
@@ -11712,6 +11714,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <script src="tge-groups.js?v=olp-workspace" defer></script>
 <script src="reports-clean.js?v=e3086d47c64c" defer></script>
 <script src="reports-ledger.js?v=20261129-refined" defer></script>
+<script src="reports-delta.js?v=20261212" defer></script>
 <script src="pretge-health.js?v=var-metrics-links-1" defer></script>
 <script src="pretge-flow.js?v=20261104" defer></script>
 <script src="overview-refresh.js?v=delta-var-1" defer></script>
