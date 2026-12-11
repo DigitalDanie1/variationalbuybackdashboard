@@ -836,6 +836,39 @@ const BIWEEKLY_HISTORY=[
   olpPnl2w:2134850,
   olpPnlLife:28627268,
   treasuryHoldings:14377913
+},
+{
+  asOf:'2026-12-11',
+  postedAt:'2026-12-11T00:00:00Z',
+  src:'https://x.com/search?q=from%3Avariational_io%20biweekly%20since%3A2026-12-10%20until%3A2026-12-13&src=typed_query',
+  sourceType:'official-post',
+  sourceNote:'Official biweekly X post (Dec 2026 cycle), text supplied directly; exact post link and time not captured. Million/billion figures retain published rounding; market-making costs are derived as gross spreads minus net revenue.',
+  release:'v0.42.2',
+  product:[
+    'Optimized mobile/tablet trading experience',
+    'Scale order improvements: max order limit increased to 25',
+    'Miscellaneous trading API improvements'
+  ],
+  totalVolume:540.39e9,
+  oi:1.06e9,
+  tvl:260.62e6,
+  tvlScope:'Excludes OLP hedging accounts',
+  markets:600,
+  rewardsClaimed:9.9e6,
+  lossesRefunded:4.60e6,
+  referralClaimed:5.3e6,
+  dau:null,
+  wau:null,
+  spreads2w:7898570,
+  mmCosts2w:4350264, // derived: gross spreads - net revenue
+  netRevenue2w:3548306,
+  rewards2w:280122,
+  referralRewards2w:280122, // included in rewards; do not deduct twice
+  netProfit2w:3268184,
+  treasury2w:1579714,
+  olpPnl2w:1688470,
+  olpPnlLife:30315738,
+  treasuryHoldings:15980210
 }
 ];
 const BIWEEKLY=BIWEEKLY_HISTORY[BIWEEKLY_HISTORY.length-1];
