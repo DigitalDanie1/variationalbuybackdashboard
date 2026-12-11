@@ -49,7 +49,7 @@
 @media(max-width:560px){.srv2-landing-link{padding:0 9px}.srv2-landing-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 
 /* Landing opened from the header button: research workspaces keep rw-active on, so undo their hiding rules */
-html body.v2-landing.rw-active #main>.srv2-landing.le-landing{display:grid!important}
+html body.v2-landing.rw-active #main>.srv2-landing.le-landing{display:block!important;grid-template-columns:none!important;grid-template-rows:none!important}
 html body.v2-landing.rw-active #main>:not(.srv2-landing){display:none!important}
 html body.v2-landing.rw-active .srv2-global-nav,
 html body.v2-landing.rw-active .srv2-global-top,
