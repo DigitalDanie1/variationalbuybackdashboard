@@ -11,3 +11,16 @@
 
 .le-landing .xmas-count{margin-left:14px;font:600 11px/1 var(--le-mono,ui-monospace,monospace);letter-spacing:.12em;color:var(--le-sub,#aebbd0);white-space:nowrap}
 @media(max-width:480px){.le-landing .xmas-greet,.le-landing .xmas-count{display:none}}
+
+/* string lights along the top edge */
+.le-landing .xmas-lights{position:absolute;left:0;right:0;top:0;height:34px;z-index:3;pointer-events:none;display:flex;justify-content:space-between;padding:0 2%;
+  background:radial-gradient(120% 34px at 50% -14px,transparent 60%,rgba(255,255,255,.18) 61%,transparent 63%) 0 0/calc(100%/14) 34px repeat-x}
+.le-landing .xmas-lights i{position:relative;width:7px;height:11px;margin-top:calc(9px + var(--o,0px));border-radius:45% 45% 50% 50%/40% 40% 60% 60%;
+  background:#ff4d4d;box-shadow:0 0 10px 2px rgba(255,77,77,.55);animation:xmasTwinkle 2.4s steps(2,jump-none) infinite;animation-delay:calc(var(--k) * -.37s)}
+.le-landing .xmas-lights i::before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:4px;background:#3a4656;border-radius:1px}
+.le-landing .xmas-lights i:nth-child(4n+2){background:#ffd166;box-shadow:0 0 10px 2px rgba(255,209,102,.55)}
+.le-landing .xmas-lights i:nth-child(4n+3){background:#3ddc84;box-shadow:0 0 10px 2px rgba(61,220,132,.5)}
+.le-landing .xmas-lights i:nth-child(4n){background:#5aa9ff;box-shadow:0 0 10px 2px rgba(90,169,255,.55)}
+@keyframes xmasTwinkle{0%{opacity:1}100%{opacity:.28;box-shadow:none}}
+@media(max-width:640px){.le-landing .xmas-lights i:nth-child(n+15){display:none}}
+.le-landing .xmas-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
