@@ -62,6 +62,14 @@
       ctx.fillRect(rect.left-bounds.left,rect.top-bounds.top,rect.width,rect.height);
       if(isOp){
         const neg=bar.classList.contains('is-negative'),y0=rect.top-bounds.top;
+        const val=bar.closest('[data-val]')?.dataset.val;
+        const bars=plot.querySelectorAll('i').length;
+        if(val&&(bars<=14||bar===plot.querySelector('.rw-op-cols')?.lastElementChild?.querySelector('i'))){
+          ctx.save();ctx.font='600 11px system-ui';ctx.fillStyle=theme.getPropertyValue('--v2-text').trim()||'#e9eef6';
+          ctx.textAlign='center';ctx.textBaseline=neg?'top':'bottom';
+          const tw=ctx.measureText(val).width,cx=Math.min(rect.left-bounds.left+rect.width/2,bounds.width+20-tw/2);
+          ctx.fillText(val,cx,neg?y0+rect.height+4:y0-4);ctx.restore();
+        }
         const shade=ctx.createLinearGradient(0,neg?y0+rect.height:y0,0,neg?y0:y0+rect.height);
         shade.addColorStop(0,'rgba(207,224,255,0.55)');shade.addColorStop(1,'rgba(207,224,255,0)');
         ctx.fillStyle=shade;ctx.fillRect(rect.left-bounds.left,y0,rect.width,rect.height);
@@ -82,28 +90,37 @@
     if(!rect.width||!rect.height)throw new Error('Chart is not visible');
     const width=Math.round(rect.width),height=Math.round(rect.height);
     const canvas=document.createElement('canvas');
-    const scale=Math.min(2,4096/Math.max(width+48,height+96));
+    const card=plot.closest('article');
+    const txt=sel=>card?.querySelector(sel)?.textContent.trim()||'';
+    const headline=txt(':scope>strong')||txt('.ob-big strong');
+    const note=txt(':scope>p')||[txt('.ob-title small'),txt('.ob-big .ob-chip')].filter(Boolean).join('  ·  ');
+    const extra=(headline?(note?62:42):0)+(plot.classList.contains('rw-operating-bars')?14:0); // big number + caption, and room for bar value labels
+    const scale=Math.min(2,4096/Math.max(width+48,height+96+extra));
     canvas.width=Math.round((width+48)*scale);
-    canvas.height=Math.round((height+96)*scale);
+    canvas.height=Math.round((height+96+extra)*scale);
     const ctx=canvas.getContext('2d');
     if(!ctx)throw new Error('Canvas unavailable');
     ctx.scale(scale,scale);
     const theme=getComputedStyle(document.body);
     ctx.fillStyle=theme.getPropertyValue('--v2-panel').trim()||'#101722';
-    ctx.fillRect(0,0,width+48,height+96);
+    ctx.fillRect(0,0,width+48,height+96+extra);
     const title=nameOf(plot);
     ctx.fillStyle=theme.getPropertyValue('--v2-text').trim()||'#fff';
     ctx.font='600 17px system-ui';
     ctx.fillText(title,24,31,width);
+    if(headline){
+      ctx.font='700 32px system-ui';ctx.fillText(headline,24,76,width);
+      if(note){ctx.font='12px system-ui';ctx.fillStyle=theme.getPropertyValue('--v2-dim').trim()||'#8a97ab';ctx.fillText(note,24,98,width);}
+    }
     ctx.font='600 12px system-ui';
     ctx.fillStyle=theme.getPropertyValue('--v2-accent').trim()||'#4c9af8';
-    ctx.fillText('https://var-metrics.com/',24,height+76);
+    ctx.fillText('https://var-metrics.com/',24,height+76+extra);
     ctx.textAlign='right';
     ctx.fillStyle=theme.getPropertyValue('--v2-dim').trim()||'#8a97ab';
-    ctx.fillText('MADE BY DEFIDANIEL',width+24,height+76);
+    ctx.fillText('MADE BY DEFIDANIEL',width+24,height+76+extra);
     ctx.textAlign='left';
-    ctx.translate(24,50);
-    ctx.beginPath();ctx.rect(0,0,width,height);ctx.clip();
+    ctx.translate(24,50+extra);
+    ctx.beginPath();ctx.rect(0,plot.classList.contains('rw-operating-bars')?-16:0,width+22,height+(plot.classList.contains('rw-operating-bars')?16:0));ctx.clip();
     if(plot instanceof SVGElement)await drawSvg(ctx,plot,width,height);
     else if(plot instanceof HTMLCanvasElement)ctx.drawImage(plot,0,0,width,height);
     else drawBars(ctx,plot);
