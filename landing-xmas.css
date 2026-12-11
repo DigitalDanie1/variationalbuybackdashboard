@@ -8,4 +8,6 @@
 .le-landing .xmas-greet{margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,255,255,.18);
   font:600 11px/1 var(--le-mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:#ffd98a;white-space:nowrap}
 .le-landing .xmas-greet::before{content:"\2726";margin-right:8px;color:#ff6a6a}
-@media(max-width:480px){.le-landing .xmas-greet{display:none}}
+
+.le-landing .xmas-count{margin-left:14px;font:600 11px/1 var(--le-mono,ui-monospace,monospace);letter-spacing:.12em;color:var(--le-sub,#aebbd0);white-space:nowrap}
+@media(max-width:480px){.le-landing .xmas-greet,.le-landing .xmas-count{display:none}}

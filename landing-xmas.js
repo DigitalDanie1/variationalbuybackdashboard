@@ -11,6 +11,21 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = null, cv = null, g = null, flakes = [], W = 0, H = 0, dpr = 1, last = 0;
 
+  // D-day labels: Christmas (25 Dec) and New Year (1 Jan), by local calendar date.
+  function countdown() {
+    var y = d.getFullYear(), today = new Date(y, m, day);
+    function left(yy, mm, dd) { return Math.round((new Date(yy, mm, dd) - today) / 864e5); }
+    function lab(n, pre) { return n === 0 ? pre + 'D-DAY' : n > 0 ? pre + 'D-' + n : ''; }
+    var parts = [];
+    if (m === 11) {
+      var x = lab(left(y, 11, 25), ''); if (x) parts.push(x);
+      var n = lab(left(y + 1, 0, 1), (y + 1) + ' '); if (n) parts.push(n);
+    } else if (m === 0) {
+      var n2 = lab(left(y, 0, 1), y + ' '); if (n2) parts.push(n2);
+    }
+    return parts.join('  \u00b7  ');
+  }
+
   function onLanding() { return document.body.classList.contains('v2-landing') && !document.hidden; }
 
   function decorate() {
@@ -22,6 +37,8 @@
       var hat = document.createElement('i'); hat.className = 'xmas-hat'; hat.setAttribute('aria-hidden', 'true');
       var greet = document.createElement('span'); greet.className = 'xmas-greet'; greet.textContent = 'Merry Christmas';
       brand.append(hat, greet);
+      var c = countdown();
+      if (c) { var cd = document.createElement('span'); cd.className = 'xmas-count'; cd.textContent = c; brand.append(cd); }
     }
     if (!reduce) {
       cv = document.createElement('canvas'); cv.className = 'xmas-snow'; cv.setAttribute('aria-hidden', 'true');
