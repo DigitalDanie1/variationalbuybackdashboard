@@ -32,6 +32,13 @@ html[data-ui-state="error"]::before{content:"Unable to load VAR-METRICS. Please 
 <!-- Vercel Web Analytics (same-origin; enabled in the Vercel project) -->
 <script async src="/_vercel/insights/script.js"></script>
 
+
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 <!-- ============================================================
      TWITTER / LINK PREVIEW  —  canonical public URL below.
      Keep og-card.png sitting next to this file on the host.
