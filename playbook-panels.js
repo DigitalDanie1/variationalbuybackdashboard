@@ -20,7 +20,7 @@
 (function () {
   'use strict';
 
-  var ASOF = '2026-09-11';
+  var ASOF = '2026-12-25';
   var STORE = 'varPlaybookV1';
 
   /* ---------- the playbook, as written ---------- */
@@ -59,9 +59,9 @@
      Lighter is priced at $2.73B, its TGE on 2025-12-30, the same figure the Pre-TGE and
      Two Paths tabs use. */
   var MARKS = [
-    { v: 0.64e9, label: 'Flow',  who: 'Pre-TGE · FDV per $B of volume',        anchor: 'cg',   alt: null },
-    { v: 2.81e9, label: 'Book',  who: 'Pre-TGE · FDV per $ of open interest',  anchor: 'cg',   alt: null },
-    { v: 4.22e9, label: 'Mark',  who: "Pre-TGE · Lighter's price today",       anchor: 'now',  alt: null   }
+    { v: 0.82e9, label: 'Flow',  who: 'Pre-TGE · FDV per $B of volume',        anchor: 'cg',   alt: null },
+    { v: 2.35e9, label: 'Book',  who: 'Pre-TGE · FDV per $ of open interest',  anchor: 'cg',   alt: null },
+    { v: 2.43e9, label: 'Mark',  who: "Pre-TGE · Lighter's price today",       anchor: 'now',  alt: null   }
   ];
   var LISTED = [
     { v: 3.05e9, label: 'HYPE listed', cls: 'hype' },
@@ -84,35 +84,32 @@
      built from the business instead, because both comparables now have enough trading
      history to carry a real multiple.
 
-     Source is the P/E series on LIT and HYPE, last point 2026-09-09. The revenue bases are
-     NOT the same one — LIT is every fee the exchange takes (lighter exchangeMetrics: maker,
-     taker, transfer, withdraw, liquidation), HYPE is the holder-accruing line only
-     (hyperliquid dailyRevenue, which is what the buyback spends). FDV supply is max_supply
-     on both. That mismatch is why the two sit at similar multiples on very different
-     businesses, and it is why applying either one to VAR needs the basis named first. */
+     P/E = market value ÷ revenue of the last 30 completed UTC days × 365/30. Revenue is
+     DefiLlama dailyRevenue on both. Prices and circulating caps are CoinGecko; fully diluted
+     uses the 1B maximum supply on both. LIT revenue is what the exchange keeps, before the
+     treasury / buyback split; HYPE revenue is the line that buys back or burns HYPE. That is
+     why each VAR line below takes the multiple of the venue measured the same way. */
   var PE = {
-    asOf: '2026-09-09',
-    lit:  { pe: 29.27, feePe: 117.07, mcap: 1.269953e9, fdv: 5.079813e9, px: 5.08,
-            basis: 'all fees — maker, taker, transfer, withdraw, liquidation' },
-    hype: { pe: 31.23, feePe: 140.38, mcap: 19.289122e9, fdv: 86.713840e9, px: 86.71,
+    asOf: '2026-12-25', revThrough: '2026-12-24',
+    lit:  { pe: 11.37, feePe: 45.48, mcap: 0.607763e9, fdv: 2.43e9, px: 2.43,
+            basis: 'protocol revenue — trading, transfer and withdrawal fees; liquidation fees excluded' },
+    hype: { pe: 15.33, feePe: 65.20, mcap: 16.149800e9, fdv: 68.71e9, px: 68.71,
             basis: 'holder revenue only — the line the buyback spends' },
-    mult: 30,        /* the round number both circulating P/Es sit on */
-    float: 0.25,     /* day-one circulating share — the Points tab's own base case */
-    pool: 9167500    /* total points, same figure the Points tab divides by */
+    float: 0.32,     /* Genesis airdrop, unlocked at launch, official plan of 2026-12-24 */
+    pool: typeof ptsPoolFinal === 'function' ? Math.round(ptsPoolFinal()) : 11820000
   };
-  /* The two VAR revenue lines, and why there are two rather than one. The 14-day report
-     gives both: net revenue is the protocol's own P&L after market-making cost, treasury
-     inflow is the 20% of spread that actually accrues to the token. HYPE's multiple is
-     built on its holder line, so treasury inflow is the like-for-like one; LIT's is built
-     on all fees, so net revenue is the closer read there. Both are carried because picking
-     one silently would be picking the answer. */
+  /* The two VAR revenue lines come from the newest official report in dashboard.js, so a new
+     report updates this block by itself. Net revenue is the protocol's own P&L after
+     market-making cost; treasury inflow is the 20% of spread that accrues to the token. */
+  var REPORT = BIWEEKLY;
+  var pctOfSpread = function (v) { return (v / REPORT.spreads2w * 100).toFixed(1).replace(/\.0$/, '') + '%'; };
   var VAR_REV = [
-    { k: 'net',  label: 'Net revenue',     v: 2278641, of: 'the protocol P&L, after market-making cost',
-      like: 'LIT basis', note: '44.8% of the $5.08M spread in the same report' },
-    { k: 'tre',  label: 'Treasury inflow', v: 1016164, of: 'the share that accrues to the token',
-      like: 'HYPE basis', note: '20% of the same spread — the payout policy, not weak monetisation' }
+    { k: 'net',  label: 'Net revenue',     v: REPORT.netRevenue2w, of: 'the protocol P&L, after market-making cost',
+      from: 'LIT', mult: PE.lit.pe, like: 'LIT basis', note: pctOfSpread(REPORT.netRevenue2w) + ' of the $' + (REPORT.spreads2w / 1e6).toFixed(2) + 'M spread in the same report' },
+    { k: 'tre',  label: 'Treasury inflow', v: REPORT.treasury2w, of: 'the share that accrues to the token',
+      from: 'HYPE', mult: PE.hype.pe, like: 'HYPE basis', note: pctOfSpread(REPORT.treasury2w) + ' of the same spread — the payout policy, not weak monetisation' }
   ];
-  var REV_ASOF = '2026-09-05';
+  var REV_ASOF = REPORT.asOf;
 
   /* ---------- the holder's side: Henrik's TGE playbook ----------
      The playbook above is a buyer's. This one is an airdrop holder's: what to sell into
@@ -157,7 +154,7 @@
   var PTS_CHIPS = [1000, 5000, 10000, 11462, 25000, 50000];
 
   var FDV_CHIPS = [
-    { v: 0.64e9, label: '$0.64B' }, { v: 1.5e9, label: '$1.5B' }, { v: 2.81e9, label: '$2.81B' },
+    { v: 0.82e9, label: '$0.82B' }, { v: 1.5e9, label: '$1.5B' }, { v: 2.35e9, label: '$2.35B' },
     { v: 3.0e9,  label: '$3.0B'  }, { v: 5.0e9, label: '$5.0B' },
     { v: 6.5e9,  label: '$6.5B'  }
   ];
@@ -189,7 +186,7 @@
 
   var state = {
     /* A round placeholder, not a position — the reader sets their own size in The Entry. */
-    fdv: 2.81e9, size: 100e3, lev: null, days: null, sizePct: null, path: 'both',
+    fdv: 2.35e9, size: 100e3, lev: null, days: null, sizePct: null, path: 'both',
     /* the holder's side: the reader's own points and farming cost */
     pts: 10000, cost: 0,
     /* which written plan is on screen: the buyer's entry or the holder's exit */
@@ -460,7 +457,7 @@
   function peRows() {
     return VAR_REV.map(function (r) {
       var ann = r.v * 365 / 14;
-      var mcap = ann * PE.mult;
+      var mcap = ann * r.mult;
       var fdv = mcap / PE.float;
       var perPt = mcap / PE.pool;
       var band = bandFor(fdv);
@@ -474,12 +471,12 @@
   function peBlock() {
     var rows = peRows();
     var head =
-      '<div class="bw-head"><b>What the Comparables Are Priced At</b><span><i>the same multiple both listings trade on, put on VAR&rsquo;s own revenue</i></span></div>' +
+      '<div class="bw-head"><b>What the Comparables Are Priced At</b><span><i>each listing&rsquo;s own multiple, put on VAR&rsquo;s own revenue</i></span></div>' +
       /* No inline <b> inside this sentence. i18n matches whole text nodes, so a bolded
          figure mid-paragraph cuts it into five fragments and four of them are too short to
          translate — the same trap the funding note downstream already carries a comment
          about. Emphasis is carried by the class on the paragraph instead. */
-      '<p class="pb-lead">Both $LIT and $HYPE trade around 30&times; earnings on circulating supply and 120&ndash;140&times; on fully diluted supply. Those are the only two comparables this tab uses anywhere, and the only two perp DEXs with enough post-listing history to carry a multiple at all. Putting the circulating multiple on VAR&rsquo;s own 14-day report is the one valuation on this page derived from the business rather than from a band boundary.</p>';
+      '<p class="pb-lead">$LIT and $HYPE now trade at much lower earnings multiples than in September, when both sat near 30&times;. The cards below use the last 30 days of revenue, annualised. Putting each multiple on VAR&rsquo;s own 14-day report is the one valuation on this page derived from the business rather than from a band boundary.</p>';
 
     var comp =
       '<div class="pb-pecomp">' + ['lit', 'hype'].map(function (k) {
@@ -494,7 +491,7 @@
           '<small class="pb-pebasis">Revenue basis: ' + esc(c.basis) + '</small>' +
           '</div>';
       }).join('') + '</div>' +
-      '<div class="pb-note"><b>The two are not on the same revenue basis</b>, which is the first thing to settle before either multiple is borrowed. LIT&rsquo;s is every fee the exchange takes; HYPE&rsquo;s is only the part that reaches holders. So VAR gets measured twice below — once on each &mdash; rather than once on whichever produces the friendlier number. As of ' + PE.asOf + '.</div>';
+      '<div class="pb-note"><b>The two are not on the same revenue basis</b>, which is the first thing to settle before either multiple is borrowed. LIT&rsquo;s is the revenue the exchange keeps; HYPE&rsquo;s is only the part that reaches holders. So VAR gets measured twice below, each line on the multiple measured the same way. As of ' + PE.asOf + '.</div>';
 
     /* Six columns, not eight. The first cut of this table gave the 14-day figure and the
        annualised figure a column each, which pushed the whole row past the panel and left
@@ -506,7 +503,7 @@
       '<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>' +
       '<thead><tr>' +
       '<th>VAR revenue line</th><th>Annualised revenue</th>' +
-      '<th>At 30&times; · market cap</th><th>Implied FDV at 25% float</th>' +
+      '<th>Launch market cap</th><th>Implied FDV at 32% float</th>' +
       '<th>Per point</th><th>Lands in</th>' +
       '</tr></thead><tbody>' +
       rows.map(function (x) {
@@ -515,8 +512,8 @@
             '<small class="pb-pelike">' + esc(x.r.like) + '</small></td>' +
           '<td class="pb-n"><b>' + usd(x.ann) + '</b><small>' + usd(x.r.v) +
             ' over 14 days, &times; 365 ÷ 14</small><small>' + esc(x.r.note) + '</small></td>' +
-          '<td class="pb-n"><b>' + usdB(x.mcap) + '</b><small>&times; ' + PE.mult + '</small></td>' +
-          '<td class="pb-n"><b>' + usdB(x.fdv) + '</b><small>÷ 25% · ' + x.fdvMult.toFixed(0) + '&times; FDV</small></td>' +
+          '<td class="pb-n"><b>' + usdB(x.mcap) + '</b><small>&times; ' + x.r.mult.toFixed(1) + ' (' + x.r.from + ')</small></td>' +
+          '<td class="pb-n"><b>' + usdB(x.fdv) + '</b><small>÷ 32% · ' + x.fdvMult.toFixed(0) + '&times; FDV</small></td>' +
           '<td class="pb-n"><b>$' + x.perPt.toFixed(0) + '</b><small>÷ ' +
             PE.pool.toLocaleString('en-US') + ' pts</small></td>' +
           '<td><span class="pb-peband">' + esc(x.band.label) + '</span>' +
@@ -529,16 +526,16 @@
     var verd =
       '<div class="pb-verd ' + (split ? 'warn' : 'ok') + '"><b>' +
       (split ? 'The two bases land in different bands' : 'Both bases land in the same band') + '</b><p>' +
-      'On net revenue the multiple gives ' + usdB(a.fdv) + ' — ' + a.band.label.toLowerCase() +
-      '. On treasury inflow, the line that actually accrues to the token and the one HYPE&rsquo;s own multiple is built on, it gives ' + usdB(b.fdv) + ' — ' + b.band.label.toLowerCase() + '. ' +
+      'On net revenue, LIT&rsquo;s multiple gives ' + usdB(a.fdv) + ' — ' + a.band.label.toLowerCase() +
+      '. On treasury inflow, the line that actually accrues to the token, HYPE&rsquo;s multiple gives ' + usdB(b.fdv) + ' — ' + b.band.label.toLowerCase() + '. ' +
       (split
-        ? 'Same company, same report, same multiple, two different instructions — so this is a range to bid against, not a target. The gap between them is the payout policy: 20% of the spread reaches the treasury and the rest pays the OLP, so the token earns less than the protocol does by design, and a P/E built on the protocol line is lending VAR earnings its holders do not receive.'
+        ? 'Same company, same report, two different instructions — so this is a range to bid against, not a target. The gap between them is the payout policy: 20% of the spread reaches the treasury and the rest pays the OLP, so the token earns less than the protocol does by design, and a P/E built on the protocol line is lending VAR earnings its holders do not receive.'
         : 'Both readings agree on the instruction, which is the unusual case.') +
       '</p></div>';
 
     var caveat =
-      '<div class="pb-note pb-pecav"><b>Trailing revenue, not a launch price.</b> Every figure in this block is the last 14 days annualised — one report, taken twice, with no growth and no decay in it. A token that has not listed has no float, no unlock schedule and no market, and the 25% is the Points tab&rsquo;s base case rather than anything announced. The per-point column also assumes the entire circulating supply goes to points, which is the most generous reading available and is why it should be treated as a ceiling on that column and not a forecast. ' +
-      'The 30&times; is a round number chosen because both comparables happen to sit on it today; they were at 25.5&times; and 27.9&times; a day earlier, and LIT ran under 15&times; for most of August. Nothing here is advice. Revenue as of ' + REV_ASOF + ', comparables as of ' + PE.asOf + '.</div>';
+      '<div class="pb-note pb-pecav"><b>Trailing revenue, not a launch price.</b> Every VAR figure in this block is the last 14 days annualised — one report, taken twice, with no growth and no decay in it. The 32% is the official Genesis airdrop, the only supply unlocked at launch, and assumes all of it is claimed. Per point divides that market cap by the final points total this site projects for January 15. LIT and HYPE multiples move daily with price and revenue. ' +
+      'Nothing here is advice. Revenue as of ' + REV_ASOF + ', comparables as of ' + PE.asOf + '.</div>';
 
     return head + comp + table + verd + caveat;
   }
@@ -1485,7 +1482,7 @@
       '<h4>The stated base case sits one band below this site’s own estimate</h4>' +
       /* The rest of this used to spell out the two anchors and which bands they land in.
          The mark chips under the ladder now print exactly that, as data. */
-      '<p>The playbook calls $1–2B its base case. This site’s own book multiple puts the listing at $2.81B — one band above it, where the plan is cutting size rather than taking it.</p></section>' +
+      '<p>The playbook calls $1–2B its base case. This site’s own book multiple puts the listing at $2.35B — one band above it, where the plan is cutting size rather than taking it.</p></section>' +
 
       '<div class="pb-author" aria-label="Strategy framework by DeFi Maestro">' +
         '<a class="pb-author-avatar" href="https://x.com/Defi_Maestro" target="_blank" rel="noopener noreferrer"><img src="assets/whales/defi_maestro.jpg" alt="DeFi Maestro profile" width="56" height="56" loading="lazy"></a>' +
