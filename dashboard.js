@@ -4243,10 +4243,11 @@ function renderChanges(){
 function dailyRate(days){const n=SERIES.length;if(n-1<days)days=n-1;return (SERIES[n-1].v-SERIES[n-1-days].v)/days;}
 function allTimeRate(){const n=SERIES.length;const dd=Math.max(1,(new Date(SERIES[n-1].d)-new Date(SERIES[0].d))/864e5);return SERIES[n-1].v/dd;}
 const rateOf={ '7d':()=>dailyRate(7), '30d':()=>dailyRate(30), '60d':()=>dailyRate(60), 'all':()=>allTimeRate() };
-/* TGE is "Q4 2026" (Daniel's working dates: Oct 30 / Nov 30), so the forecast runs to the end of November
-   by default; the target selector next to the zoom pills moves it anywhere from tomorrow to FC_MAX */
-const FC_MAX='2026-11-30';
-const FC={ rate:0, target:FC_MAX, burn:100 };
+/* The forecast runs to the announced TGE date by default. Once that passes it rolls 30 days ahead,
+   so the chart never falls back to a 0-day forecast; the selector reaches 90 days out. */
+const VAR_TGE_DATE='2027-01-20';
+const FC_MAX=addDays(resetDateKey(),90);
+const FC={ rate:0, target:VAR_TGE_DATE>resetDateKey()?VAR_TGE_DATE:addDays(resetDateKey(),30), burn:100 };
 const CHART={curveZoom:'all'};
 function daysTo(dstr){return Math.max(0,Math.round((new Date(dstr+'T00:00:00Z')-new Date(SERIES[SERIES.length-1].d+'T00:00:00Z'))/864e5));}
 function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
