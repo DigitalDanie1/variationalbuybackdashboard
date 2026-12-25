@@ -89,7 +89,7 @@ export async function GET(req) {
       hair({}),
       h('div', { justifyContent: 'space-between', alignItems: 'center', marginTop: 14, fontFamily: MONO },
         h('div', { fontWeight: 600, fontSize: 16, color: BLUE }, 'var-metrics.com'),
-        h('div', { fontWeight: 500, fontSize: 12, color: '#4f6a93' }, 'TGE Q4 2026 · estimate, not advice'),
+        h('div', { fontWeight: 500, fontSize: 12, color: '#4f6a93' }, 'TGE Jan 20, 2027 · estimate, not advice'),
         h('div', { fontWeight: 500, fontSize: 15, color: '#8fa8cf' }, 'Built by @0xdefidaniel'),
       ),
     ),

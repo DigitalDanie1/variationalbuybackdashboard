@@ -3383,8 +3383,9 @@ function renderFeePerTrader(){
   $('#volPerTrader').textContent='$'+fmtK(MKT.vol.d30/n);
 }
 /* ---------- Points / FDV calculator: pool schedule, FDV log-scale, matrix ---------- */
-/* Points pool ledger: every point Variational has announced on @variational_io (checked 2026-11-05).
-   Retro 3M (2025-12-17) + 150K every Friday 0:00 UTC from week 1 (2025-12-19) until TGE
+/* Points pool ledger: every point Variational has announced on @variational_io (checked 2026-12-25: week 54).
+   Retro 3M (2025-12-17) + 150K every Friday 0:00 UTC from week 1 (2025-12-19) through the final
+   distribution on 2027-01-15 0:00 UTC (week 57)
    + six 20K trading-competition drops + On-Chain Trader Rewards (capped at 150K; the running
    total is not published, so it is counted at the cap). Add new drops to PTS_BONUS. */
 const PTS_RETRO=3000000, PTS_POOL_WEEKLY=150000, PTS_WEEK1_UTC=Date.UTC(2025,11,19);
@@ -3397,11 +3398,13 @@ const PTS_BONUS=[
   {d:'2026-08-12',v:150000,k:'otr',n:'On-Chain Trader Rewards (cap)'},
   {d:'2026-09-25',v:20000,k:'comp',n:'Swaps trading competition #1'}
 ];
-const PTS_POOL_MIN=9000000, PTS_POOL_MAX=11600000, PTS_POOL_STEP=10000;
+const PTS_POOL_MIN=9000000, PTS_POOL_MAX=12000000, PTS_POOL_STEP=10000;
 const PTS_POOL_BASE=9420000; // Sep 30 ledger total, fallback only
-const PTS_TGE_MARK1='2026-10-30', PTS_TGE_MARK2='2026-11-30', PTS_TGE_LATEST='2026-12-31';
+/* Official schedule, announced 2026-12-24: sign-up deadline, final points, token launch. The launch hour is not published. */
+const PTS_SIGNUP_UTC=Date.UTC(2027,0,7), PTS_FINAL_UTC=Date.UTC(2027,0,15), PTS_TGE_UTC=Date.UTC(2027,0,20);
 const PTS_FDV_FLOOR=100e6;
 function ptsLedgerAt(ts){
+  ts=Math.min(ts,PTS_FINAL_UTC); // no points are issued after the final distribution
   const weeks=ts<PTS_WEEK1_UTC?0:Math.floor((ts-PTS_WEEK1_UTC)/(7*864e5))+1;
   let comp=0,compN=0,otr=0;
   PTS_BONUS.forEach(b=>{if(Date.parse(b.d+'T00:00:00Z')<=ts){if(b.k==='comp'){comp+=b.v;compN++;}else otr+=b.v;}});
@@ -3410,6 +3413,7 @@ function ptsLedgerAt(ts){
 }
 function ptsPoolClamp(v){ return Math.min(PTS_POOL_MAX,Math.max(PTS_POOL_MIN,v)); }
 function ptsPoolAt(dateStr){ return ptsPoolClamp(ptsLedgerAt(Date.parse(dateStr+'T23:59:59Z')).total); }
+function ptsPoolFinal(){ return ptsPoolClamp(ptsLedgerAt(PTS_FINAL_UTC).total); }
 function ptsPoolToday(){ return ptsPoolClamp(ptsLedgerAt(Date.now()).total); }
 function renderPoolLedger(){
   const L=ptsLedgerAt(Date.now()), m=v=>(v/1e6).toFixed(2)+'M';
@@ -3417,7 +3421,9 @@ function renderPoolLedger(){
     const v=ptsPoolAt(b.dataset.date);b.dataset.pool=v;b.textContent=b.dataset.label+' · '+m(v);
   });
   const note=$('#ptsPoolNote');
-  if(note)note.textContent=`Today ${m(L.total)} = retro ${m(PTS_RETRO)} + ${L.weeks} weekly drops ${m(L.weekly)} + ${L.compN} competition drops ${m(L.comp)} + Trader Rewards ${m(L.otr)} (cap) · +150K/week until TGE`;
+  if(note)note.textContent=`Today ${m(L.total)} = retro ${m(PTS_RETRO)} + ${L.weeks} weekly drops ${m(L.weekly)} + ${L.compN} competition drops ${m(L.comp)} + Trader Rewards ${m(L.otr)} (cap)`;
+  const fin=$('#ptsPoolFinal');
+  if(fin)fin.textContent=`+150K per week until the final distribution on Jan 15, 2027 → ${m(ptsPoolFinal())}`;
 }
 function hypeFdv(){
   const c=VAL_COMPS.find(c=>c.n==='Hyperliquid');
@@ -3486,8 +3492,8 @@ function renderFdvPresets(){
   box.innerHTML=presets.map(p=>`<button type="button" class="preset" data-fdv="${p.fdv}">${escapeHTML(p.label)}</button>`).join('');
 }
 const PTS_MATRIX_FDVS=[1e9,2.5e9,5e9,10e9,25e9,50e9,'hype'];
-const PTS_MATRIX_POOLS=[['Oct 30','2026-10-30'],['Nov 30','2026-11-30'],['Dec 31','2026-12-31']].map(([label,d])=>{
-  const v=ptsPoolAt(d);return {label,sub:(v/1e6).toFixed(2)+'M',v};
+const PTS_MATRIX_POOLS=[['Today',''],['Jan 8','2027-01-08'],['Jan 15 · final','2027-01-15']].map(([label,d])=>{
+  const v=d?ptsPoolAt(d):ptsPoolToday();return {label,sub:(v/1e6).toFixed(2)+'M',v};
 });
 function renderPointsMatrix(){
   const box=$('#ptsMatrix'); if(!box)return;
@@ -3569,7 +3575,7 @@ function ptsShareText(){
   // /s/points carries the scenario: X reads its card tags and shows the image; visitors land on this calculator with it loaded.
   const host=location.protocol==='https:'?location.origin:'https://var-metrics.com';
   const url=host+'/s/points?m='+Math.round(mine)+'&p='+Math.round(pool)+'&f='+fdvM;
-  return {t:`If Variational hits ${fdvStr} FDV (32% genesis airdrop, ${poolStr} pts pool, TGE Q4 2026), my ${mine.toLocaleString('en-US')} points ≈ ${fmtUSD(val)} (${fmtUSD(pv,2)}/pt) 🪂\n\nLive points→FDV calculator on the buyback tracker 👇`,url};
+  return {t:`If Variational hits ${fdvStr} FDV (32% genesis airdrop, ${poolStr} pts pool, TGE Jan 20, 2027), my ${mine.toLocaleString('en-US')} points ≈ ${fmtUSD(val)} (${fmtUSD(pv,2)}/pt) 🪂\n\nLive points→FDV calculator on the buyback tracker 👇`,url};
 }
 /* ---- Points share card · 1200x675 canvas PNG (thumbnail, Save PNG, native/desktop share) ---- */
 var PTS_CARD={imgP:null,cur:null,timer:0,stale:false,thumbUrl:'',toastT:0};
@@ -3744,9 +3750,7 @@ async function ptsShareNative(e,s){
 function renderPointsDeadline(){
   if(!$('#ptsRemainPct'))return;
   const start=resetLocalTs(SERIES[0].d,0,0,0)*1000;
-  const mark1=resetLocalTs(PTS_TGE_MARK1,23,59,59)*1000;
-  const mark2=resetLocalTs(PTS_TGE_MARK2,23,59,59)*1000;
-  const end=resetLocalTs(PTS_TGE_LATEST,23,59,59)*1000;
+  const mark1=PTS_SIGNUP_UTC, mark2=PTS_FINAL_UTC, end=PTS_TGE_UTC;
   const now=Date.now();
   const total=Math.max(1,end-start);
   const left=Math.max(0,end-now);
@@ -3754,10 +3758,9 @@ function renderPointsDeadline(){
   const remain=left/total;
   const days=Math.floor(left/864e5);
   const hours=Math.floor((left%864e5)/36e5);
-  $('#ptsRemainPct').textContent=now>=end?'TGE window reached':(remain*100).toFixed(2)+'% left';
+  $('#ptsRemainPct').textContent=now>=end?'Launch day reached':(remain*100).toFixed(2)+'% left';
   $('#ptsDonePct').textContent=(done*100).toFixed(2)+'%';
-  $('#ptsDaysLeft').textContent=now>=end?'TGE window reached':`${days}D ${hours}H left`;
-  $('#ptsDeadlineText').textContent='TGE window: Q4 2026 (latest Dec 31, 2026 · 11:59PM ET)';
+  $('#ptsDaysLeft').textContent=now>=end?'Launch day reached':`${days}D ${hours}H left`;
   $('#ptsProgress').style.setProperty('--p',(done*100).toFixed(2)+'%');
   const pos1=Math.min(100,Math.max(0,(mark1-start)/total*100));
   const pos2=Math.min(100,Math.max(0,(mark2-start)/total*100));
@@ -3767,14 +3770,14 @@ function renderPointsDeadline(){
   if(sub){
     if(now<mark1){
       const d=Math.floor((mark1-now)/864e5),h=Math.floor(((mark1-now)%864e5)/36e5);
-      sub.textContent=`${d}D ${h}H to possible TGE mark · Oct 30, 2026`;
+      sub.textContent=`${d}D ${h}H until the sign-up deadline · Jan 7, 2027, 0:00 UTC`;
     }else if(now<mark2){
       const d=Math.floor((mark2-now)/864e5),h=Math.floor(((mark2-now)%864e5)/36e5);
-      sub.textContent=`${d}D ${h}H to possible TGE mark · Nov 30, 2026`;
+      sub.textContent=`${d}D ${h}H until the final points distribution · Jan 15, 2027, 0:00 UTC`;
     }else if(now<end){
-      sub.textContent='Past both possible TGE marks — TGE could land any day through Dec 31, 2026';
+      sub.textContent='Final points distributed · VAR launches Jan 20, 2027';
     }else{
-      sub.textContent='TGE window reached — awaiting official TGE date';
+      sub.textContent='Late sign-up closes Feb 27, 2027, 0:00 UTC';
     }
   }
 }
@@ -5233,7 +5236,7 @@ $('#ptsMatrix')?.addEventListener('click',e=>{
   if(!num||!sl)return;
   num.min=sl.min=PTS_POOL_MIN;num.max=sl.max=PTS_POOL_MAX;num.step=sl.step=PTS_POOL_STEP;
   renderPoolLedger();
-  const p=ptsPoolToday();
+  const p=ptsPoolFinal(); // the airdrop is split by the final pool, not today's
   num.value=p;sl.value=p;
   // Opened from a shared /s/points link: load that scenario.
   try{
@@ -5933,6 +5936,25 @@ async function refreshOfficialRoadmap(){
    Static facts live in index.html; this draws the unlock chart and fills the three live figures from
    values the dashboard already holds (treasury balance, the comparison snapshot's 30D inflow, the
    valuation model's last output) — nothing is fetched here. */
+/* Official unlock schedule, as points of the 1B supply unlocked m months after launch. */
+const varInvestorsAt=m=>m<=12?0:m<=24?(m-12)/12*20:m<=36?20+(m-24)/12*10:30;
+const varTeamAt=m=>Math.max(0,Math.min(24,Math.floor(m)-12))*20/24;
+const varUnlockedAt=m=>32+varInvestorsAt(m)+varTeamAt(m);
+let VAR_FDV=1.5e9;
+function renderVarSupply(){
+  const body=$('#tkSupplyRows'); if(!body)return;
+  const M=p=>Math.round(p*10)+'M', cap=p=>fmtCompact(p/100*VAR_FDV);
+  const rows=[[0,'Jan 20, 2027','Launch'],[12,'Jan 20, 2028','+12 months'],[18,'Jul 20, 2028','+18 months'],[24,'Jan 20, 2029','+24 months'],[30,'Jul 20, 2029','+30 months'],[36,'Jan 20, 2030','+36 months']];
+  body.innerHTML=rows.map(([m,date,label],i)=>{
+    const p=varUnlockedAt(m), prev=i?rows[i-1][0]:0, inv=varInvestorsAt(m)-varInvestorsAt(prev), team=varTeamAt(m)-varTeamAt(prev);
+    const add=i===0?'<b>320M</b><small>Genesis airdrop</small>':inv+team===0?'<b>0</b>':`<b>+${M(inv+team)}</b><small><span>Investors</span> ${M(inv)} · <span>Team</span> ${M(team)}</small>`;
+    return `<tr><td><b>${label}</b><small>${date}</small></td><td><b>${M(p)}</b><small>${p.toFixed(0)}%</small></td><td>${add}</td><td><b>${cap(p)}</b></td></tr>`;
+  }).join('');
+  $('#tkFdvValue').textContent=fmtCompact(VAR_FDV);
+  $('#tkPriceValue').textContent=fmtUSD(VAR_FDV/1e9,VAR_FDV<1e10?3:2);
+  $('#tkMcapValue').textContent=cap(32);
+  document.querySelectorAll('#tkFdvPresets [data-fdv]').forEach(b=>{const on=+b.dataset.fdv===VAR_FDV;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+}
 function renderTokenomics(){
   const host=document.querySelector('[data-tg="tokenomics"]'); if(!host)return;
   const S=window.CmpSnap?window.CmpSnap.get():null;
@@ -5950,6 +5972,8 @@ function renderTokenomics(){
     ?`Model MCAP ${fmtBig(VAL_OUT.mcap)} ÷ ${Math.round(VAL_FLOAT*100)}% official TGE float, from current open interest ${fmtBig(VAL_OUT.oi)}. A model estimate, not a price.`
     :'The Comparison tab\'s open-interest model at the official 32% TGE float.';
 
+  renderVarSupply();
+
   /* unlock chart: official schedule of 2026-12-24. Team 20% = 1/24 at each of months 13-36;
      investors 30% = 20 points daily over months 12-24, then 10 points daily over months 24-36. */
   const svg=$('#tkChart'); if(!svg||host.classList.contains('tg-hide'))return;
@@ -5961,8 +5985,7 @@ function renderTokenomics(){
   [0,25,50,75,100].forEach(p=>{g+=`<line class="tk-grid" x1="${pl}" y1="${Y(p).toFixed(1)}" x2="${W-pr}" y2="${Y(p).toFixed(1)}"/><text class="tk-ax" x="${pl-8}" y="${(Y(p)+3.5).toFixed(1)}" text-anchor="end">${p}%</text>`;});
   const f=n=>n.toFixed(1);
   g+=`<rect class="tk-s1" x="${f(X(0))}" y="${f(Y(32))}" width="${f(X(MX)-X(0))}" height="${f(Y(0)-Y(32))}"/>`;
-  const inv=m=>32+(m<=12?0:m<=24?(m-12)/12*20:m<=36?20+(m-24)/12*10:30);
-  const team=m=>Math.max(0,Math.min(24,Math.floor(m)-12))*20/24;
+  const inv=m=>32+varInvestorsAt(m), team=varTeamAt;
   const pt2=(m,p)=>`${f(X(m))},${f(Y(p))}`;
   const top=[pt2(12,32)];
   for(let m=13;m<=36;m++)top.push(pt2(m,inv(m)+team(m-1)),pt2(m,inv(m)+team(m)));
@@ -5972,14 +5995,14 @@ function renderTokenomics(){
   g+=`<polyline class="tk-s3l" points="${pt2(0,32)} ${pt2(0,82)} ${pt2(36,82)}"/>`;
   g+=`<rect class="tk-s2" fill="url(#tkHatchP)" x="${f(X(0))}" y="${f(Y(100))}" width="${f(X(MX)-X(0))}" height="${f(Y(82)-Y(100))}"/>`;
   [12,24,36].forEach(m=>{g+=`<line class="tk-mark" x1="${f(X(m))}" y1="${f(Y(100))}" x2="${f(X(m))}" y2="${f(Y(0))}"/>`;});
-  g+=`<text class="tk-lab on-a1" x="${f(X(1))}" y="${f(Y(16)+4)}">${narrow?'Genesis 32%':'Genesis airdrop 32% · circulating from TGE'}</text>`;
+  g+=`<text class="tk-lab on-a1" x="${f(X(1))}" y="${f(Y(16)+4)}">${narrow?'320M · 32%':'Genesis airdrop 320M · 32%'}</text>`;
   g+=`<text class="tk-lab hatch" x="${f(X(1))}" y="${f(Y(91)+4)}">${narrow?'Ecosystem 18%':'Ecosystem 18% · no full schedule'}</text>`;
   g+=`<text class="tk-lab s" x="${f(X(1))}" y="${f(Y(62)+4)}">Locked 50%</text>`;
   if(!narrow){
     g+=`<text class="tk-lab s" x="${f(X(12)+6)}" y="${f(Y(100)-8)}">12-month lock ends</text>`;
     g+=`<text class="tk-lab s" x="${f(X(36)-6)}" y="${f(Y(100)-8)}" text-anchor="end">fully unlocked</text>`;
   }
-  g+=`<text class="tk-lab" x="${f(X(24)-6)}" y="${f(Y(62)-6)}" text-anchor="end">62%</text><text class="tk-lab" x="${f(X(36)-6)}" y="${f(Y(82)+15)}" text-anchor="end">82%</text>`;
+  g+=`<text class="tk-lab" x="${f(X(24)-6)}" y="${f(Y(62)-6)}" text-anchor="end">620M · 62%</text><text class="tk-lab" x="${f(X(36)-6)}" y="${f(Y(82)+15)}" text-anchor="end">820M · 82%</text>`;
   if(!narrow){
     g+=`<text class="tk-lab s" x="${f(X(30))}" y="${f(Y(44))}" text-anchor="middle">Investors</text>`;
     g+=`<text class="tk-lab s" x="${f(X(31))}" y="${f(Y(64.5))}" text-anchor="middle">Team</text>`;
@@ -5993,6 +6016,14 @@ function renderTokenomics(){
   svg.innerHTML=g;
 }
 function initTokenomics(){
+  $('#tkFdvPresets')?.addEventListener('click',e=>{
+    const b=e.target.closest('[data-fdv]'); if(!b)return;
+    VAR_FDV=+b.dataset.fdv; $('#tkFdvInput').value=VAR_FDV/1e9; renderVarSupply();
+  });
+  $('#tkFdvInput')?.addEventListener('input',e=>{
+    const v=+e.target.value; if(!(v>=0.01&&v<=1000))return;
+    VAR_FDV=v*1e9; renderVarSupply();
+  });
   const bar=document.querySelector('[data-tk-command]'); if(!bar)return;
   bar.addEventListener('click',e=>{
     const b=e.target.closest('button[data-tk-jump]'); if(!b)return;

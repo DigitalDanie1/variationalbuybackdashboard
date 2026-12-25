@@ -307,7 +307,7 @@
     var row = function (k, a, b) { return '<tr><th scope="row">' + k + '</th><td>' + a + '</td><td>' + b + '</td></tr>'; };
     h += '<div class="bb-card"><div class="bb-tablewrap"><table class="bb-table bb-cmp"><thead><tr><th></th><th><i class="bb-sw bb-sw-lit"></i>Lighter · $LIT</th><th><i class="bb-sw bb-sw-var"></i>Variational · $VAR</th></tr></thead><tbody>' +
       row(t('Funding source', '재원'), t('Protocol revenue → LIT buyback', '프로토콜 수익 → LIT 바이백'), t('100% of treasury revenue → buy & burn', '트레저리 수익 100% → 매입·소각')) +
-      row(t('Status', '상태'), t('Live since 30 Dec 2025', '2025년 12월 30일부터 진행 중'), t('Starts at TGE, Q4 2026', 'TGE(2026년 4분기)부터 시작')) +
+      row(t('Status', '상태'), t('Live since 30 Dec 2025', '2025년 12월 30일부터 진행 중'), t('Starts at TGE, Jan 20, 2027', 'TGE(2027년 1월 20일)부터 시작')) +
       row(t('Total USD deployed', '누적 집행 USD'), sk(usd(lTot)), '$0 · ' + (bal ? usd(bal.v) + ' ' + t('accumulated', '누적') : '—')) +
       row(t('Avg USD per day · 30D', '일평균 USD · 30일'), sk(usd(lAvg)) + '<em>' + t('buyback spend', '바이백 지출') + '</em>', usd(vAvg) + '<em>' + t('treasury inflow', '트레저리 유입') + '</em>') +
       row(t('Annualised run-rate', '연환산 규모'), sk(usd(lRun)), usd(vRun)) +

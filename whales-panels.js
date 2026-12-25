@@ -239,8 +239,9 @@
   var DISTRIBUTION_BASE_TS = Date.parse('2026-10-04T00:00:00+08:00');
   var DISTRIBUTION_BASE_POOL = 9440000;
   var DISTRIBUTION_WEEKLY = 150000;
+  var DISTRIBUTION_LAST = 15;   /* week 42 + 15 = week 57, the final distribution on 2027-01-15 */
   function distributionAt(now) {
-    var weeks = Math.max(0, Math.floor((now - DISTRIBUTION_BASE_TS) / (7 * 864e5)));
+    var weeks = Math.min(DISTRIBUTION_LAST, Math.max(0, Math.floor((now - DISTRIBUTION_BASE_TS) / (7 * 864e5))));
     var pool = DISTRIBUTION_BASE_POOL + weeks * DISTRIBUTION_WEEKLY;
     return { weeks: weeks, pool: pool, scale: pool / DISTRIBUTION_BASE_POOL,
       top100: 9340 * pool / DISTRIBUTION_BASE_POOL,
@@ -481,7 +482,7 @@
 
     return '<article class="wh-map" aria-labelledby="wh-map-title">' +
       '<span class="cmp-eyebrow">01 · AIRDROP MAP</span><h3 id="wh-map-title">32% of supply: who holds it, what it’s worth, where you sit</h3>' +
-      '<p class="wh-caption">' + (dd.pool / 1e6).toFixed(2) + 'M projected points · model week ' + dd.asOf + ' · +150,000 per week · next update ' + dd.next + ' (00:00 SGT).</p>' +
+      '<p class="wh-caption">' + (dd.pool / 1e6).toFixed(2) + 'M projected points · model week ' + dd.asOf + (dd.weeks >= DISTRIBUTION_LAST ? ' · final distribution included.</p>' : ' · +150,000 per week until Jan 15, 2027 · next update ' + dd.next + ' (00:00 SGT).</p>') +
       '<div class="wh-scenario-controls">' +
         '<div class="tp-chips wh-chips" role="group" aria-label="FDV scenario"><span>FDV</span>' + fdvChips + '</div>' +
         '<div class="tp-chips wh-chips" role="group" aria-label="Fraction of airdrop sold"><span>Airdrop sold</span>' + saleChips + '</div>' +

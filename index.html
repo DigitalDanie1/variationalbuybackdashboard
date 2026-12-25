@@ -9683,7 +9683,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   <div class="pts-head">
     <div class="pts-head-l">
     <h2>Points / FDV Calculator <span class="tag">airdrop scenario</span></h2>
-    <div class="cap">Program extended. TGE is set for <b>Q4 2026</b> (no exact date yet — possible marks Oct 30 and Nov 30, latest bound Dec 31). Genesis airdrop confirmed at <b>32% of supply, 100% unlocked at TGE</b>. Points ÷ total pool = share; share × FDV × 32% = estimated value.</div>
+    <div class="cap">The points program ends January 15, 2027 and VAR launches January 20, 2027. The airdrop is 32% of supply, split by the final points total, so the calculator starts from that total. Your points ÷ total points × FDV × 32% = estimated value.</div>
     </div>
     <div class="pts-share-row pts-share-top">
       <div class="pts-share-main">
@@ -9703,12 +9703,12 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   <div class="pts-deadline">
     <div class="pts-dead-top">
       <div>
-        <div class="pts-dead-k">Time left in TGE window</div>
-        <div class="pts-dead-s" id="ptsDeadlineText">TGE window: Q4 2026 (latest Dec 31, 2026 · 11:59PM ET)</div>
+        <div class="pts-dead-k">Time left until launch</div>
+        <div class="pts-dead-s" id="ptsDeadlineText">VAR launches January 20, 2027 · launch hour not announced</div>
       </div>
       <div class="pts-dead-v" id="ptsRemainPct">—</div>
     </div>
-    <div class="pts-progress" aria-label="Campaign time progress"><i id="ptsProgress"></i><i class="pts-tge-mark" id="ptsTgeMark1" title="Possible TGE · Oct 30, 2026"></i><i class="pts-tge-mark" id="ptsTgeMark2" title="Possible TGE · Nov 30, 2026"></i></div>
+    <div class="pts-progress" aria-label="Campaign time progress"><i id="ptsProgress"></i><i class="pts-tge-mark" id="ptsTgeMark1" title="Sign-up deadline · Jan 7, 2027"></i><i class="pts-tge-mark" id="ptsTgeMark2" title="Final points · Jan 15, 2027"></i></div>
     <div class="pts-dead-foot"><span><b id="ptsDonePct">—</b> elapsed</span><span id="ptsDaysLeft">—</span></div>
     <div class="pts-tge-sub" id="ptsTgeSub">—</div>
   </div>
@@ -9720,17 +9720,18 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
       <div class="pts-pool">
         <div class="pts-pool-head">
           <span class="pts-in pts-pool-label">Total pool</span>
-          <input type="number" id="ptsPool" class="pts-pool-num" value="10170000" min="9000000" max="11600000" step="10000">
+          <input type="number" id="ptsPool" class="pts-pool-num" value="11820000" min="9000000" max="12000000" step="10000">
         </div>
-        <input class="pts-slider pool-slider" type="range" id="ptsPoolSlider" min="9000000" max="11600000" step="10000" value="10170000" aria-label="Total pool slider">
+        <input class="pts-slider pool-slider" type="range" id="ptsPoolSlider" min="9000000" max="12000000" step="10000" value="11820000" aria-label="Total pool slider">
         <div class="pts-pool-chips" id="ptsPoolChips">
-          <button type="button" class="chip" data-date="2026-09-30" data-label="Sep 30" data-pool="9420000">Sep 30 · 9.42M</button>
-          <button type="button" class="chip" data-date="2026-10-30" data-label="Oct 30" data-pool="10170000">Oct 30 · 10.17M</button>
-          <button type="button" class="chip" data-date="2026-11-30" data-label="Nov 30" data-pool="10770000">Nov 30 · 10.77M</button>
-          <button type="button" class="chip" data-date="2026-12-31" data-label="Dec 31 (Q4 end)" data-pool="11370000">Dec 31 (Q4 end) · 11.37M</button>
-          <button type="button" class="chip" id="ptsPoolToday" data-pool="10170000">Today · 10.17M</button>
+          <button type="button" class="chip" data-date="2027-01-01" data-label="Jan 1" data-pool="11520000">Jan 1 · 11.52M</button>
+          <button type="button" class="chip" data-date="2027-01-08" data-label="Jan 8" data-pool="11670000">Jan 8 · 11.67M</button>
+          <button type="button" class="chip" data-date="2027-01-15" data-label="Jan 15 final" data-pool="11820000">Jan 15 final · 11.82M</button>
+          <button type="button" class="chip" id="ptsPoolToday" data-pool="11370000">Today · 11.37M</button>
         </div>
-        <small class="pts-pool-note" id="ptsPoolNote">Retro 3M + 150K/week + competition drops + Trader Rewards (cap) · +150K/week until TGE</small>
+        <small class="pts-pool-note" id="ptsPoolNote">Retro 3M + 150K/week + competition drops + Trader Rewards (cap)</small>
+        <small class="pts-pool-note" id="ptsPoolFinal"></small>
+        <small class="pts-pool-note">Points removed for rule breaking are not deducted here. The official final total comes after January 15.</small>
       </div>
       <div class="pts-input-mascot"><img src="pepe-miami.jpg" alt="Pepe mascot"></div>
     </div>
@@ -10159,13 +10160,32 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
     </div>
     <div class="tk-chart"><svg id="tkChart" role="img" aria-label="Official unlock path: up to 32% at launch, flat for 12 months, 62% after 24 months and 82% after 36 months, excluding Ecosystem"></svg></div>
     <div class="tk-key">
-      <span><i class="a1"></i>Genesis airdrop · circulating from TGE</span>
+      <span><i class="a1"></i>Genesis airdrop · unlocked at launch</span>
       <span><i class="a3"></i>Investors · unlocked</span>
       <span><i class="a4"></i>Team · unlocked</span>
       <span><i class="a3l"></i>Team + Investors · still locked</span>
       <span><i class="a2"></i>Ecosystem · no full schedule</span>
     </div>
     <p class="tk-note">Unlocked share of the original 1B supply: up to 32% at launch, 62% after 24 months and 82% after 36 months. The launch figure will be lower at first, because late sign-ups are paid on March 1 and unclaimed tokens are burned. The Ecosystem 18% is left out, including the small portion loaned for launch liquidity.</p>
+    <div class="tk-supply" id="tkSupply">
+      <h4>Unlocked tokens and market cap</h4>
+      <div class="tk-fdv-pick" id="tkFdvPresets" role="group" aria-label="Choose an FDV">
+        <span>Assumed FDV</span>
+        <button type="button" class="preset" data-fdv="1000000000">$1B</button>
+        <button type="button" class="preset" data-fdv="1500000000">$1.5B</button>
+        <button type="button" class="preset" data-fdv="3000000000">$3B</button>
+        <button type="button" class="preset" data-fdv="5000000000">$5B</button>
+        <button type="button" class="preset" data-fdv="10000000000">$10B</button>
+        <label>$ <input type="number" id="tkFdvInput" value="1.5" min="0.01" max="1000" step="0.1" inputmode="decimal" aria-label="FDV in billions of dollars"> B</label>
+      </div>
+      <div class="tk-ctx">
+        <div class="tk-stat"><span>FDV · all 1B tokens</span><strong id="tkFdvValue">$1.50B</strong></div>
+        <div class="tk-stat"><span>Price per VAR</span><strong id="tkPriceValue">$1.500</strong></div>
+        <div class="tk-stat"><span>Market cap at launch · 320M tokens</span><strong id="tkMcapValue">$480.00M</strong></div>
+      </div>
+      <table class="tk-sup-table"><thead><tr><th>When</th><th>Unlocked in total</th><th>Newly unlocked</th><th>Market cap</th></tr></thead><tbody id="tkSupplyRows"></tbody></table>
+      <p class="tk-note">VAR is not trading yet, so these are assumptions, not market prices. $1.5B is the company valuation from the November Series B, not a token price. The table keeps the FDV fixed, counts the full airdrop as claimed, and leaves out Ecosystem tokens, burns and buybacks.</p>
+    </div>
   </section>
 
   <section class="pt-block" id="tkSinks">
@@ -11257,6 +11277,16 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   [data-tg="tokenomics"] .tk-logo-text{color:#fff;font:750 22px var(--sans)}
   [data-tg="tokenomics"] .tk-deal{margin:24px 0 0}
   [data-tg="tokenomics"] #tkDates{padding-bottom:20px}
+  [data-tg="tokenomics"] .tk-supply{margin-top:26px}
+  [data-tg="tokenomics"] .tk-supply h4{margin:0;color:var(--ink);font:750 18px var(--sans)}
+  [data-tg="tokenomics"] .tk-fdv-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;color:var(--sub);font:14px var(--sans)}
+  [data-tg="tokenomics"] .tk-fdv-pick .preset{min-height:36px;padding:6px 12px;font-size:13px}
+  [data-tg="tokenomics"] .tk-fdv-pick input{width:76px;min-height:36px;padding:4px 8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 14px var(--mono)}
+  [data-tg="tokenomics"] #tkSupply .tk-sup-table{width:100%;margin-top:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  [data-tg="tokenomics"] #tkSupply .tk-sup-table th{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--sub);font:700 13px var(--sans);text-align:left}
+  [data-tg="tokenomics"] #tkSupply .tk-sup-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  [data-tg="tokenomics"] #tkSupply .tk-sup-table td b{display:block;color:var(--ink);font:700 15px var(--sans)}
+  [data-tg="tokenomics"] #tkSupply .tk-sup-table td small{display:block;margin-top:2px;color:var(--sub);font:13px/1.45 var(--sans)}
   [data-tg="tokenomics"] .tk-deal h4{margin:0;color:var(--ink);font:750 18px var(--sans)}
   [data-tg="tokenomics"] .tk-deal dl{margin:14px 0 0}
   [data-tg="tokenomics"] .tk-deal dl>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
@@ -11362,6 +11392,10 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
     [data-tg="tokenomics"] .tk-tl{grid-template-columns:1fr;padding-left:24px}
     [data-tg="tokenomics"] .tk-tl:has(.tk-tl-open){grid-template-columns:1fr}
     [data-tg="tokenomics"] .tk-deal dl>div{grid-template-columns:1fr;gap:4px}
+    [data-tg="tokenomics"] #tkSupply .tk-sup-table th,[data-tg="tokenomics"] #tkSupply .tk-sup-table td{padding:9px 5px!important}
+    [data-tg="tokenomics"] #tkSupply .tk-sup-table th{font-size:12px}
+    [data-tg="tokenomics"] #tkSupply .tk-sup-table td b{font-size:14px}
+    [data-tg="tokenomics"] #tkSupply .tk-sup-table td small{font-size:12px}
     [data-tg="tokenomics"] .tk-news li{grid-template-columns:84px minmax(0,1fr);gap:0 12px}
     [data-tg="tokenomics"] .tk-news li span{grid-column:1/-1}
     [data-tg="tokenomics"] .tk-tl::before{left:5px;right:auto;top:6px;bottom:0;width:1px;height:auto}
@@ -11794,14 +11828,14 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 
 <script src="market-regime-data.js?v=0d0713472802" defer></script>
 <script src="money-flow-sankey.js?v=22c2e55ef8e5" defer></script>
-<script src="dashboard.js?v=var-plan-20261225" defer></script>
+<script src="dashboard.js?v=points-final-20261225" defer></script>
 <script src="points-sell-plan.js?v=20261128-linked" defer></script>
 <script src="lighter-compare.js?v=20261104d" defer></script>
-<script src="paths-panels.js?v=20261209-btc-refresh" defer></script>
+<script src="paths-panels.js?v=points-final-20261225" defer></script>
 <script src="playbook-panels.js?v=ddd6402a1805" defer></script>
 <script src="monitors-panels.js?v=12956adea963" defer></script>
-<script src="whales-panels.js?v=a9cd96dde562" defer></script>
-<script src="i18n-dict.js?v=var-plan-20261225" defer></script>
+<script src="whales-panels.js?v=points-final-20261225" defer></script>
+<script src="i18n-dict.js?v=points-final-20261225" defer></script>
 <script src="i18n.js?v=20261202b-overview" defer></script>
 <script src="app-inline.js?v=landing-button-1" defer></script>
 <script src="landing-e.js?v=83845294b2c2" defer></script>
@@ -11816,7 +11850,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 <script src="revenue-comparison.js?v=df48792cb117" defer></script>
 <script src="good-content-visuals.js?v=20261102" defer></script>
 <script src="good-content.js?v=20261102-layout" defer></script>
-<script src="buybacks-panels.js?v=20261104c" defer></script>
+<script src="buybacks-panels.js?v=points-final-20261225" defer></script>
 <script src="tge-groups.js?v=olp-workspace" defer></script>
 <script src="reports-clean.js?v=e3086d47c64c" defer></script>
 <script src="reports-ledger.js?v=20261129-refined" defer></script>

@@ -536,7 +536,7 @@
   /* ---- the three listings on one Bitcoin chart ----
      Daily BTC (in $K) and stablecoin dominance since 2020-08-28. The 200-day line and the
      weekly MACD are derived here rather than shipped, so there is one source for them.
-     Markers: HYPE listing, LIT TGE, latest BTC close, and the assumed VAR date. */
+     Markers: HYPE listing, LIT TGE, latest BTC close, and the announced VAR date. */
   var MACRO = {
     start: '2020-08-28',
     btc: '11.5,11.5,11.7,11.7,11.9,11.4,10.1,10.4,10.2,10.3,10.4,10.1,10.2,10.3,10.4,10.4,10.3,10.7,10.8,11,10.9,10.9,11.1,10.9,10.4,10.5,10.2,10.7,10.7,10.7,10.8,10.7,10.8,10.8,10.6,10.6,10.5,10.7,10.8,10.6,10.7,10.9,11.1,11.3,11.4,11.5,11.4,11.4,11.5,11.3,11.4,11.5,11.8,11.9,12.8,13,12.9,13.1,13,13.1,13.6,13.3,13.5,13.6,13.8,13.8,13.5,14,14.1,15.6,15.6,14.8,15.5,15.3,15.3,15.7,16.3,16.3,16.1,16,16.7,17.7,17.8,17.8,18.7,18.7,18.4,18.4,19.2,18.7,17.1,17.1,17.7,18.2,19.7,18.8,19.2,19.4,18.7,19.1,19.4,19.2,18.3,18.5,18.3,18,18.8,19.2,19.3,19.4,21.3,22.8,23.1,23.8,23.5,22.7,23.8,23.2,23.7,24.7,26.5,26.3,27.1,27.4,28.9,28.9,29.3,32.2,33,32,34,36.8,39.4,40.6,40.1,38.1,35.4,34.1,37.4,39.1,36.7,36,35.8,36.6,35.9,35.5,30.9,32.9,32.1,32.3,32.3,32.5,30.4,33.4,34.3,34.3,33.1,33.5,35.5,37.6,36.9,38.3,39.2,38.8,46.4,46.4,44.8,48,47.3,47.2,48.6,47.9,49.1,52.1,51.6,55.9,55.8,57.4,54.1,48.9,49.7,47.1,46.3,46.1,45.1,49.6,48.4,50.3,48.4,48.8,48.9,51,52.4,54.9,55.9,57.8,57.2,61.2,59,55.6,56.9,58.9,57.6,58,58.1,57.4,54.1,54.3,52.3,51.3,55,55.8,55.8,57.6,58.7,58.7,58.7,59,57.1,58.2,59.1,58,56,58.1,58.1,59.8,60,59.9,63.6,63,63.2,61.3,60,56.1,55.6,56.4,53.8,51.7,51.1,50,49.1,54,55,54.8,53.6,57.7,57.8,56.6,57.2,53.2,57.4,56.4,57.3,58.9,58.2,55.8,56.7,49.6,49.7,49.8,46.8,46.4,43.5,42.9,36.7,40.5,37.3,37.5,34.7,38.8,38.3,39.2,38.5,35.7,34.6,35.6,37.3,36.7,37.6,39.2,36.8,35.5,35.8,33.6,33.4,37.4,36.7,37.3,35.5,39,40.5,40.1,38.3,38.1,35.8,35.5,35.6,31.6,32.5,33.7,34.7,31.6,32.3,34.7,34.5,35.9,35,33.5,33.8,34.7,35.3,33.7,34.2,33.9,32.9,33.8,33.5,34.3,33.1,32.7,32.8,31.9,31.4,31.5,31.8,30.8,29.8,32.1,32.3,33.6,34.3,35.4,37.2,39.5,40,40,42.2,41.5,39.8,39.1,38.2,39.7,40.9,42.8,44.6,43.8,46.3,45.6,45.5,44.4,47.8,47.1,47,45.9,44.7,44.7,46.8,49.3,48.8,49.2,49.5,47.7,49,46.8,49.1,48.9,48.8,47,47.1,48.8,49.2,50,49.9,51.8,52.7,46.9,46,46.4,44.9,45.2,46,44.9,47.1,48.1,47.7,47.3,48.3,47.2,43,40.7,43.5,44.9,42.8,42.7,43.2,42.1,41,41.5,43.8,48.1,47.6,48.2,49.2,51.5,55.3,53.8,54,55,54.7,57.5,56,57.4,57.3,61.7,60.9,61.5,62,64.3,66,62.2,60.7,61.3,60.9,63.1,60.3,58.4,60.6,62.3,61.9,61.3,60.9,63.2,62.9,61.4,60.9,61.5,63.3,67.5,66.9,64.9,64.8,64.1,64.4,65.5,63.6,60.1,60.3,56.9,58.1,59.7,58.6,56.2,57.5,57.1,59,53.7,54.7,57.3,57.8,57,57.2,56.5,53.6,49.2,49.4,50.4,50.6,50.5,47.5,47.1,49.4,50.1,46.7,48.3,48.9,47.6,46.1,46.8,46.7,46.9,48.9,48.6,50.8,50.8,50.4,50.8,50.7,47.5,46.5,47.1,46.2,47.7,47.3,46.4,45.8,43.5,43.1,41.6,41.7,41.9,41.8,42.7,43.9,42.6,43.1,43.1,43.1,42.2,42.4,41.7,40.7,36.4,35.1,36.2,36.7,37,36.8,37.2,37.7,38.2,37.9,38.5,38.7,36.9,37.3,41.6,41.4,42.4,43.8,44,44.4,43.5,42.4,42.2,42.1,42.5,44.5,43.9,40.5,40,40.1,38.4,37,38.2,37.2,38.3,39.2,39.1,37.7,43.2,44.4,43.9,42.5,39.1,39.4,38.4,38,38.7,41.9,39.4,38.7,38.8,37.8,39.7,39.3,41.1,40.9,41.8,42.2,41.3,41,42.4,42.9,44,44.3,44.5,46.8,47.1,47.4,47.1,45.5,46.3,45.8,46.4,46.6,45.5,43.2,43.4,42.3,42.8,42.2,39.5,40.1,41.1,39.9,40.6,40.4,39.7,40.8,41.5,41.4,40.5,39.7,39.4,39.5,40.4,38.1,39.2,39.7,38.6,37.6,38.5,38.5,37.7,39.7,36.6,36,35.5,34,30.1,31,29.1,29,29.3,30.1,31.3,29.9,30.4,28.7,30.3,29.2,29.4,30.3,29.1,29.7,29.5,29.2,28.6,29,29.5,31.7,31.8,29.8,30.5,29.7,29.9,29.9,31.4,31.1,30.2,30.1,29.1,28.4,26.6,22.5,22.1,22.6,20.4,20.5,19,20.6,20.6,20.7,20,21.1,21.2,21.5,21,20.7,20.3,20.1,19.9,19.3,19.3,19.3,20.2,20.2,20.6,21.6,21.6,21.6,20.9,20,19.3,20.2,20.6,20.8,21.2,20.8,22.4,23.4,23.2,23.2,22.7,22.5,22.6,21.3,21.3,23,23.8,23.8,23.6,23.3,23.3,23,22.8,22.6,23.3,23,23.2,23.8,23.1,24,23.9,24.4,24.4,24.3,24.1,23.9,23.3,23.2,20.8,21.1,21.5,21.4,21.5,21.4,21.6,20.2,20,19.6,20.3,19.8,20.1,20.1,20,19.8,20,19.8,18.8,19.3,19.3,21.4,21.6,21.8,22.4,20.2,20.2,19.7,19.8,20.1,19.4,19.5,18.9,18.5,19.4,19.3,18.9,18.8,19.2,19.1,19.4,19.6,19.4,19.3,19.1,19.6,20.3,20.2,20,19.5,19.4,19.4,19.1,19.1,19.2,19.4,19.2,19.1,19.3,19.6,19.3,19.1,19,19.2,19.2,19.6,19.3,20.1,20.8,20.3,20.6,20.8,20.6,20.5,20.5,20.2,20.2,21.1,21.3,20.9,20.6,18.5,15.9,17.6,17.1,16.8,16.3,16.6,16.9,16.7,16.7,16.7,16.7,16.3,15.8,16.2,16.6,16.6,16.5,16.5,16.4,16.2,16.4,17.2,17,17.1,16.9,17.1,17,17.1,16.8,17.2,17.1,17.1,17.1,17.2,17.8,17.8,17.4,16.6,16.8,16.7,16.4,16.9,16.8,16.8,16.8,16.8,16.8,16.9,16.7,16.5,16.6,16.6,16.5,16.6,16.7,16.7,16.9,16.8,17,16.9,17.1,17.2,17.4,17.9,18.8,19.9,21,20.9,21.2,21.1,20.7,21.1,22.7,22.8,22.7,22.9,22.6,23.1,23,23.1,23,23.7,22.8,23.1,23.7,23.5,23.4,23.3,22.9,22.8,23.2,23,21.8,21.6,21.9,21.8,21.8,22.2,24.3,23.5,24.6,24.6,24.3,24.8,24.5,24.2,23.9,23.2,23.2,23.6,23.5,23.1,23.6,23.5,22.4,22.3,22.4,22.4,22.2,21.7,20.4,20.2,20.5,22,24.1,24.7,24.3,25,27.4,26.9,28,27.7,28.1,27.3,28.3,27.5,27.5,28,27.1,27.3,28.3,28,28.5,28.5,28.2,27.8,28.2,28.2,28,27.9,27.9,28.3,29.6,30.2,29.9,30.4,30.5,30.3,30.3,29.4,30.4,28.8,28.2,27.3,27.8,27.6,27.5,28.3,28.4,29.5,29.3,29.2,29.2,28.1,28.7,29,28.8,29.5,28.8,28.4,27.7,27.6,27.6,27,26.8,26.8,26.9,27.2,27,27.4,26.8,26.9,27.1,26.7,26.8,27.2,26.3,26.5,26.7,26.9,28.1,27.7,27.7,27.2,26.8,27.2,27.1,27.1,25.7,27.2,26.3,26.5,26.5,25.8,25.9,25.9,25.9,25.1,25.6,26.3,26.5,26.3,26.8,28.3,30,29.9,30.7,30.5,30.5,30.3,30.7,30.1,30.4,30.5,30.6,30.6,31.2,30.8,30.5,29.9,30.3,30.3,30.2,30.4,30.6,30.4,31.5,30.3,30.3,30.2,30.1,29.9,29.9,29.8,29.9,29.8,30.1,29.2,29.2,29.4,29.2,29.3,29.4,29.3,29.2,29.7,29.2,29.2,29.1,29.1,29.1,29.2,29.8,29.6,29.5,29.4,29.4,29.3,29.4,29.2,28.7,26.6,26.1,26.1,26.2,26.1,26.1,26.4,26.2,26.1,26,26.1,26.1,27.7,27.3,25.9,25.8,25.9,26,25.8,25.8,25.8,26.3,25.9,25.9,25.8,25.2,25.8,26.2,26.5,26.6,26.6,26.5,26.8,27.2,27.1,26.6,26.6,26.6,26.2,26.3,26.2,26.4,27,26.9,27,28,27.5,27.4,27.8,27.4,27.9,28,27.9,27.6,27.4,26.9,26.8,26.9,26.9,27.2,28.5,28.4,28.3,28.7,29.7,29.9,30,33.1,33.9,34.5,34.2,33.9,34.1,34.5,34.5,34.6,35.4,34.9,34.7,35.1,35,35,35.4,35.6,36.7,37.3,37.1,37.1,36.5,35.6,37.9,36.2,36.6,36.6,37.4,37.4,35.7,37.4,37.3,37.7,37.8,37.4,37.2,37.8,37.9,37.7,38.7,39.5,40,42,44.1,43.8,43.3,44.2,43.7,43.8,41.3,41.5,42.9,43,41.9,42.3,41.4,42.7,42.3,43.7,43.9,44,43.7,43,43.6,42.5,43.4,42.6,42.1,42.1,42.3,44.2,44.9,42.8,44.2,44.1,44,43.9,47,46.1,46.7,46.3,42.8,42.8,41.7,42.5,43.1,42.8,41.3,41.7,41.7,41.6,39.6,39.9,40.1,40,41.8,42.1,42,43.3,42.9,42.6,43.1,43.2,43,42.6,42.7,43.1,44.4,45.3,47.1,47.8,48.3,49.9,49.7,51.8,51.9,52.1,51.6,52.1,51.8,52.3,51.8,51.3,50.7,51.6,51.7,54.5,57,62.4,61.1,62.4,62,63.1,68.2,63.7,66.1,66.8,68.1,68.3,69,72.1,71.5,73.1,71.4,69.5,65.3,68.4,67.6,61.9,67.8,65.5,63.8,64,67.2,69.9,70,69.5,70.8,69.9,69.6,71.3,69.7,65.5,66,68.5,67.8,68.9,69.4,71.6,69.1,70.6,70,67.1,63.9,65.7,63.4,63.8,61.3,63.5,63.8,64.9,64.9,66.8,66.4,64.3,64.5,63.8,63.5,63.1,63.9,60.7,58.4,59.1,62.9,63.9,64,63.2,62.3,61.2,63.1,60.8,60.8,61.5,62.9,61.6,66.2,65.2,67,66.9,66.3,71.4,70.1,69.2,68,68.5,69.3,68.5,69.4,68.4,67.7,68.4,67.5,67.8,67.8,68.8,70.5,71.1,70.8,69.4,69.3,69.6,69.5,67.3,68.3,66.8,66,66.2,66.7,66.5,65.2,65,64.9,64.1,64.3,63.2,60.3,61.8,60.9,61.7,60.4,61,62.8,62.9,62.1,60.2,57,56.6,58.2,55.9,56.7,58,57.7,57.3,57.9,59.2,60.8,64.7,65,64.1,64,66.7,67.1,68.2,67.5,65.9,65.4,65.8,67.9,67.9,68.2,66.8,66.2,64.6,65.4,61.5,60.7,58.2,54,56,55.1,61.7,60.8,60.9,58.7,59.3,60.6,58.7,57.5,58.9,59.5,58.4,59.4,59,61.2,60.4,64,64.2,64.2,62.8,59.4,59,59.4,59.1,59,57.3,59.1,57.5,58,56.2,54,54.2,54.9,57,57.6,57.3,58.1,60.5,60,59.1,58.2,60.3,61.8,62.9,63.2,63.3,63.6,63.3,64.3,63.2,65.2,65.8,65.9,65.6,63.3,60.8,60.6,60.8,62.1,62.1,62.8,62.2,62.2,60.6,60.3,62.5,63.2,62.9,66.1,67.1,67.6,67.4,68.4,68.4,69,67.4,67.4,66.7,68.2,66.7,67.1,68,70,72.7,72.3,70.3,69.5,69.4,68.8,67.8,69.4,75.6,75.9,76.5,76.7,80.4,88.6,88,90.4,87.3,91,90.6,89.9,90.5,92.3,94.3,98.3,98.9,97.7,97.9,93,92,95.9,95.6,97.5,96.4,97.2,95.8,95.8,98.6,96.9,99.7,99.8,101.1,97.3,96.6,101.1,100,101.4,101.4,104.5,106.1,106.1,100.2,97.5,97.8,97.3,95.2,94.9,98.7,99.4,95.8,94.3,95.3,93.7,92.8,93.6,94.6,97,98.2,98.2,98.4,102.2,97,95.1,92.6,94.7,94.6,94.5,94.5,96.6,100.5,100,104.1,104.6,101.3,102.3,106.1,103.7,103.9,104.9,104.8,102.6,102.1,101.3,103.7,104.7,102.4,100.6,97.7,101.3,97.8,96.6,96.6,96.5,96.4,96.5,97.4,95.8,97.9,96.6,97.5,97.6,96.1,95.8,95.7,96.6,98.3,96.2,96.6,96.3,91.6,88.7,84.2,84.7,84.3,86.1,94.3,86.2,87.3,90.6,89.9,86.8,86.2,80.7,78.6,82.9,83.7,81.1,84,84.3,82.6,84,82.7,86.8,84.2,84.1,83.8,86.1,87.5,87.4,86.9,87.2,84.4,82.6,82.4,82.5,85.2,82.5,83.2,83.9,83.5,78.4,79.2,76.3,82.6,79.6,83.4,85.3,83.8,84.6,83.6,84,84.9,84.5,85.1,85.2,87.5,93.4,93.7,94,94.6,94.6,93.7,95,94.3,94.2,96.5,96.9,95.9,94.3,94.7,96.8,97,103.3,103,104.8,104.1,102.8,104.1,103.5,103.8,103.5,103.1,106.5,105.6,106.8,109.6,111.7,107.3,107.8,109,109.4,108.9,107.8,105.6,104,104.6,105.6,105.9,105.4,104.7,101.5,104.3,105.5,105.7,110.3,110.3,108.7,105.7,106.1,105.4,105.6,106.8,104.5,104.9,104.7,103.3,102.1,101,105.3,106.1,107.3,107,107,107.3,108.4,107.2,105.7,108.8,109.6,108,108.2,109.2,108.3,108.9,111.2,116,117.5,117.4,119.1,119.8,117.8,118.6,119.2,117.9,117.8,117.3,117.4,120,118.8,118.3,117.6,117.9,119.4,118.1,118,117.8,115.8,113.3,112.5,114.2,115.1,114.1,115,117.5,116.7,116.5,119.3,118.7,120.1,123.3,118.3,117.3,117.4,117.4,116.2,112.9,114.3,112.5,116.9,115.4,113.5,110.1,111.8,111.3,112.6,108.4,108.8,108.2,109.2,111.2,111.7,110.7,110.7,110.2,111.1,112.1,111.5,114,115.5,116,115.9,115.3,115.3,116.8,116.5,117.1,115.6,115.7,115.2,112.7,112,113.3,109,109.6,109.6,112.2,114.3,114,118.6,120.5,122.2,122.4,123.5,124.7,121.3,123.3,121.7,112.8,110.6,115,115.2,113,110.8,108.2,106.4,107.2,108.6,110.5,108.3,107.6,110.1,111,111.7,114.6,114.1,112.9,110,108.3,109.6,110.1,110.5,106.6,101.5,103.9,101.3,103.3,102.3,104.7,106,103.1,101.7,99.7,94.6,95.6,94.3,92.2,93,91.6,86.6,85.1,84.7,86.8,88.3,87.4,90.5,91.3,90.9,90.8,90.4,86.3,91.3,93.4,92.1,89.3,89.2,90.4,90.6,92.7,92,92.5,90.3,90.2,88.2,86.4,87.9,86.2,85.5,88.1,88.4,88.7,88.6,87.5,87.7,87.2,87.4,87.9,88,87.2,88.5,87.6,88.8,90,90.6,91.5,93.9,93.7,91.4,91.1,90.6,90.5,91,91.3,95.4,97,95.6,95.6,95.1,93.7,92.6,88.4,89.5,89.6,89.6,89.2,86.7,88.3,89.2,89.3,84.7,84.3,78.7,77,78.7,75.8,73.2,62.9,70.6,69.3,70.3,70.1,68.8,67.1,66.3,68.9,69.8,68.8,68.9,67.5,66.5,67,68,68,67.6,64.7,64.1,68,67.5,65.9,67,65.8,68.8,68.3,72.7,70.9,68.1,67.3,66,68.4,69.9,70.2,70.5,70.9,71.2,72.8,74.9,73.9,71.2,69.9,70.5,68.9,67.9,70.9,70.6,71.3,68.8,66.4,66.4,66,66.8,68.3,68.1,66.9,67,67.3,69,68.9,71.9,71.1,71.8,73,73,70.7,74.4,74.1,74.8,75.2,77.1,75.7,73.8,75.8,76.3,78.2,78.3,77.4,77.6,78.7,77.4,76.3,75.8,76.3,78.2,78.7,78.6,79.9,80.9,81.4,80,80.2,80.7,82.2,81.7,80.5,79.3,81.1,79.1,78.1,77.5,77,76.8,77.6,77.6,75.5,76.8,77.1,77.3,75.9,74.4,73.6,73.5,73.9,73.7,71.4,66.8,64.1,63.9,61.1,60.9,63.3,63.1,61.7,61.5,63.6,63.6,64.5,65.7,66.3,65.7,64.5,63,63.5,64.3,63.3,64,62.7,61.1,59.8,60.1,60,59.6,60.3,58.6,60,61.6,62.6,63.1,63.6,64,63.4,62.3,63.2,64.2,63.8,63.8,62.3,65,64.8,63.8,63.9,64.8,64.7,65.3,66.6,66.1,65.1,64.1,64.4,65.4,63.8,63.9,64,64.8,62.9,62.8,63.6,63.5,64.1,64.7,64.3,64.9,65,64.9,64,63.6,63.5,63.5,63,63.1,62.9,64.5,64.7,69.3,73,78.3,77.1,77.7,79,78.5,79,80.2,77.8,78.2,77.7,78.6,77.4,77.3,81.27037,79.66077,79.83175,80.34183,79.11201,78.4558,78.30643,76.56872,77.2257,77.27873,76.84201,78.18921,75.64448,76.20601,76.41701,80.88387,81.24999,81.178,86.62,86.20856,84.3976,84.41024,84.09999,84.4331,84.472,83.50001,83.66366,83.6236,84.88005,84.51801,84.75356,86.53,85.76687,85.54993,83.32181,81.75445,82.63555,82.98836,83.77312,81.85,83.169,81.68201,82.24593,81.61564,81.49104,82.116,81.9384,83.02815,84.09342,81.41609,81.18943,80.88816,80.15409,80.15056,80.90977,81.3435,77.99189,77.36877,77.58202,78.354,76.816,77.45386,80.50401,76.08801,75.844,75.86759,74.85144,75.36841,73.79606,74.01519,71.46,68.314,64.15,65.35105,64.88287,64.94735,63.06822,61.98673,58.95151,60.21577,61.27108,61.27093,59.832,60.45801,60.57718,59.9231,59.37334,60.01302,59.61276,59.69632,58.93483,52.85316,45.5,43.07871,46.42874,47.42806,47.32808',
@@ -578,10 +578,8 @@
      year 4 resets - and that where a token lists inside that clock matters as
      much as the token. 2026 is year to date, not a closed year.
 
-     VAR_LISTING is an ASSUMPTION, not an announcement. Every "days to the next
-     year 1" figure below is only as good as that date, which is why it is
-     labelled on the chart rather than buried. */
-  var VAR_LISTING = '2026-12-01';
+     VAR_LISTING is the launch date Variational announced on 2026-12-24. It can still change. */
+  var VAR_LISTING = '2027-01-20';
   var NEXT_Y1 = '2027-01-01';
 
   var PHASES = {
@@ -637,7 +635,7 @@
     var years = focused ? CYCLE_YEARS.slice(-5) : CYCLE_YEARS;
     var n = years.length, slot = W / n;
     var mag = function (v) { return focused ? v : Math.log10(1 + Math.abs(v)) * (v < 0 ? -1 : 1); };
-    var top = focused ? 175 : mag(5537), bot = focused ? -40 : mag(-74.7) * 1.2;
+    var top = focused ? 175 : mag(5537), bot = focused ? -65 : mag(-74.7) * 1.2;
     var zeroY = pt + plotH * (top / (top - bot));
     var Y = function (v) { return pt + plotH * ((top - mag(v)) / (top - bot)); };
     var xMid = function (i) { return slot * (i + 0.5); };
@@ -705,7 +703,7 @@
       groups +
       '<line class="tge-grid" x1="0" y1="' + zeroY.toFixed(1) + '" x2="' + W + '" y2="' + zeroY.toFixed(1) + '"/>' +
       bars + (focused ? '<line class="mc-mark now" x1="' + (slot * 4) + '" x2="' + (slot * 4) +
-        '" y1="' + pt + '" y2="' + (pt + plotH) + '"/><text class="tge-axis" x="' + (slot * 4 + 7) + '" y="' + (pt + 16) + '">Jan 1 · Y1 begins</text>' : '') + marks + axis + '</svg>';
+        '" y1="' + pt + '" y2="' + (pt + plotH) + '"/><text class="tge-axis" x="' + (slot * 4 + 14) + '" y="' + (pt + 16) + '">Jan 1 · Y1 begins</text>' : '') + marks + axis + '</svg>';
   }
 
   function addDays(iso, n) {
@@ -714,32 +712,26 @@
 
   function cycleScenario() {
     var date = state.varListing;
-    var left = daysTo(date, NEXT_Y1);
-    var post = left === 1 ? 'Y1' : 'Y4';
+    var into = daysTo(NEXT_Y1, date);
     return '<section class="cy-scenario" aria-label="VAR TGE cycle position"><div class="cy-scenario-head"><div>' +
-      '<span class="tp-eyebrow">VAR TGE · BITCOIN CYCLE</span><h3>VAR would launch at the end of Y4</h3></div>' +
-      '<div class="tp-chips" aria-label="Assumed VAR TGE date">' +
-      [['2026-12-01','Dec 1'],['2026-12-31','Dec 31']].map(function (v) {
-        return '<button type="button" data-var-listing="' + v[0] + '" aria-pressed="' + (date === v[0]) +
-          '" class="' + (date === v[0] ? 'on' : '') + '">' + v[1] + '</button>';
-      }).join('') + '</div></div>' +
-      '<p class="cy-scenario-status"><strong>' + date + '</strong> assumed TGE · <strong>' +
-      left + (left === 1 ? ' day' : ' days') + ' to Y1</strong> (2027-01-01)</p>' +
+      '<span class="tp-eyebrow">VAR TGE · BITCOIN CYCLE</span><h3>VAR launches at the start of Y1</h3></div></div>' +
+      '<p class="cy-scenario-status"><strong>' + date + '</strong> announced TGE · <strong>' +
+      into + ' days into Y1</strong> (began 2027-01-01)</p>' +
       '<div class="cy-focus-wrap">' + cycleChart(true) + '</div>' +
-      '<p class="cy-scenario-status"><strong>First 30 days: VAR → ' + post +
+      '<p class="cy-scenario-status"><strong>First 30 days: VAR → Y1' +
       '</strong> · LIT → 1 day in Y3, then 29 days in Y4.</p>' +
-      '<p class="cy-scenario-note">Bars show annual BTC returns. *VAR is an assumed date. 2026 return is through ' + BTC_ASOF +
+      '<p class="cy-scenario-note">Bars show annual BTC returns. *VAR is the announced date and can change. 2026 return is through ' + BTC_ASOF +
       '; 2027 has no return bar. The cycle labels describe calendar years, not predicted prices.</p></section>';
   }
 
   function cycleCards() {
     return cycleMarks().map(function (m) {
       var y = yearOf(m.d), p = phaseOfYear(y), left = daysTo(m.d, NEXT_Y1);
-      var late = left <= 60 ? 'Late ' : '';
+      var late = left < 0 ? 'Early ' : left <= 60 ? 'Late ' : '';
       return '<article class="cy-card ' + m.k + '">' +
         '<span class="tp-tag">' + m.label + ' · ' + m.d + '</span>' +
         '<b>' + late + 'Year ' + p + '</b>' +
-        '<em>' + left + ' days to the next Year 1</em></article>';
+        '<em>' + (left < 0 ? -left + ' days into Year 1' : left + ' days to the next Year 1') + '</em></article>';
     }).join('');
   }
 
@@ -771,7 +763,7 @@
     { k: 'now', label: 'Now' }
   ];
 
-  /* The assumed VAR listing sits past the end of the price history, so the axis has to
+  /* The announced VAR launch sits past the end of the price history, so the axis has to
      run further than the data does. The price path simply stops where the data stops. */
   function macroSpan() {
     var n = macro().btc.length;
@@ -790,7 +782,7 @@
     var M = macro(), R = zoomRange(state.zoom);
     var a = R[0], b = R[1], span = b - a;
     var W = 960, pl = 54, pr = 58;
-    /* pt carries two rows of marker labels now: today and the assumed VAR listing are
+    /* pt carries two rows of marker labels now: today and the VAR launch are
        only weeks apart and cannot share one. */
     var priceH = 210, domH = 62, macdH = 54, gap = 12, pt = 34, pb = 26;
     var H = pt + priceH + gap + domH + gap + macdH + pb;
@@ -866,7 +858,7 @@
     var marks = ['hype', 'lit', 'now', 'var'].map(function (k) {
       var i = k === 'var' ? VIX : k === 'lit' ? daysTo(MACRO.start, LIT_TGE) : MACRO.mark[k];
       if (i < a || i > b) return '';
-      var lbl = k === 'now' ? BTC_ASOF.slice(5) + ' BTC close' : k === 'var' ? 'VAR scenario' : k === 'lit' ? 'LIT TGE' : k.toUpperCase();
+      var lbl = k === 'now' ? BTC_ASOF.slice(5) + ' BTC close' : k === 'var' ? 'VAR TGE' : k === 'lit' ? 'LIT TGE' : k.toUpperCase();
       return '<line class="mc-mark ' + k + '" x1="' + X(i).toFixed(1) + '" y1="' + pt +
         '" x2="' + X(i).toFixed(1) + '" y2="' + (mTop + macdH) + '"/>' +
         '<text class="mc-mark-t ' + k + '" x="' + X(i).toFixed(1) + '" y="' +
@@ -897,7 +889,7 @@
       cyc + bars + phaseEdge + marks + years + '</svg>';
   }
 
-  var state = { fdv: 3.0e9, zoom: 'all', varListing: '2026-12-31', btcUnit: 'usd' };
+  var state = { fdv: 3.0e9, zoom: 'all', varListing: VAR_LISTING, btcUnit: 'usd' };
 
   function bigUsd(v) {
     return v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : '$' + Math.round(v / 1e6) + 'M';
@@ -999,15 +991,15 @@
       'Recent BTC closes: <a href="https://www.binance.com/en/trade/BTC_USDT" target="_blank" rel="noopener noreferrer">Binance BTCUSDT</a>. ' +
       'STABLE.D = <a href="https://defillama.com/stablecoins" target="_blank" rel="noopener noreferrer">DefiLlama USD-pegged circulating supply</a> / ' +
       '<a href="https://coinmarketcap.com/charts/" target="_blank" rel="noopener noreferrer">CoinMarketCap total crypto market cap</a> at UTC midnight. Missing dates are left blank.</div>' +
-      '<div class="tp-note"><b>Orange</b> is Bitcoin on a log scale, <b>dashed grey</b> the 200-day line, <b>the middle strip</b> the share of the market sitting in stablecoins, and the bottom strip is the weekly MACD. The tinted bands behind the price are the four-year cycle years scored below. The vertical lines are HYPE\'s listing, LIT\'s TGE, the latest BTC close, and the assumed VAR listing on ' + state.varListing + '. Zoom to either listing to see the shape each one launched into.</div>' +
+      '<div class="tp-note"><b>Orange</b> is Bitcoin on a log scale, <b>dashed grey</b> the 200-day line, <b>the middle strip</b> the share of the market sitting in stablecoins, and the bottom strip is the weekly MACD. The tinted bands behind the price are the four-year cycle years scored below. The vertical lines are HYPE\'s listing, LIT\'s TGE, the latest BTC close, and the announced VAR launch on ' + state.varListing + '. Zoom to either listing to see the shape each one launched into.</div>' +
 
       '<section class="cy-claim"><span class="tp-eyebrow">The cycle claim</span>' +
       '<h3>LIT\'s post-listing path should not be copied onto VAR</h3>' +
-      '<p>LIT listed at the end of a Year 3 and walked straight into the Year 4 that has historically been the weak one. VAR would list at the end of a Year 4, with the next recovery Year 1 in front of it. The four-year-cycle argument is simply that the two listings start pointed in opposite directions.</p></section>' +
+      '<p>LIT listed at the end of a Year 3 and walked straight into the Year 4 that has historically been the weak one. VAR is set to launch on January 20, 2027, 19 days into the next Year 1. The four-year-cycle argument is simply that the two listings start pointed in opposite directions.</p></section>' +
       cycleLegend() + cycleChart() +
       '<div class="cy-foot">* 2026 is year to date, not a closed year.</div>' +
       '<div class="cy-cards">' + cycleCards() + '</div>' +
-      '<div class="tp-note"><b>How to read it.</b> All three completed Year 4s were negative — \u221257.7%, \u221274.7%, \u221263.9%. But 2025 was a Year 3 and closed at \u22126.3%, which breaks the "years one to three always rise" half of the pattern, so this is a tendency and not a rule. Bars use one signed log scale in both directions, because a linear axis would leave +5,537% as the only bar you could see; every bar carries its own figure. VAR\'s listing date is an assumption, not an announcement — the countdown moves with it. The claim that VAR lists closer to a recovery than LIT did is defensible on this evidence. It is not a guarantee, and four observations is not a sample. <i>Annual returns: K33 Research · BitQuant.</i></div>' +
+      '<div class="tp-note"><b>How to read it.</b> All three completed Year 4s were negative — \u221257.7%, \u221274.7%, \u221263.9%. But 2025 was a Year 3 and closed at \u22126.3%, which breaks the "years one to three always rise" half of the pattern, so this is a tendency and not a rule. Bars use one signed log scale in both directions, because a linear axis would leave +5,537% as the only bar you could see; every bar carries its own figure. VAR\'s launch date is the one Variational announced on December 24, 2026, and it can still change. On calendar years alone, VAR lands in a Year 1 while LIT launched in the last days of a Year 3. It is not a guarantee, and four observations is not a sample. <i>Annual returns: K33 Research · BitQuant.</i></div>' +
 
       '<details class="tp-evidence"><summary>Bitcoin around each listing · daily closes and run-up</summary>' + btcChart() + btcRunup() + '</details>' +
       '<div class="bw-head"><b>Macro Conditions: Current Snapshot</b><span><i>each row goes to the listing this snapshot sits closer to</i> · ' + ASOF + '</span></div>' +
