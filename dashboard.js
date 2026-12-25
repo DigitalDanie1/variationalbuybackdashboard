@@ -5944,20 +5944,24 @@ let VAR_FDV=1.5e9;
 function renderVarSupply(){
   const body=$('#tkSupplyRows'); if(!body)return;
   const M=p=>Math.round(p*10)+'M', cap=p=>fmtCompact(p/100*VAR_FDV);
+  /* colour = where the tokens come from: a1 airdrop, a3 investors, a4 team (same as the chart) */
+  const src=(cls,name,v)=>`<small class="tk-src"><i class="${cls}"></i><span>${name}</span> ${v}</small>`;
+  const split=(w,parts)=>`<span class="tk-split" style="width:${w.toFixed(1)}%" aria-hidden="true">${parts.filter(x=>x[1]>0).map(([c,v])=>`<i class="${c}" style="flex:${v.toFixed(3)}"></i>`).join('')}</span>`;
+  const total=m=>split(varUnlockedAt(m)/82*100,[['a1',32],['a3',varInvestorsAt(m)],['a4',varTeamAt(m)]]);
   const rows=[[0,'Jan 20, 2027','Launch'],[12,'Jan 20, 2028','+12 months'],[18,'Jul 20, 2028','+18 months'],[24,'Jan 20, 2029','+24 months'],[30,'Jul 20, 2029','+30 months'],[36,'Jan 20, 2030','+36 months']];
   body.innerHTML=rows.map(([m,date,label],i)=>{
     const p=varUnlockedAt(m), prev=i?rows[i-1][0]:0, inv=varInvestorsAt(m)-varInvestorsAt(prev), team=varTeamAt(m)-varTeamAt(prev);
-    const add=i===0?'<b>320M</b><small>Genesis airdrop</small>':inv+team===0?'<b>0</b>':`<b>+${M(inv+team)}</b><small><span>Investors</span> ${M(inv)} · <span>Team</span> ${M(team)}</small>`;
-    return `<tr><td><b>${label}</b><small>${date}</small></td><td><b>${M(p)}</b><small>${p.toFixed(0)}%</small></td><td>${add}</td><td><b>${cap(p)}</b></td></tr>`;
+    const add=i===0?'<b>320M</b>'+src('a1','Genesis airdrop','320M'):inv+team===0?'<b>0</b>':`<b>+${M(inv+team)}</b>${src('a3','Investors',M(inv))}${src('a4','Team',M(team))}`;
+    return `<tr><td><b>${label}</b><small>${date}</small></td><td><b>${M(p)}</b><small>${p.toFixed(0)}%</small>${total(m)}</td><td>${add}</td><td><b>${cap(p)}</b></td></tr>`;
   }).join('');
   const mon=$('#tkMonthRows');
   if(mon&&!mon.children.length){
     const one=p=>(p*10).toFixed(1).replace(/\.0$/,'')+'M';
     let html='';
     for(let m=13;m<=36;m++){
-      const p=varUnlockedAt(m), prev=varUnlockedAt(m-1), g=(p/prev-1)*100;
+      const p=varUnlockedAt(m), prev=varUnlockedAt(m-1), g=(p/prev-1)*100, inv=varInvestorsAt(m)-varInvestorsAt(m-1), team=varTeamAt(m)-varTeamAt(m-1);
       const date=new Date(Date.UTC(2027,m,20)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-      html+=`<tr><td><b>+${m} months</b><small>${date}</small></td><td><b>+${one(p-prev)}</b></td><td><b>${one(p)}</b></td><td><b>+${g.toFixed(2)}%</b><i class="tk-mbar" style="width:${(g/8*100).toFixed(1)}%"></i></td></tr>`;
+      html+=`<tr><td><b>+${m} months</b><small>${date}</small></td><td><b>+${one(p-prev)}</b>${src('a3','Investors',one(inv))}${src('a4','Team',one(team))}</td><td><b>${one(p)}</b>${total(m)}</td><td><b>+${g.toFixed(2)}%</b>${split(g/8*100,[['a3',inv],['a4',team]])}</td></tr>`;
     }
     mon.innerHTML=html;
   }
@@ -6013,10 +6017,10 @@ function renderTokenomics(){
     g+=`<text class="tk-lab s" x="${f(X(12)+6)}" y="${f(Y(100)-8)}">12-month lock ends</text>`;
     g+=`<text class="tk-lab s" x="${f(X(36)-6)}" y="${f(Y(100)-8)}" text-anchor="end">fully unlocked</text>`;
   }
-  g+=`<text class="tk-lab" x="${f(X(24)-6)}" y="${f(Y(62)-6)}" text-anchor="end">620M · 62%</text><text class="tk-lab" x="${f(X(36)-6)}" y="${f(Y(82)+15)}" text-anchor="end">820M · 82%</text>`;
+  g+=`<text class="tk-lab" x="${f(X(24)-6)}" y="${f(Y(62)-6)}" text-anchor="end">620M · 62%</text><text class="tk-lab hatch" x="${f(X(36)-6)}" y="${f(Y(82)-6)}" text-anchor="end">820M · 82%</text>`;
   if(!narrow){
-    g+=`<text class="tk-lab s" x="${f(X(30))}" y="${f(Y(44))}" text-anchor="middle">Investors</text>`;
-    g+=`<text class="tk-lab s" x="${f(X(31))}" y="${f(Y(64.5))}" text-anchor="middle">Team</text>`;
+    g+=`<text class="tk-lab on-a1" x="${f(X(30))}" y="${f(Y(44))}" text-anchor="middle">Investors</text>`;
+    g+=`<text class="tk-lab on-a1" x="${f(X(31))}" y="${f(Y(64.5))}" text-anchor="middle">Team</text>`;
   }
   [[0,'TGE','Jan 2027'],[12,'+12 months','Jan 2028'],[24,'+24 months','Jan 2029'],[36,'+36 months','Jan 2030']].forEach(([m,a,b])=>{
     const anchor=m===0?'start':'middle';

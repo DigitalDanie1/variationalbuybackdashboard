@@ -10183,9 +10183,11 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
         <div class="tk-stat"><span>Price per VAR</span><strong id="tkPriceValue">$1.500</strong></div>
         <div class="tk-stat"><span>Market cap at launch · 320M tokens</span><strong id="tkMcapValue">$480.00M</strong></div>
       </div>
+      <div class="tk-key"><span><i class="a1"></i>Genesis airdrop</span><span><i class="a3"></i>Investors</span><span><i class="a4"></i>Team</span></div>
       <table class="tk-sup-table"><thead><tr><th>When</th><th>Unlocked in total</th><th>Newly unlocked</th><th>Market cap</th></tr></thead><tbody id="tkSupplyRows"></tbody></table>
       <h4 class="tk-mon-h">Monthly growth in unlocked tokens</h4>
       <p class="tk-note">No growth for the first 12 months. In year 2, 25M tokens unlock each month and growth slows from 7.81% to 4.20%. In year 3, 16.7M unlock each month and it slows from 2.69% to 2.07%.</p>
+      <div class="tk-key"><span><i class="a1"></i>Genesis airdrop</span><span><i class="a3"></i>Investors</span><span><i class="a4"></i>Team</span></div>
       <table class="tk-sup-table"><thead><tr><th>When</th><th>Unlocked that month</th><th>Unlocked in total</th><th>Growth vs prior month</th></tr></thead><tbody id="tkMonthRows"></tbody></table>
       <p class="tk-note">VAR is not trading yet, so these are assumptions, not market prices. $1.5B is the company valuation from the November Series B, not a token price. The table keeps the FDV fixed, counts the full airdrop as claimed, and leaves out Ecosystem tokens, burns and buybacks.</p>
     </div>
@@ -11216,6 +11218,8 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   [data-tg="tokenomics"] .tk-tba{display:inline-block;padding:0 6px;border:1px dashed var(--dim);border-radius:3px;color:var(--ink);font:800 10px var(--mono);letter-spacing:.6px}
 
   /* allocation bar */
+  [data-tg="tokenomics"]{--tk-inv:#f0a23a;--tk-team:#2fc4a0}
+  body.theme-light [data-tg="tokenomics"]{--tk-inv:#b85f00;--tk-team:#087a61}
   [data-tg="tokenomics"] .tk-bar{display:flex;height:72px;margin-top:18px;border:1px solid var(--line);overflow:hidden}
   [data-tg="tokenomics"] .tk-bar i{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:0 12px;font-style:normal;border-left:1px solid var(--bg)}
   [data-tg="tokenomics"] .tk-bar i:first-child{border-left:0}
@@ -11224,8 +11228,8 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   [data-tg="tokenomics"] .tk-bar i.a1{background:var(--grn);color:var(--bg)}
   [data-tg="tokenomics"] .tk-bar i.a2{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sub) 50%,transparent) 0 5px,transparent 5px 10px);color:var(--ink)}
   [data-tg="tokenomics"] .tk-bar i.a2 b,[data-tg="tokenomics"] .tk-bar i.a2 span{text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 5px var(--bg)}
-  [data-tg="tokenomics"] .tk-bar i.a3{background:color-mix(in srgb,var(--grn) 52%,var(--panel));color:var(--ink)}
-  [data-tg="tokenomics"] .tk-bar i.a4{background:color-mix(in srgb,var(--grn) 26%,var(--panel));color:var(--ink)}
+  [data-tg="tokenomics"] .tk-bar i.a3{background:var(--tk-inv);color:var(--bg)}
+  [data-tg="tokenomics"] .tk-bar i.a4{background:var(--tk-team);color:var(--bg)}
   [data-tg="tokenomics"] .tk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:14px;background:var(--line);border:1px solid var(--line)}
   [data-tg="tokenomics"] .tk-card{min-width:0;padding:16px;background:var(--bg)}
   [data-tg="tokenomics"] .tk-card-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -11237,8 +11241,8 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   [data-tg="tokenomics"] .tk-card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--dim)}
   [data-tg="tokenomics"] i.a1{background:var(--grn)}
   [data-tg="tokenomics"] i.a2{background:repeating-linear-gradient(135deg,var(--sub) 0 2px,transparent 2px 4px);border:1px solid var(--sub)}
-  [data-tg="tokenomics"] i.a3{background:color-mix(in srgb,var(--grn) 52%,var(--panel));border:1px solid color-mix(in srgb,var(--grn) 55%,var(--line))}
-  [data-tg="tokenomics"] i.a4{background:color-mix(in srgb,var(--grn) 26%,var(--panel));border:1px solid color-mix(in srgb,var(--grn) 55%,var(--line))}
+  [data-tg="tokenomics"] i.a3{background:var(--tk-inv)}
+  [data-tg="tokenomics"] i.a4{background:var(--tk-team)}
   [data-tg="tokenomics"] i.a3l{background:transparent;border:1px dashed var(--dim)}
 
   /* unlock chart */
@@ -11249,8 +11253,8 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   [data-tg="tokenomics"] .tk-ax.b{fill:var(--sub);font-weight:800}
   [data-tg="tokenomics"] .tk-ax-t{fill:var(--sub);font:800 9px var(--mono);letter-spacing:.9px}
   [data-tg="tokenomics"] .tk-s1{fill:var(--grn)}
-  [data-tg="tokenomics"] .tk-s3{fill:color-mix(in srgb,var(--grn) 52%,var(--panel));stroke:color-mix(in srgb,var(--grn) 55%,var(--line));stroke-width:1}
-  [data-tg="tokenomics"] .tk-s4{fill:color-mix(in srgb,var(--grn) 26%,var(--panel));stroke:color-mix(in srgb,var(--grn) 55%,var(--line));stroke-width:1}
+  [data-tg="tokenomics"] .tk-s3{fill:var(--tk-inv)}
+  [data-tg="tokenomics"] .tk-s4{fill:var(--tk-team)}
   [data-tg="tokenomics"] .tk-s3l{fill:none;stroke:var(--dim);stroke-width:1;stroke-dasharray:4 4}
   [data-tg="tokenomics"] .tk-s2{stroke:var(--sub);stroke-width:1}
   [data-tg="tokenomics"] .tk-hatch{stroke:var(--sub);stroke-width:1.4;opacity:.8}
@@ -11283,7 +11287,10 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   [data-tg="tokenomics"] .tk-supply{margin-top:26px}
   [data-tg="tokenomics"] .tk-supply h4{margin:0;color:var(--ink);font:750 18px var(--sans)}
   [data-tg="tokenomics"] #tkSupply .tk-mon-h{margin-top:26px}
-  [data-tg="tokenomics"] #tkSupply .tk-mbar{display:block;height:4px;margin-top:6px;max-width:100%;background:var(--grn)}
+  [data-tg="tokenomics"] #tkSupply .tk-split{display:flex;gap:1px;height:8px;margin-top:7px;max-width:100%}
+  [data-tg="tokenomics"] #tkSupply .tk-split i{display:block;min-width:0}
+  [data-tg="tokenomics"] #tkSupply .tk-src i{display:inline-block;width:9px;height:9px;margin-right:6px}
+  [data-tg="tokenomics"] #tkSupply .tk-key{margin-top:12px}
   [data-tg="tokenomics"] .tk-fdv-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;color:var(--sub);font:14px var(--sans)}
   [data-tg="tokenomics"] .tk-fdv-pick .preset{min-height:36px;padding:6px 12px;font-size:13px}
   [data-tg="tokenomics"] .tk-fdv-pick input{width:76px;min-height:36px;padding:4px 8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 14px var(--mono)}
@@ -11833,7 +11840,7 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 
 <script src="market-regime-data.js?v=0d0713472802" defer></script>
 <script src="money-flow-sankey.js?v=22c2e55ef8e5" defer></script>
-<script src="dashboard.js?v=monthly-20261225" defer></script>
+<script src="dashboard.js?v=source-colors-20261225" defer></script>
 <script src="points-sell-plan.js?v=20261128-linked" defer></script>
 <script src="lighter-compare.js?v=20261104d" defer></script>
 <script src="paths-panels.js?v=lit-tge-20261225" defer></script>
