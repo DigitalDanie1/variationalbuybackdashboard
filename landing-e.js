@@ -54,6 +54,20 @@
       used.push({x,y,w:width,h:height});
     });
   }
+  // Countdown to the two official dates, counted on the visitor's own calendar (same as the New Year counter above).
+  // Points stop at 00:00 UTC on Jan 15, so that one switches to "Ended" at the exact moment.
+  const DDAYS = { points: 15, tge: 20 }, POINTS_END = Date.UTC(2027, 0, 15);
+  function paintDdays() {
+    const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    root.querySelectorAll('[data-dday]').forEach(el => {
+      const kind = el.dataset.dday, left = Math.round((Date.UTC(2027, 0, DDAYS[kind]) - today) / 864e5);
+      const text = kind === 'points' && +now >= POINTS_END ? 'Ended' : left > 0 ? 'D-' + left : left === 0 ? 'D-DAY' : 'D+' + -left;
+      if (el.dataset.value !== text) { el.dataset.value = text; el.textContent = text; }
+    });
+  }
+  paintDdays();
+  setInterval(paintDdays, 30000);
+  document.addEventListener('visibilitychange', paintDdays);
   const count = document.getElementById('leTreasury'), added = document.getElementById('leAdded30'), days = document.getElementById('leDays');
 
   const money = (v, digits) => {
