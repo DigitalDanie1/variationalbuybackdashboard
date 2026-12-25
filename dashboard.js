@@ -5950,6 +5950,17 @@ function renderVarSupply(){
     const add=i===0?'<b>320M</b><small>Genesis airdrop</small>':inv+team===0?'<b>0</b>':`<b>+${M(inv+team)}</b><small><span>Investors</span> ${M(inv)} · <span>Team</span> ${M(team)}</small>`;
     return `<tr><td><b>${label}</b><small>${date}</small></td><td><b>${M(p)}</b><small>${p.toFixed(0)}%</small></td><td>${add}</td><td><b>${cap(p)}</b></td></tr>`;
   }).join('');
+  const mon=$('#tkMonthRows');
+  if(mon&&!mon.children.length){
+    const one=p=>(p*10).toFixed(1).replace(/\.0$/,'')+'M';
+    let html='';
+    for(let m=13;m<=36;m++){
+      const p=varUnlockedAt(m), prev=varUnlockedAt(m-1), g=(p/prev-1)*100;
+      const date=new Date(Date.UTC(2027,m,20)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+      html+=`<tr><td><b>+${m} months</b><small>${date}</small></td><td><b>+${one(p-prev)}</b></td><td><b>${one(p)}</b></td><td><b>+${g.toFixed(2)}%</b><i class="tk-mbar" style="width:${(g/8*100).toFixed(1)}%"></i></td></tr>`;
+    }
+    mon.innerHTML=html;
+  }
   $('#tkFdvValue').textContent=fmtCompact(VAR_FDV);
   $('#tkPriceValue').textContent=fmtUSD(VAR_FDV/1e9,VAR_FDV<1e10?3:2);
   $('#tkMcapValue').textContent=cap(32);

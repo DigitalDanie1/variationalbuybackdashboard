@@ -10184,6 +10184,9 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
         <div class="tk-stat"><span>Market cap at launch · 320M tokens</span><strong id="tkMcapValue">$480.00M</strong></div>
       </div>
       <table class="tk-sup-table"><thead><tr><th>When</th><th>Unlocked in total</th><th>Newly unlocked</th><th>Market cap</th></tr></thead><tbody id="tkSupplyRows"></tbody></table>
+      <h4 class="tk-mon-h">Monthly growth in unlocked tokens</h4>
+      <p class="tk-note">No growth for the first 12 months. In year 2, 25M tokens unlock each month and growth slows from 7.81% to 4.20%. In year 3, 16.7M unlock each month and it slows from 2.69% to 2.07%.</p>
+      <table class="tk-sup-table"><thead><tr><th>When</th><th>Unlocked that month</th><th>Unlocked in total</th><th>Growth vs prior month</th></tr></thead><tbody id="tkMonthRows"></tbody></table>
       <p class="tk-note">VAR is not trading yet, so these are assumptions, not market prices. $1.5B is the company valuation from the November Series B, not a token price. The table keeps the FDV fixed, counts the full airdrop as claimed, and leaves out Ecosystem tokens, burns and buybacks.</p>
     </div>
   </section>
@@ -11279,6 +11282,8 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
   [data-tg="tokenomics"] #tkDates{padding-bottom:20px}
   [data-tg="tokenomics"] .tk-supply{margin-top:26px}
   [data-tg="tokenomics"] .tk-supply h4{margin:0;color:var(--ink);font:750 18px var(--sans)}
+  [data-tg="tokenomics"] #tkSupply .tk-mon-h{margin-top:26px}
+  [data-tg="tokenomics"] #tkSupply .tk-mbar{display:block;height:4px;margin-top:6px;max-width:100%;background:var(--grn)}
   [data-tg="tokenomics"] .tk-fdv-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;color:var(--sub);font:14px var(--sans)}
   [data-tg="tokenomics"] .tk-fdv-pick .preset{min-height:36px;padding:6px 12px;font-size:13px}
   [data-tg="tokenomics"] .tk-fdv-pick input{width:76px;min-height:36px;padding:4px 8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 14px var(--mono)}
@@ -11828,14 +11833,14 @@ body.theme-light .lb-card{box-shadow:0 1px 0 rgba(20,40,80,.03),0 14px 30px -22p
 
 <script src="market-regime-data.js?v=0d0713472802" defer></script>
 <script src="money-flow-sankey.js?v=22c2e55ef8e5" defer></script>
-<script src="dashboard.js?v=points-final-20261225" defer></script>
+<script src="dashboard.js?v=monthly-20261225" defer></script>
 <script src="points-sell-plan.js?v=20261128-linked" defer></script>
 <script src="lighter-compare.js?v=20261104d" defer></script>
 <script src="paths-panels.js?v=lit-tge-20261225" defer></script>
 <script src="playbook-panels.js?v=lit-tge-20261225" defer></script>
 <script src="monitors-panels.js?v=12956adea963" defer></script>
 <script src="whales-panels.js?v=points-final-20261225" defer></script>
-<script src="i18n-dict.js?v=lit-tge-20261225" defer></script>
+<script src="i18n-dict.js?v=monthly-20261225" defer></script>
 <script src="i18n.js?v=20261202b-overview" defer></script>
 <script src="app-inline.js?v=landing-button-1" defer></script>
 <script src="landing-e.js?v=83845294b2c2" defer></script>
