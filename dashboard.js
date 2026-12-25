@@ -5950,32 +5950,43 @@ function renderTokenomics(){
     ?`Model MCAP ${fmtBig(VAL_OUT.mcap)} ÷ ${Math.round(VAL_FLOAT*100)}% official TGE float, from current open interest ${fmtBig(VAL_OUT.oi)}. A model estimate, not a price.`
     :'The Comparison tab\'s open-interest model at the official 32% TGE float.';
 
-  /* unlock chart: the fastest path the official terms allow (12-month lock, then exactly 3 years linear) */
+  /* unlock chart: official schedule of 2026-12-24. Team 20% = 1/24 at each of months 13-36;
+     investors 30% = 20 points daily over months 12-24, then 10 points daily over months 24-36. */
   const svg=$('#tkChart'); if(!svg||host.classList.contains('tg-hide'))return;
   /* drawn 1:1 at the container's own width (the svg is width:100% / height:auto), so type stays real size on a phone */
-  const W=Math.max(300,Math.round(svg.parentElement.clientWidth||760)), H=W<520?300:Math.round(Math.min(380,W*0.46)), pl=44,pr=14,pt=30,pb=56, MX=54;
+  const W=Math.max(300,Math.round(svg.parentElement.clientWidth||760)), H=W<520?300:Math.round(Math.min(380,W*0.46)), pl=44,pr=14,pt=30,pb=56, MX=40;
   const X=m=>pl+m/MX*(W-pl-pr), Y=p=>pt+(1-p/100)*(H-pt-pb);
   const narrow=W<520;
   let g=`<defs><pattern id="tkHatchP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="tk-hatch" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>`;
   [0,25,50,75,100].forEach(p=>{g+=`<line class="tk-grid" x1="${pl}" y1="${Y(p).toFixed(1)}" x2="${W-pr}" y2="${Y(p).toFixed(1)}"/><text class="tk-ax" x="${pl-8}" y="${(Y(p)+3.5).toFixed(1)}" text-anchor="end">${p}%</text>`;});
   const f=n=>n.toFixed(1);
   g+=`<rect class="tk-s1" x="${f(X(0))}" y="${f(Y(32))}" width="${f(X(MX)-X(0))}" height="${f(Y(0)-Y(32))}"/>`;
-  g+=`<polygon class="tk-s3" points="${f(X(12))},${f(Y(32))} ${f(X(48))},${f(Y(82))} ${f(X(MX))},${f(Y(82))} ${f(X(MX))},${f(Y(32))}"/>`;
-  g+=`<polygon class="tk-s3l" points="${f(X(0))},${f(Y(32))} ${f(X(12))},${f(Y(32))} ${f(X(48))},${f(Y(82))} ${f(X(0))},${f(Y(82))}"/>`;
+  const inv=m=>32+(m<=12?0:m<=24?(m-12)/12*20:m<=36?20+(m-24)/12*10:30);
+  const team=m=>Math.max(0,Math.min(24,Math.floor(m)-12))*20/24;
+  const pt2=(m,p)=>`${f(X(m))},${f(Y(p))}`;
+  const top=[pt2(12,32)];
+  for(let m=13;m<=36;m++)top.push(pt2(m,inv(m)+team(m-1)),pt2(m,inv(m)+team(m)));
+  top.push(pt2(MX,82));
+  g+=`<polygon class="tk-s4" points="${top.join(' ')} ${pt2(MX,62)} ${pt2(36,62)} ${pt2(24,52)} ${pt2(12,32)}"/>`;
+  g+=`<polygon class="tk-s3" points="${pt2(12,32)} ${pt2(24,52)} ${pt2(36,62)} ${pt2(MX,62)} ${pt2(MX,32)}"/>`;
+  g+=`<polyline class="tk-s3l" points="${pt2(0,32)} ${pt2(0,82)} ${pt2(36,82)}"/>`;
   g+=`<rect class="tk-s2" fill="url(#tkHatchP)" x="${f(X(0))}" y="${f(Y(100))}" width="${f(X(MX)-X(0))}" height="${f(Y(82)-Y(100))}"/>`;
-  [12,48].forEach(m=>{g+=`<line class="tk-mark" x1="${f(X(m))}" y1="${f(Y(100))}" x2="${f(X(m))}" y2="${f(Y(0))}"/>`;});
+  [12,24,36].forEach(m=>{g+=`<line class="tk-mark" x1="${f(X(m))}" y1="${f(Y(100))}" x2="${f(X(m))}" y2="${f(Y(0))}"/>`;});
   g+=`<text class="tk-lab on-a1" x="${f(X(1))}" y="${f(Y(16)+4)}">${narrow?'Genesis 32%':'Genesis airdrop 32% · circulating from TGE'}</text>`;
-  g+=`<text class="tk-lab hatch" x="${f(X(1))}" y="${f(Y(91)+4)}">${narrow?'Ecosystem 18%':'Ecosystem 18% · discretionary, unscheduled'}</text>`;
-  g+=`<text class="tk-lab s" x="${f(X(1))}" y="${f(Y(62)+4)}">${narrow?'Team + Investors 50%':'Team + Investors 50% · locked, then unlocking'}</text>`;
+  g+=`<text class="tk-lab hatch" x="${f(X(1))}" y="${f(Y(91)+4)}">${narrow?'Ecosystem 18%':'Ecosystem 18% · no full schedule'}</text>`;
+  g+=`<text class="tk-lab s" x="${f(X(1))}" y="${f(Y(62)+4)}">Locked 50%</text>`;
   if(!narrow){
     g+=`<text class="tk-lab s" x="${f(X(12)+6)}" y="${f(Y(100)-8)}">12-month lock ends</text>`;
-    g+=`<text class="tk-lab s" x="${f(X(48)-6)}" y="${f(Y(100)-8)}" text-anchor="end">earliest full unlock</text>`;
+    g+=`<text class="tk-lab s" x="${f(X(36)-6)}" y="${f(Y(100)-8)}" text-anchor="end">fully unlocked</text>`;
   }
-  g+=`<text class="tk-lab s" x="${f(W-pr-4)}" y="${f(Y(82)+14)}" text-anchor="end">${narrow?'82%':'82% circulating, excluding Ecosystem'}</text>`;
-  [[0,'TGE','Q4 2026'],[12,'+12 months','~Q4 2027'],[24,'+24 months','~Q4 2028'],[36,'+36 months','~Q4 2029'],[48,'+48 months','~Q4 2030']].forEach(([m,a,b],i)=>{
-    if(narrow&&i>0&&i<4)return;
+  g+=`<text class="tk-lab" x="${f(X(24)-6)}" y="${f(Y(62)-6)}" text-anchor="end">62%</text><text class="tk-lab" x="${f(X(36)-6)}" y="${f(Y(82)+15)}" text-anchor="end">82%</text>`;
+  if(!narrow){
+    g+=`<text class="tk-lab s" x="${f(X(30))}" y="${f(Y(44))}" text-anchor="middle">Investors</text>`;
+    g+=`<text class="tk-lab s" x="${f(X(31))}" y="${f(Y(64.5))}" text-anchor="middle">Team</text>`;
+  }
+  [[0,'TGE','Jan 2027'],[12,'+12 months','Jan 2028'],[24,'+24 months','Jan 2029'],[36,'+36 months','Jan 2030']].forEach(([m,a,b])=>{
     const anchor=m===0?'start':'middle';
-    g+=`<text class="tk-ax b" x="${f(X(m))}" y="${f(H-pb+18)}" text-anchor="${anchor}">${a}</text><text class="tk-ax" x="${f(X(m))}" y="${f(H-pb+32)}" text-anchor="${anchor}">${b}</text>`;
+    g+=`<text class="tk-ax b" x="${f(X(m))}" y="${f(H-pb+18)}" text-anchor="${anchor}">${narrow&&m?'+'+m+'m':a}</text><text class="tk-ax" x="${f(X(m))}" y="${f(H-pb+32)}" text-anchor="${anchor}">${narrow?b.slice(-4):b}</text>`;
   });
   g+=`<text class="tk-ax-t" x="${f(W-pr)}" y="${f(H-6)}" text-anchor="end">MONTHS AFTER TGE · SHARE OF TOTAL SUPPLY</text>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -6020,7 +6031,7 @@ const SECTION_COPY={
   tokenomics:{
     eyebrow:'Allocation and funding',
     title:'Tokenomics / Fundraise history',
-    description:'Who owns $VAR at TGE, when the locked share can unlock, what removes supply, and who funded Variational. Percentages only: total supply is not announced.',
+    description:'Who owns $VAR at TGE, when the locked share can unlock, what removes supply, and who funded Variational. Based on the official token plan of December 24, 2026.',
     chip:'tokenomics'
   },
   comparison:{
