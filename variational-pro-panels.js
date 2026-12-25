@@ -11,7 +11,14 @@
   var POOL_DOC = 'https://docs.variational.io/variational-protocol/key-concepts/settlement-pools';
 
   // Independent views; navigation replaces content without scrolling.
+  // Vela facts: Circle Form 8-K and investor deck (Dec 22, 2026) and the joint press release. No official source equates Vela with Pro.
+  var VELA_8K = 'https://www.sec.gov/Archives/edgar/data/1876042/000187604226000331/crcl-20261222.htm';
+  var VELA_DECK = 'https://www.sec.gov/Archives/edgar/data/1876042/000187604226000331/ex992-circlexvariational.htm';
+  var VELA_PR = 'https://www.businesswire.com/news/home/20261222982162/en/Variational-and-Circle-Announce-Strategic-Partnership-to-Bring-Derivatives-Trading-to-Arc';
+  var VELA_BLOG = 'https://www.variational.io/blog/circle-partnership';
+
   var SECTIONS = [
+    { id: 'vela', label: 'Vela' },
     { id: 'market', label: 'Market size' },
     { id: 'crypto', label: 'Crypto today' },
     { id: 'ladder', label: 'Market ladder' },
@@ -112,6 +119,42 @@
   }
 
   // 01 ---------------------------------------------------------------
+  function velaSection() {
+    function links(list) { return '<div class="vps-data-sources">' + list.map(function (x) { return ext(x[0], x[1]); }).join('') + '</div>'; }
+    function item(when, title, text) { return '<li><span class="vps-mini">' + when + '</span><b>' + title + '</b><p>' + text + '</p></li>'; }
+    var content =
+      '<div class="vps-stats">' +
+        stat('CIRCLE’S CONTRIBUTION TO VELA', '$200M', 'CIRCLE SHARES OR CASH', 'Circle can pay in its own Class A stock, in cash, or in a mix. Not closed yet.', 'SEC FILING') +
+        stat('CIRCLE’S STAKE IN VARIATIONAL', '$100M', 'CASH FOR SERIES B STOCK', 'A separate investment in Variational Research. Together the two make up the $300M commitment.', 'SEC FILING') +
+        stat('NEXT UPDATE', '2027', 'NO LAUNCH DATE YET', 'Both companies say more details on the institutional platform will come in 2027.', 'PRESS RELEASE') +
+      '</div>' +
+      '<div class="vps-product-status"><span>IS VELA THE SAME AS PRO?</span><p>Not confirmed. Both target institutions, but no official source says Vela is Pro, replaces it or uses its design. The rest of this page describes Pro only.</p></div>' +
+      sub('A / THREE PRODUCTS', 'Where Vela fits', '',
+        '<div class="vps-product-grid">' +
+        '<section><span class="vps-mini">LIVE</span><h4>Omni</h4><p>The retail trading platform. It is moving to Arc, Circle’s blockchain, and will be the flagship retail venue there. Circle does not operate it.</p></section>' +
+        '<section><span class="vps-mini">DOCUMENTED · NOT LIVE</span><h4>Pro</h4><p>Variational’s own design for institutional OTC derivatives, with quote requests and separate on-chain pools for each pair of traders.</p></section>' +
+        '<section class="vps-vela-card"><span class="vps-mini">COMPANY FORMED · NOT LIVE</span><h4>Vela</h4><p>A joint venture of Circle and Variational Research that will develop and operate an institutional trading platform.</p></section>' +
+        '</div>') +
+      sub('B / TIMELINE', 'What has happened, and what is next', '',
+        '<ol class="vps-vela-time">' +
+        item('DEC 21, 2026', 'Vela Cayman LLC formed', 'Circle and Variational Research set up the company and signed the agreements.') +
+        item('DEC 22, 2026', 'Partnership announced', 'Circle named Vela in its SEC filing. The press release calls it an institutional trading platform.') +
+        item('NO DATE GIVEN', 'Closing', 'The deal still has to meet customary closing conditions. Any Circle shares are priced at the average over the five trading days before closing.') +
+        item('2027', 'More details', 'Neither company has given a launch date.') +
+        '</ol>') +
+      sub('C / OPEN QUESTIONS', 'What we do not know yet', '',
+        '<div class="vps-disclaimers"><ul>' +
+        '<li><b>Ownership.</b> The split between Circle and Variational is not disclosed.</li>' +
+        '<li><b>Products.</b> Neither company has said which markets or contracts Vela will offer, or who can use it.</li>' +
+        '<li><b>$VAR.</b> The announcement does not say how Vela’s revenue will be shared, or whether any of it reaches the token.</li>' +
+        '<li><b>Risk.</b> Circle warns that the platform may not be developed or may not succeed, and that new rules could restrict it.</li>' +
+        '</ul></div>') +
+      links([[VELA_8K, 'SEC filing (8-K)'], [VELA_DECK, 'Circle investor presentation'], [VELA_PR, 'Joint press release'], [VELA_BLOG, 'Variational blog']]);
+    return section('vela', '01', 'VELA × CIRCLE', 'Vela.<br><em>Circle and Variational’s institutional venture.</em>',
+      'On December 21, 2026, Circle and Variational formed a joint venture to develop and operate an institutional trading platform.',
+      content, 'Checked against official documents on December 26, 2026.');
+  }
+
   function marketSection() {
     var total = MARKET.notionalMillions, gmvPct = MARKET.gmvMillions / total * 100;
     var small = MARKET.risk.filter(function (r) { return r.code !== 'D' && r.code !== 'B'; }).reduce(function (a, r) { return a + r.notional; }, 0) / total * 100;
@@ -136,7 +179,7 @@
       sub('B / HOW THE MARKET CONNECTS', 'Three roles. One trade lifecycle.', 'Pro applies an RFQ model to configurable bilateral derivatives.',
         '<div class="vps-roles"><ol><li><span>01 / INSTITUTIONAL TAKER</span><b>Defines the exposure</b><p>Chooses the asset and structure, requests quotes and evaluates the offered terms.</p></li><li><span>02 / MARKET MAKER</span><b>Competes on price &amp; terms</b><p>Returns a bid or offer, agrees pool parameters and posts counterparty collateral.</p></li><li><span>03 / VARIATIONAL PROTOCOL</span><b>Administers the cleared trade</b><p>Records positions in the pool and manages margin, applicable funding and liquidations.</p></li></ol></div>') +
       '<div class="vps-data-sources"><a href="' + MARKET.bis + '" target="_blank" rel="noopener">Source: BIS · global OTC notional ↗</a><span>Notional is the contract reference amount; it is not capital invested, market value or revenue.</span></div>';
-    return section('market', '01', 'MARKET SIZE', 'How big is the market.<br><em>Institutional OTC scale.</em>',
+    return section('market', '02', 'MARKET SIZE', 'How big is the market.<br><em>Institutional OTC scale.</em>',
       'OTC derivatives are core infrastructure for institutional risk transfer. Global notional outstanding was $' + Math.round(total / 1e6) + 'T at end-2025.',
       content, 'BIS semiannual OTC derivatives statistics, end-2025. Independent analysis; not a market-share target from the Pro documentation.');
   }
@@ -164,7 +207,7 @@
         stat('CME + EUREX TOP-50 FUTURES', usd(b.oi), 'OPEN INTEREST', 'Open interest at ' + safe(b.data.oiDate) + ', USD reference notional. Reference notional is not market value or risk-equivalent exposure. Crypto derivatives open interest above is ' + (CRYPTO_OI_USD / b.oi * 100).toFixed(1) + '% of this figure (indicative; different venues and definitions).', 'CME · EUREX · ' + safe(b.data.oiDate)) + '</div>' +
         '<div class="vps-data-sources"><button type="button" class="vps-linkbtn" data-vps-view="derivatives">Open the Top 50 derivatives table →</button></div>',
         'Selected CME Group and Eurex futures, not a global ranking; excludes OTC, options and ICE. Methodology and source files are in the Top 50 view.') : '');
-    return section('crypto', '02', 'CRYPTO DERIVATIVES TODAY', 'Crypto derivatives.<br><em>The scale today.</em>',
+    return section('crypto', '03', 'CRYPTO DERIVATIVES TODAY', 'Crypto derivatives.<br><em>The scale today.</em>',
       'For context: how large crypto derivatives are on exchanges and on-chain right now, next to the exchange-traded futures benchmark.',
       content, 'Snapshot of exchange-reported and protocol-reported data, ' + CRYPTO.date + '. Not live; not a forecast; not Pro data.');
   }
@@ -190,7 +233,7 @@
       '<div class="vps-ladder" role="group" aria-label="Market ladder, logarithmic scale"><div class="vps-ladder-axis"><span>BAR LENGTH IS LOGARITHMIC · EACH GRIDLINE = 10× · SCALE $1B (LEFT) TO $1,000T (RIGHT)</span></div>' + html + '</div>' +
       '<div class="vps-scale-context"><p><b>External market context.</b> Interest rate, FX, equity, commodity and credit derivatives. This broad benchmark is not Pro’s current addressable market.</p><p><b>Variational’s entry point.</b> Configurable crypto OTC derivatives for advanced and institutional traders. Capturing traditional markets would require a broader product and regulatory footprint.</p></div>' +
       '<div class="vps-data-sources"><span>Rungs mix measures (notional outstanding vs open interest) and dates (Dec 2025 vs Oct 2026), so ratios are indicative. The documentation describes advanced and institutional OTC traders, non-linear derivatives and block execution; no public dataset sizes that segment, so Pro’s rung is left unsized rather than estimated.</span></div>';
-    return section('ladder', '03', 'MARKET LADDER', 'From a global market<br><em>to Pro’s entry point.</em>',
+    return section('ladder', '04', 'MARKET LADDER', 'From a global market<br><em>to Pro’s entry point.</em>',
       'Each rung is a smaller, more specific market. The last one is where Pro starts.',
       content, 'Bar lengths are logarithmic. Sources per rung as linked; see Sources &amp; disclaimers. Not a forecast of Pro volume.');
   }
@@ -205,7 +248,7 @@
       MARKET.peers.map(function (p) { var v=peerTotal(p); return '<div class="vps-scale-row"><span>' + safe(p.name) + '</span><div><i style="width:' + (v/65000000*100).toFixed(4) + '%"></i></div><b>' + trillions(v) + '</b></div>'; }).join('') + '</div>' +
       '<div class="vps-scale-context"><p><b>Scale reference, not bank equivalence.</b> Protocol-supported notional is compared with bank OTC books. Reporting dates, netting and consolidation differ; this does not imply equal revenue, capital, risk or valuation.</p><p><b>Long-term scenario, not a forecast.</b> The global denominator includes traditional asset classes beyond Pro’s documented crypto focus. Adoption, regulation, product coverage and liquidity determine what is reachable.</p></div>' +
       '<div class="vps-data-sources"><a href="' + MARKET.bis + '" target="_blank" rel="noopener">BIS · global OTC · Dec 2025 ↗</a><a href="' + MARKET.occ + '" target="_blank" rel="noopener">OCC · bank OTC · Jun 2026 · Table 13 ↗</a><span>Formula: global notional × selected share. Bank OTC = forwards + swaps + OTC options + credit.</span></div>';
-    return section('scenarios', '04', 'INSTITUTIONAL SCALE', 'A fractional share.<br><em>Institutional notional scale.</em>',
+    return section('scenarios', '05', 'INSTITUTIONAL SCALE', 'A fractional share.<br><em>Institutional notional scale.</em>',
       'What if Variational supported a fraction of the global OTC outstanding notional?', content,
       'BIS semiannual data, end-2025. Shares are illustrative assumptions, not forecasts. Independent scenario analysis using BIS/OCC data; not a Variational forecast or an official market-share target.');
   }
@@ -261,7 +304,7 @@
         'Illustrative maker selection; no live quotes shown. Product design per official docs. Pro is not live yet.') +
       sub('D / RISK &amp; CONTROLS', 'Execution controls. Collateral discipline.', 'A structured framework for price discovery, trade operations and bilateral collateral.', risk,
         'Design overview based on official Pro documentation. Pro is not live yet.');
-    return section('pro', '05', 'WHAT PRO IS', 'What Pro is<br><em>and how it works.</em>',
+    return section('pro', '06', 'WHAT PRO IS', 'What Pro is<br><em>and how it works.</em>',
       'Pro is a pre-launch product for configurable, bilateral derivatives: price by RFQ, settle in counterparty-specific on-chain pools.',
       content, 'Product design per the official About Pro documentation. Pro is not live yet.');
   }
@@ -272,7 +315,7 @@
       '<p class="vps-model-baseline" data-vps-model-baseline></p><div class="vps-economic-metrics" aria-live="polite"><div><span>CAPTURED ADV · USD B</span><b data-vps-economic="adv"></b><small>Benchmark ADV × capture rate</small></div><div><span>CAPTURED OI · USD B</span><b data-vps-economic="oi"></b><small>Benchmark OI × capture rate</small></div><div><span>INITIAL MARGIN / SIDE · USD B</span><b data-vps-economic="margin"></b><small>Captured OI × assumed margin rate</small></div><div><span>BOTH SIDES’ MARGIN · USD B</span><b data-vps-economic="bilateral"></b><small>Symmetric gross assumption: 2 × margin</small></div><div><span>GROSS DAILY REVENUE · USD B</span><b data-vps-economic="daily"></b><small>Captured ADV × assumed bps / 10,000</small></div><div><span>GROSS ANNUAL REVENUE · USD B</span><b data-vps-economic="annual"></b><small>Daily revenue × selected trading days</small></div></div>' +
       '<div class="vps-model-assumptions"><b>Illustrative economics · Pro is not live</b><p>Capture share, margin and revenue bps are user assumptions, not documented Pro fee schedules, required margins or revenue guidance. Revenue is a gross fee-equivalent before costs or allocations; it is not net income, OLP spread earnings or token-holder distributions.</p><p>The margin model assumes equal initial-margin rates on both sides, without netting, offsets, variation margin, collateral haircuts or liquidation losses. Actual pool terms are negotiated and may be asymmetric. Reference notional is not a risk-equivalent measure.</p></div>' +
       '<div class="vps-data-sources"><button type="button" class="vps-linkbtn" data-vps-view="derivatives">Pick a market in the Top 50 derivatives table →</button></div>';
-    return section('calculator', '06', 'MARGIN &amp; REVENUE', 'Volume drives revenue.<br><em>Open interest drives collateral.</em>',
+    return section('calculator', '07', 'MARGIN &amp; REVENUE', 'Volume drives revenue.<br><em>Open interest drives collateral.</em>',
       'An adjustable Variational opportunity model, based on a selected external market benchmark.', content,
       'Scenario only. No measured Pro revenue or collateral is implied. Select a market on the Top 50 derivatives page to load its inputs here.');
   }
@@ -285,6 +328,7 @@
       li(s.eurexAdv, 'Eurex · September volume file') + li(s.eurexOi, 'Eurex · 30 September open interest file') + li(s.eurUsd, 'ECB EUR/USD reference rate, 30 Sep 2026') : '';
     var content = '<div class="vps-src-grid">' +
       '<div><span class="vps-mini">PRODUCT DOCUMENTATION</span><ul>' + li(DOCS, 'About Pro · Variational docs') + li(RFQ_DOC, 'Trading via RFQ · protocol docs') + li(POOL_DOC, 'Settlement pools · protocol docs') + '</ul></div>' +
+      '<div><span class="vps-mini">VELA × CIRCLE · DEC 2026</span><ul>' + li(VELA_8K, 'Circle · SEC filing (8-K)') + li(VELA_DECK, 'Circle · investor presentation') + li(VELA_PR, 'Business Wire · joint press release') + li(VELA_BLOG, 'Variational · partnership post') + '</ul></div>' +
       '<div><span class="vps-mini">GLOBAL &amp; BANK OTC MARKETS</span><ul>' + li(MARKET.bis, 'BIS · global OTC notional · ' + MARKET.period) + li(MARKET.bisGmv, 'BIS · gross market value · ' + MARKET.period) + li(MARKET.bisTopic, 'BIS data portal · OTC derivatives statistics') +
       li(MARKET.bisApiNotional, 'BIS SDMX API · notional by risk category (retrieved 30 Oct 2026)') + li(MARKET.bisApiGmv, 'BIS SDMX API · gross market value by risk category (retrieved 30 Oct 2026)') + li(MARKET.occ, 'OCC · bank OTC books · Jun 2026 · Table 13') + '</ul></div>' +
       '<div><span class="vps-mini">CRYPTO DERIVATIVES SNAPSHOT · ' + CRYPTO.date + '</span><ul>' + li(CRYPTO.cgPage, 'CoinGecko · derivatives exchanges') + li(CRYPTO.cgApi, 'CoinGecko API · top ' + CRYPTO.venues + ' by open interest') + li(CRYPTO.llPage, 'DeFiLlama · open interest') + li(CRYPTO.llApi, 'DeFiLlama API · open-interest overview') + '</ul></div>' +
@@ -296,7 +340,7 @@
       '<li><b>Snapshot data.</b> Crypto figures are a hard-coded ' + CRYPTO.date + ' snapshot of exchange-reported or protocol-reported data; they are unaudited, may change materially and are not live.</li>' +
       '<li><b>Scale reference, not bank equivalence.</b> Bank OTC books differ in reporting date, netting and consolidation from protocol-supported notional.</li>' +
       '<li><b>Risk.</b> Pro controls do not eliminate smart-contract, market, liquidity or counterparty risk. Nothing here is investment advice.</li></ul></div>';
-    return section('sources', '07', 'SOURCES &amp; DISCLAIMERS', 'Sources.<br><em>And what this page is not.</em>',
+    return section('sources', '08', 'SOURCES &amp; DISCLAIMERS', 'Sources.<br><em>And what this page is not.</em>',
       'Every figure on this page links to its source; dated snapshots are labelled.', content,
       'Independent analysis using public sources; not an official Variational document.');
   }
@@ -313,10 +357,10 @@
       '<div class="vp-identity"><div class="vp-brand"><span class="vp-mark"><svg viewBox="320 450 1360 960" aria-hidden="true"><defs><filter id="vp-mark-color" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .298 0 0 0 0 .608 0 0 0 0 .973 0 0 2 0 -.3"/></filter></defs><image href="variational-logo.png" width="2000" height="2000" filter="url(#vp-mark-color)"/></svg></span><span>Variational</span></div>' +
       '<h2 class="vp-pro">PRO</h2><div class="vp-caption"><span></span><p>Configurable execution. On-chain settlement.</p><span></span></div>' +
       '<p class="vps-thesis">Pro brings RFQ execution and bilateral on-chain settlement to configurable derivatives — the structure of an $' + Math.round(NOTIONAL_USD / 1e12) + 'T institutional OTC market.</p></div>' +
-      '<div class="vp-bottom"><span class="vp-status"><i></i> COMING SOON</span><span class="vps-chip">NOT LIVE YET · ILLUSTRATIVE</span><p>Infrastructure for advanced derivatives trading.</p><a class="vps-docs-link" href="' + DOCS + '" target="_blank" rel="noopener noreferrer">DOCS ↗</a></div></div>';
+      '<div class="vp-bottom"><span class="vp-status"><i></i> COMING SOON</span><span class="vps-chip">NOT LIVE YET · ILLUSTRATIVE</span><button type="button" class="vps-vela-link" data-vps-jump="vela"><i>NEW</i><span>Vela, with Circle</span> →</button><a class="vps-docs-link" href="' + DOCS + '" target="_blank" rel="noopener noreferrer">DOCS ↗</a></div></div>';
   }
   function page() {
-    return indexBar() + hero() + '<div class="vps-doc">' + marketSection() + cryptoSection() + ladderSection() + scenariosSection() + proSection() + calculatorSection() + sourcesSection() + '<div class="vps-end" data-vps-end aria-hidden="true"></div></div>';
+    return indexBar() + hero() + '<div class="vps-doc">' + velaSection() + marketSection() + cryptoSection() + ladderSection() + scenariosSection() + proSection() + calculatorSection() + sourcesSection() + '<div class="vps-end" data-vps-end aria-hidden="true"></div></div>';
   }
 
   function wireDoc(section, panel) {
@@ -367,6 +411,9 @@
       btns.forEach(function (button) {
         button.setAttribute('aria-current', button.dataset.vpsJump === id ? 'true' : 'false');
       });
+      // On phones the topics are one sideways row: keep the chosen one in view.
+      var chosen = indexEl.querySelector('[data-vps-jump="' + id + '"]');
+      if (chosen) indexEl.scrollLeft = chosen.offsetLeft - (indexEl.clientWidth - chosen.offsetWidth) / 2;
       requestAnimationFrame(fit);
     }
     jump('overview');
@@ -1027,6 +1074,8 @@ body.v2-dashboard .vp-bottom p{margin:0 auto 0 0!important;color:#8fa3c0!importa
     style.textContent += '\nbody:has(.tsec[data-tg="variational-pro"]:not(.tg-hide):not(.vps-show-derivatives)){overflow:hidden!important}\nbody:has(.tsec[data-tg="variational-pro"]:not(.tg-hide):not(.vps-show-derivatives)) #money-definitions{display:none!important}\n.tsec[data-tg="variational-pro"]:not(.tg-hide):not(.vps-show-derivatives){display:flex!important;flex-direction:column;min-height:0;box-sizing:border-box;padding-top:0;overflow:hidden}\n.tsec[data-tg="variational-pro"]>.vps-view-nav{flex-shrink:0;margin-bottom:6px}\n[data-vps-overview-panel]:not([hidden]){display:flex;flex:1;flex-direction:column;min-height:0}\n.vps-index{flex-shrink:0}\n.vps-reader{flex:1;min-height:0;overflow:hidden;overflow-anchor:none}\n.vps-paging{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid #273953;background:#0a1422;color:#9eb3d0;font:11px var(--mono)}\n.vps-paging button{padding:8px 14px;border:1px solid #314561;background:#142a46;color:#e8f2ff;cursor:pointer;font:12px var(--sans)}\n.vps-paging button:disabled{opacity:.35;cursor:default}\n.vps-paging button:focus-visible{outline:2px solid #9dc6fa}\n.vps-reader .vps-hero{min-height:100%;box-sizing:border-box;margin:0}\n@media(max-width:600px){.vps-index{grid-template-columns:repeat(4,minmax(0,1fr))}.vps-index button{padding:6px;font-size:10px;gap:4px}.vps-index button span{display:none}.vps-reader .vps-sec{padding:16px 12px}.vps-hero .vp-identity{padding:12px}.vps-hero .vp-brand{font-size:24px}body.v2-dashboard .vps-hero h2.vp-pro{font-size:72px!important}.vps-hero .vps-thesis{margin-top:12px!important}.vps-hero .vp-bottom{gap:5px}}\n';
     style.textContent += '.vps-reader .vps-hero{min-height:0;height:100%}.vps-hero .vp-topline{display:none}.vps-hero .vp-identity{padding:12px}.vps-hero .vp-bottom{padding:8px 12px}.vps-hero .vps-thesis{font-size:12px!important;line-height:1.5!important;margin-top:12px!important}';
     style.textContent += '.vps-hero .vp-identity{min-height:0}.vps-hero .vp-bottom{flex-shrink:0}@media(max-width:600px){.vps-hero .vp-identity{padding:8px}.vps-hero .vp-brand{font-size:20px}body.v2-dashboard .vps-hero h2.vp-pro{font-size:60px!important;margin:6px 0!important}.vps-hero .vps-thesis{font-size:11px!important;margin-top:8px!important}.vps-hero .vp-caption p{font-size:10px!important}.vps-hero .vp-bottom{font-size:8px;gap:4px}.vps-hero .vp-status{font-size:8px}}';
+    style.textContent += '.vps-reader .vps-hero{height:auto;min-height:100%}@media(min-width:901px) and (max-width:1200px){.vps-index button{padding:8px;gap:6px}}@media(max-height:860px){body.v2-dashboard .vps-hero h2.vp-pro{font-size:56px!important;margin:4px 0 6px!important}.vps-hero .vp-identity{padding:8px 12px}.vps-hero .vp-brand{font-size:20px}.vps-hero .vps-thesis{margin-top:6px!important}}';
+    style.textContent += '.vps-vela-link{display:inline-flex;align-items:center;gap:8px;margin:0 auto 0 0;min-height:32px;padding:4px 12px;border:1px solid #4c9bf8;border-radius:2px;background:#16345c;color:#e8f2ff;font:600 12px/1.4 var(--sans,Arial,sans-serif);cursor:pointer;white-space:nowrap}.vps-vela-link:hover{background:#1f467a}.vps-vela-link:focus-visible{outline:2px solid #9dc6fa;outline-offset:2px}.vps-vela-link i{font:700 9px/1.4 var(--mono);letter-spacing:1px;color:#8fc3ff}.vps-product-grid>.vps-vela-card{background:#142a46;box-shadow:inset 0 2px 0 #4c9bf8}.vps-vela-time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border:1px solid #354358}.vps-vela-time li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px}.vps-vela-time li+li{border-left:1px solid #354358}.vps-vela-time b{color:#e3edfc;font-size:14px;line-height:1.4}@media(max-width:900px){.vps-vela-time{grid-template-columns:1fr 1fr}.vps-vela-time li:nth-child(3){border-left:0}.vps-vela-time li:nth-child(n+3){border-top:1px solid #354358}}@media(max-width:600px){.vps-vela-time{grid-template-columns:1fr}.vps-vela-time li+li{border-left:0;border-top:1px solid #354358}.tsec[data-tg="variational-pro"] .vps-index{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;flex:none}.tsec[data-tg="variational-pro"] .vps-index button{flex:none!important;width:auto!important;white-space:nowrap!important;min-height:40px}.vps-hero .vp-bottom{flex-wrap:wrap;gap:8px 12px}.vps-vela-link{order:3;margin:0;flex:1 0 100%;justify-content:center}}';
     document.head.appendChild(style);
 
     if (location.hash === '#' + TAB) showTab(TAB, { push: false });
