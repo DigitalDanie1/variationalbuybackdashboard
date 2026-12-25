@@ -56,19 +56,16 @@
   ];
 
   /* ---------- where this site's own estimates land on that ladder ----------
-     Two anchors, because the site currently holds two. The Pre-TGE tab prices Lighter's
-     TGE at $2.73B, which is CoinGecko's first recorded point — eight days after Lighter
-     actually listed. Two Paths uses the listing candle itself, $4.00B. Every multiple
-     derived from the comparable scales by 4.00 / 2.7264 = 1.465×, which is the difference
-     between landing in band 3 and landing in band 4. Both are shown; neither is hidden. */
+     Lighter is priced at $2.73B, its TGE on 2025-12-30, the same figure the Pre-TGE and
+     Two Paths tabs use. */
   var MARKS = [
-    { v: 0.64e9, label: 'Flow',  who: 'Pre-TGE · FDV per $B of volume',        anchor: 'cg',   alt: 0.94e9 },
-    { v: 2.81e9, label: 'Book',  who: 'Pre-TGE · FDV per $ of open interest',  anchor: 'cg',   alt: 4.12e9 },
+    { v: 0.64e9, label: 'Flow',  who: 'Pre-TGE · FDV per $B of volume',        anchor: 'cg',   alt: null },
+    { v: 2.81e9, label: 'Book',  who: 'Pre-TGE · FDV per $ of open interest',  anchor: 'cg',   alt: null },
     { v: 4.22e9, label: 'Mark',  who: "Pre-TGE · Lighter's price today",       anchor: 'now',  alt: null   }
   ];
   var LISTED = [
     { v: 3.05e9, label: 'HYPE listed', cls: 'hype' },
-    { v: 4.00e9, label: 'LIT listed',  cls: 'lit'  }
+    { v: 2.73e9, label: 'LIT listed',  cls: 'lit'  }
   ];
 
   /* One list for the beads on the ladder and the chips under it, so a valuation cannot be
@@ -160,8 +157,8 @@
   var PTS_CHIPS = [1000, 5000, 10000, 11462, 25000, 50000];
 
   var FDV_CHIPS = [
-    { v: 0.94e9, label: '$0.94B' }, { v: 1.5e9, label: '$1.5B' }, { v: 2.81e9, label: '$2.81B' },
-    { v: 3.0e9,  label: '$3.0B'  }, { v: 4.12e9, label: '$4.12B' }, { v: 5.0e9, label: '$5.0B' },
+    { v: 0.64e9, label: '$0.64B' }, { v: 1.5e9, label: '$1.5B' }, { v: 2.81e9, label: '$2.81B' },
+    { v: 3.0e9,  label: '$3.0B'  }, { v: 5.0e9, label: '$5.0B' },
     { v: 6.5e9,  label: '$6.5B'  }
   ];
   var SIZE_CHIPS = [100e3, 250e3, 500e3, 1e6];
@@ -745,7 +742,7 @@
     ['hype', 'lit'].forEach(function (k, idx) {
       boxes = [];   /* the two panels are far apart; collisions are only ever within one */
       var sim = sims[k], x0 = PAD + idx * (panelW + GAP);
-      var fdv0 = (LI[k] && LI[k].fdv) || (k === 'hype' ? 3.05e9 : 4.00e9);
+      var fdv0 = (LI[k] && LI[k].fdv) || (k === 'hype' ? 3.05e9 : 2.73e9);
       var end = sim.alive ? n - 1 : Math.min(sim.liqDay, n - 1);
       var x = function (i) { return x0 + i / (n - 1) * panelW; };
 
@@ -1238,7 +1235,7 @@
       }
       histLead = '<div class="pb-btlead"><span class="pb-eyebrow">The same table, run on history</span>' +
         histLead +
-        '<p class="pb-btcav">Only the marked row is a like-for-like test. The band an FDV lands in is what picks the instruction, so the other four hold the price path fixed and swap the instruction — what those words would have done to this money, not what would have happened had VAR listed there. Deploy share scales the dollars and nothing else, so the shape of every row holds at whatever size you bring.</p></div>';
+        '<p class="pb-btcav">A marked row is a like-for-like test only for the token that listed in it. Every other result keeps the price path and swaps the instruction: what those words would have done to this money, not what would have happened had VAR listed there. Deploy share scales the dollars and nothing else.</p></div>';
     }
 
     var chart = P && p.days > 0 && p.lev > 0 ? equityChart(P, p, budget) : null;
@@ -1485,10 +1482,10 @@
       '</section>' +
 
       '<section class="pb-tension"><span class="pb-eyebrow">Worth noticing</span>' +
-      '<h4>The stated base case sits two bands below this site’s own estimate</h4>' +
+      '<h4>The stated base case sits one band below this site’s own estimate</h4>' +
       /* The rest of this used to spell out the two anchors and which bands they land in.
          The mark chips under the ladder now print exactly that, as data. */
-      '<p>The playbook calls $1–2B its base case. This site’s own book multiple puts the listing at $2.81–4.12B — two bands above it, where the plan is cutting size rather than taking it.</p></section>' +
+      '<p>The playbook calls $1–2B its base case. This site’s own book multiple puts the listing at $2.81B — one band above it, where the plan is cutting size rather than taking it.</p></section>' +
 
       '<div class="pb-author" aria-label="Strategy framework by DeFi Maestro">' +
         '<a class="pb-author-avatar" href="https://x.com/Defi_Maestro" target="_blank" rel="noopener noreferrer"><img src="assets/whales/defi_maestro.jpg" alt="DeFi Maestro profile" width="56" height="56" loading="lazy"></a>' +
@@ -1501,7 +1498,7 @@
       (state.fdv / 1e9).toFixed(2) + '" data-fdv-input> <em>B</em></label></div>' +
       ladder() +
       '<div class="pb-marks">' + markChips + '</div>' +
-      '<div class="pb-note pb-marks-note">A range is one estimate priced off both of Lighter’s TGE anchors — the listing candle at $4.00B and CoinGecko’s first point eight days later. One number, two readings; not two estimates.</div>' +
+      '<div class="pb-note pb-marks-note">The volume and open-interest estimates both use Lighter’s TGE on December 30, 2025, at an FDV of $2.73B.</div>' +
 
       histLead +
       '<div class="pb-tablewrap"><table class="pb-table pb-bt"><thead><tr>' +
@@ -1588,7 +1585,7 @@
       '<div class="pb-sigs">' + monitors + '</div>' +
 
       '<div class="pb-caveat"><b>What is still unknown</b>' +
-      '<p>Total supply, day-one float, the unlock schedule and the listing date are all unannounced, and every one of them moves the FDV this whole ladder is indexed on. So does whether a VAR perp exists and is liquid at listing, whether public OLP is live, and whether VAR is accepted as collateral — steps 2, 3 and 4 of the playbook each assume one of those. The two anchors for Lighter’s own TGE differ by 47% and this site currently carries both. Nothing here is a price target, and none of it is advice. As of ' + ASOF + '.</p></div>' +
+      '<p>Supply, unlocks and the January 20, 2027 launch date are now announced, but the launch price is not. It is also unknown whether a VAR perp will be liquid at listing, whether public OLP will be live, and whether VAR will be accepted as collateral. Steps 2, 3 and 4 of the playbook each assume one of those. Nothing here is a price target, and none of it is advice.</p><p>As of ' + ASOF + '.</p></div>' +
       '</div>' +
 
       '<div class="pb-view" data-pane="henrik"' + (state.view === 'henrik' ? '' : ' hidden') + '>' +
